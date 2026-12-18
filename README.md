@@ -25,11 +25,12 @@ Phase 1 (extraction core) in progress.
 | Part | Folder | State |
 | --- | --- | --- |
 | Schemas | [`schema/`](schema/) | v1 drafted |
-| CLI `pwb`: build, checks, ranking, ledger | [`cli/`](cli/) | working, 36 tests |
+| CLI `pwb`: build, checks, ranking, ledger | [`cli/`](cli/) | working, 44 tests |
 | Lean exporter | [`exporter/`](exporter/) | works on Lean v4.34.1; tested end to end in CI |
-| GitHub Action | [`action/`](action/) | drafted |
+| GitHub Action | [`action/`](action/) | builds the bundle; uploads it to the hosted app with a GitHub OIDC token |
 | Ledger repo template | [`ledger-template/`](ledger-template/) | drafted |
-| Web app | [`web/`](web/) | Phases 2–3 |
+| Viewer | [`web/`](web/) | Phase 2, live on [GitHub Pages](https://themaster58.github.io/proof-workbench/) |
+| Hosted app: ORCID sign-in, projects, uploads | [`platform/`](platform/) | Phase 3, built; not deployed yet |
 
 ## Try it
 

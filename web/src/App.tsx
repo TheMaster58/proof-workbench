@@ -5,6 +5,9 @@ import { StepDetail } from "./components/StepDetail";
 import { buildModel, GraphError, parseGraph, STATUS_COUNT_LABEL, type Model } from "./model";
 import type { Status } from "./types";
 
+/** Shown inside the hosted app: no example picker or file button. */
+const EMBEDDED = new URLSearchParams(window.location.search).has("embed");
+
 const MapView = lazy(() => import("./components/MapView"));
 
 const EXAMPLES = [
@@ -241,29 +244,33 @@ function Header({
             Map
           </button>
         </div>
-        <label className="select">
-          <span className="visually-hidden">Example proof</span>
-          <select value={exampleId} onChange={(e) => e.target.value && onExample(e.target.value)}>
-            {!exampleId && <option value="">Your file</option>}
-            {EXAMPLES.map((e) => (
-              <option key={e.id} value={e.id}>
-                {e.title}
-              </option>
-            ))}
-          </select>
-        </label>
-        <label className="file-button">
-          Open proofgraph.json
-          <input
-            type="file"
-            accept=".json,application/json"
-            onChange={(e) => {
-              const f = e.target.files?.[0];
-              if (f) onFile(f);
-              e.target.value = "";
-            }}
-          />
-        </label>
+        {!EMBEDDED && (
+          <>
+          <label className="select">
+            <span className="visually-hidden">Example proof</span>
+            <select value={exampleId} onChange={(e) => e.target.value && onExample(e.target.value)}>
+              {!exampleId && <option value="">Your file</option>}
+              {EXAMPLES.map((e) => (
+                <option key={e.id} value={e.id}>
+                  {e.title}
+                </option>
+              ))}
+            </select>
+          </label>
+          <label className="file-button">
+            Open proofgraph.json
+            <input
+              type="file"
+              accept=".json,application/json"
+              onChange={(e) => {
+                const f = e.target.files?.[0];
+                if (f) onFile(f);
+                e.target.value = "";
+              }}
+            />
+          </label>
+          </>
+        )}
       </div>
     </header>
   );

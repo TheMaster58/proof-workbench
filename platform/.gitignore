@@ -1,0 +1,8 @@
+public/viewer/
+.next/
+node_modules/
+next-env.d.ts
+test-results/
+playwright-report/
+*.tsbuildinfo
+.env*.local

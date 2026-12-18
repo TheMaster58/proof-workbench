@@ -52,3 +52,12 @@ def test_statement_definitions_are_flagged():
 def test_no_statement_definition_warning_when_none_used():
     graph = build_proofgraph(_export(), _mapping(), source_root=TINY_LEAN)
     assert [f for f in graph["findings"] if f["check"] == "main-statement"] == []
+
+
+def test_longest_lists_only_written_declarations():
+    export = _export()
+    export["declarations"].append(
+        {**export["declarations"][0], "name": "Tiny.IsPrime.rec", "kind": "recursor", "line_start": 1, "line_end": 500}
+    )
+    names = [item["name"] for item in summarize(export)["longest"]]
+    assert "Tiny.IsPrime.rec" not in names

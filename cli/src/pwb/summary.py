@@ -42,7 +42,8 @@ def summarize(export: dict[str, Any], main: list[str] | None = None, top: int = 
         if set(d["axioms"]) - STANDARD_AXIOMS - {SORRY_AXIOM}
     }
     all_axioms = sorted({a for d in decls.values() for a in d["axioms"]})
-    longest = sorted(decls.values(), key=lambda d: (-_lines(d), d["name"]))[:top]
+    written = [d for d in decls.values() if d["kind"] in {"theorem", "definition", "opaque"}]
+    longest = sorted(written, key=lambda d: (-_lines(d), d["name"]))[:top]
 
     report: dict[str, Any] = {
         "root_module": export["root_module"],

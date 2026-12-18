@@ -155,3 +155,15 @@ def test_missing_hashes_without_source_root(export, mapping):
     _strip_hashes(export)
     with pytest.raises(InputError, match="source-root"):
         build_proofgraph(export, mapping)
+
+
+def test_generated_declaration_without_source_lines(export, mapping, tmp_path):
+    _strip_hashes(export)
+    src = tmp_path / "Tiny"
+    src.mkdir()
+    (src / "Basic.lean").write_text("".join(f"line {i}\n" for i in range(1, 61)), encoding="utf-8")
+    generated = export["declarations"][1]  # pretend Lean generated it: no source range
+    generated.pop("line_start")
+    generated.pop("line_end")
+    graph = build_proofgraph(export, mapping, source_root=tmp_path)
+    assert schema_errors("proofgraph", graph) == []

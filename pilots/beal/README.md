@@ -15,3 +15,6 @@ The run:
 3. runs the exporter on every module under `OAI.NumberTheory.Beal`
 4. runs `pwb summary` (whole-project report) and `pwb build` with [`mapping.yaml`](mapping.yaml)
 5. uploads `beal-export.json`, `summary.json`, `summary.txt` and `proofgraph.json` as artifacts
+
+Results are also committed to the [`pilot-results`](https://github.com/TheMaster58/proof-workbench/tree/pilot-results/beal)
+branch, so they can be read with plain git.

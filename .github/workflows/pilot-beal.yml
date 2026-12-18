@@ -8,7 +8,11 @@ on:
         default: d8a83e95f2784780115951f4e26343f0de305676
 
 permissions:
-  contents: read
+  contents: write   # to publish results to the pilot-results branch
+
+defaults:
+  run:
+    shell: bash -eo pipefail {0}
 
 jobs:
   beal:
@@ -103,3 +107,30 @@ jobs:
         with:
           name: beal-pilot
           path: out/
+
+      # Also commit the results to a branch, so they can be read with plain git
+      # (some environments cannot download Actions artifacts).
+      - name: Publish results to the pilot-results branch
+        if: always()
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          remote="https://x-access-token:${GH_TOKEN}@github.com/${{ github.repository }}"
+          if git ls-remote --exit-code --heads "$remote" pilot-results >/dev/null; then
+            git clone --depth 1 --branch pilot-results "$remote" results
+          else
+            git init -b pilot-results results
+            git -C results remote add origin "$remote"
+          fi
+          mkdir -p results/beal
+          gzip -kf out/beal-export.json 2>/dev/null || true
+          for f in summary.json summary.txt findings.txt proofgraph.json beal-export.json.gz; do
+            if [ -f "out/$f" ]; then cp "out/$f" results/beal/; fi
+          done
+          printf 'openai/math commit: %s\nworkflow run: %s\n' "${{ inputs.math_ref }}" "${{ github.run_id }}" > results/beal/RUN.txt
+          cd results
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git commit -m "Beal pilot results, run ${{ github.run_id }}"
+          git push origin pilot-results

@@ -1,0 +1,10 @@
+Wrote out/proofgraph.json
+WARNING main-statement   [thm-beal] The main statement relies on definitions written in this project: BealConjecture.bealConjecture. Check each against its standard meaning (definition-fidelity).
+
+0 error(s), 1 warning(s), 4 step(s)
+Attention ranking (rank-v1), highest first:
+
+   24  Beal statement (Formal Conjectures form) lean-checked    2 dependent steps; 1 step from the main theorem
+   24  Main theorem (common prime) lean-checked    2 dependent steps; 1 step from the main theorem
+   23  Beal's conjecture        lean-checked    1 dependent step; main theorem
+    0  Fermat's Last Theorem    lean-checked    

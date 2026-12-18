@@ -1,0 +1,109 @@
+{
+  "root_module": "OAI.NumberTheory.Beal",
+  "lean_version": "4.34.1",
+  "declarations": 12977,
+  "by_kind": {
+    "constructor": 369,
+    "definition": 3858,
+    "inductive": 286,
+    "recursor": 286,
+    "theorem": 8178
+  },
+  "source_lines": 58582,
+  "axioms_used": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "uses_sorry": [],
+  "unusual_axioms": {},
+  "longest": [
+    {
+      "name": "OAI.NumberTheory.Beal.Klein.candidates",
+      "lines": 624,
+      "file": "OAI.NumberTheory.Beal.Klein.Params"
+    },
+    {
+      "name": "OAI.NumberTheory.Beal.Mordell.exclusion",
+      "lines": 513,
+      "file": "OAI.NumberTheory.Beal.Mordell.Certificate"
+    },
+    {
+      "name": "OAI.NumberTheory.Beal.Cone.Costs.casesOn",
+      "lines": 154,
+      "file": "OAI.NumberTheory.Beal.Cone.Costs"
+    },
+    {
+      "name": "OAI.NumberTheory.Beal.Cone.Costs.recOn",
+      "lines": 154,
+      "file": "OAI.NumberTheory.Beal.Cone.Costs"
+    },
+    {
+      "name": "OAI.NumberTheory.Beal.Mean.solve",
+      "lines": 99,
+      "file": "OAI.NumberTheory.Beal.Mean.Solve"
+    },
+    {
+      "name": "OAI.NumberTheory.Beal.Rate.Ladder.rates",
+      "lines": 99,
+      "file": "OAI.NumberTheory.Beal.Rate.Tactic"
+    },
+    {
+      "name": "OAI.NumberTheory.Beal.ScaledModel.WindowLaws.casesOn",
+      "lines": 95,
+      "file": "OAI.NumberTheory.Beal.Profile.Rules"
+    },
+    {
+      "name": "OAI.NumberTheory.Beal.ScaledModel.WindowLaws.recOn",
+      "lines": 95,
+      "file": "OAI.NumberTheory.Beal.Profile.Rules"
+    },
+    {
+      "name": "OAI.NumberTheory.Beal.Jets.Design.eventually",
+      "lines": 91,
+      "file": "OAI.NumberTheory.Beal.JetBounds.Optimization"
+    },
+    {
+      "name": "OAI.NumberTheory.Beal.LocalModel.interp_layer",
+      "lines": 70,
+      "file": "OAI.NumberTheory.Beal.Profile.RasterInterpolation"
+    },
+    {
+      "name": "OAI.NumberTheory.Beal.Mordell.Case.steps",
+      "lines": 70,
+      "file": "OAI.NumberTheory.Beal.Mordell.Key"
+    },
+    {
+      "name": "OAI.NumberTheory.Beal.LocalModel.H.localize",
+      "lines": 67,
+      "file": "OAI.NumberTheory.Beal.Profile.ProductLocalize"
+    },
+    {
+      "name": "OAI.NumberTheory.Beal.Degree.Penalty.transfer",
+      "lines": 65,
+      "file": "OAI.NumberTheory.Beal.Degree.Transfer"
+    },
+    {
+      "name": "OAI.NumberTheory.Beal.Jets.Clearing.exists_clearing",
+      "lines": 65,
+      "file": "OAI.NumberTheory.Beal.JetBounds.Clear"
+    },
+    {
+      "name": "OAI.NumberTheory.Beal.LocalModel.G.exists_lsc",
+      "lines": 65,
+      "file": "OAI.NumberTheory.Beal.Profile.RasterDensity"
+    }
+  ],
+  "main": {
+    "names": [
+      "BealConjecture.beal_conjecture",
+      "OAI.NumberTheory.Beal.fermatLastTheorem"
+    ],
+    "missing": [],
+    "depends_on": 6233,
+    "share_of_project": 0.48,
+    "not_needed": 6744,
+    "uses_sorry": [],
+    "unusual_axioms": {}
+  }
+}

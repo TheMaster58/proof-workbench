@@ -1,0 +1,165 @@
+{
+  "format": "pwb-proofgraph",
+  "version": 1,
+  "main": "thm-beal",
+  "ranking_rules": "rank-v1",
+  "nodes": [
+    {
+      "id": "def-beal",
+      "kind": "definition",
+      "text": "For natural numbers $A, B, C \\ne 0$ and exponents $x, y, z > 2$, if $A^x + B^y = C^z$ then $\\gcd(A, B, C) > 1$.",
+      "uses": [],
+      "lean": [
+        {
+          "name": "BealConjecture.bealConjecture",
+          "found": true,
+          "statement": "Prop",
+          "uses_sorry": false,
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "file": "OAI/NumberTheory/Beal/GCD.lean",
+          "line_start": 33,
+          "line_end": 35
+        }
+      ],
+      "mathlib": [],
+      "content_hash": "818d4d16385f33dff8849db634a0b90ba3ff1af2abf5be5b7022109d5023fbd0",
+      "status": "lean-checked",
+      "rank": {
+        "score": 24,
+        "reasons": [
+          "2 dependent steps",
+          "1 step from the main theorem"
+        ]
+      },
+      "label": "Beal statement (Formal Conjectures form)"
+    },
+    {
+      "id": "thm-common-prime",
+      "kind": "theorem",
+      "text": "Every solution of $a^x + b^y = c^z$ in positive integers with $x, y, z \\ge 3$ has a prime dividing $a$, $b$ and $c$.",
+      "uses": [],
+      "lean": [
+        {
+          "name": "OAI.NumberTheory.Beal.conjecture",
+          "found": true,
+          "statement": "∀ (a b c x y z : ℕ),\n  0 < a → 0 < b → 0 < c → 3 ≤ x → 3 ≤ y → 3 ≤ z → a ^ x + b ^ y = c ^ z → ∃ p, Nat.Prime p ∧ p ∣ a ∧ p ∣ b ∧ p ∣ c",
+          "uses_sorry": false,
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "file": "OAI/NumberTheory/Beal/Main.lean",
+          "line_start": 30,
+          "line_end": 44
+        }
+      ],
+      "mathlib": [],
+      "content_hash": "ef6de9c69ca82897f048c8dbffb8082b50b06836272eae2c103a2e740799bb02",
+      "status": "lean-checked",
+      "rank": {
+        "score": 24,
+        "reasons": [
+          "2 dependent steps",
+          "1 step from the main theorem"
+        ]
+      },
+      "label": "Main theorem (common prime)"
+    },
+    {
+      "id": "thm-beal",
+      "kind": "theorem",
+      "text": "Beal's conjecture holds in the gcd form above: a common prime divides $\\gcd(A, B, C)$, which is therefore greater than 1.",
+      "uses": [
+        "def-beal",
+        "thm-common-prime"
+      ],
+      "lean": [
+        {
+          "name": "BealConjecture.beal_conjecture",
+          "found": true,
+          "statement": "BealConjecture.bealConjecture",
+          "uses_sorry": false,
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "file": "OAI/NumberTheory/Beal/GCD.lean",
+          "line_start": 37,
+          "line_end": 47
+        }
+      ],
+      "mathlib": [],
+      "content_hash": "5019a07df254661ee676e0052852a45c08f3388421e0001d90badabf40a16753",
+      "status": "lean-checked",
+      "rank": {
+        "score": 23,
+        "reasons": [
+          "1 dependent step",
+          "main theorem"
+        ]
+      },
+      "label": "Beal's conjecture"
+    },
+    {
+      "id": "cor-flt",
+      "kind": "corollary",
+      "text": "Taking $x = y = z = n$ and a coprime solution gives Fermat's Last Theorem for every $n \\ge 3$.",
+      "uses": [
+        "thm-beal"
+      ],
+      "lean": [
+        {
+          "name": "OAI.NumberTheory.Beal.fermatLastTheorem",
+          "found": true,
+          "statement": "FermatLastTheorem",
+          "uses_sorry": false,
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "file": "OAI/NumberTheory/Beal/FermatLastTheorem.lean",
+          "line_start": 30,
+          "line_end": 38
+        }
+      ],
+      "mathlib": [],
+      "content_hash": "8a23375201c80359b1e4bd4a0a32725644608405a709cec3fa73f2f8fa114bfe",
+      "status": "lean-checked",
+      "rank": {
+        "score": 0,
+        "reasons": []
+      },
+      "label": "Fermat's Last Theorem"
+    }
+  ],
+  "findings": [
+    {
+      "check": "main-statement",
+      "severity": "warning",
+      "message": "The main statement relies on definitions written in this project: BealConjecture.bealConjecture. Check each against its standard meaning (definition-fidelity).",
+      "node": "thm-beal",
+      "details": {
+        "definitions": [
+          "BealConjecture.bealConjecture"
+        ]
+      }
+    }
+  ],
+  "source": {
+    "lean_version": "4.34.1",
+    "repo": "openai/math",
+    "commit": "d8a83e95f2784780115951f4e26343f0de305676",
+    "mathlib_rev": "d13f23b723b8a846827a245b89c10fc7d3f11612"
+  },
+  "paper": {
+    "title": "Beal's conjecture and primes of order three",
+    "url": "https://github.com/openai/math/tree/main/preprints/Beals-conjecture-and-primes-of-order-three-December-14-2026"
+  }
+}

@@ -1,0 +1,25 @@
+Project OAI.NumberTheory.Beal (Lean 4.34.1)
+  declarations: 12977  constructor 369, definition 3858, inductive 286, recursor 286, theorem 8178
+  source lines in declarations: 58582
+  axioms used anywhere: Classical.choice, Quot.sound, propext
+  declarations relying on sorry: 0
+  declarations with non-standard axioms: 0
+Main result: BealConjecture.beal_conjecture, OAI.NumberTheory.Beal.fermatLastTheorem
+  depends on 6233 project declarations (48% of the project; 6744 are not needed for it)
+  relies on sorry: 0; non-standard axioms: 0
+Longest declarations:
+     624  OAI.NumberTheory.Beal.Klein.candidates  (OAI.NumberTheory.Beal.Klein.Params)
+     513  OAI.NumberTheory.Beal.Mordell.exclusion  (OAI.NumberTheory.Beal.Mordell.Certificate)
+     154  OAI.NumberTheory.Beal.Cone.Costs.casesOn  (OAI.NumberTheory.Beal.Cone.Costs)
+     154  OAI.NumberTheory.Beal.Cone.Costs.recOn  (OAI.NumberTheory.Beal.Cone.Costs)
+      99  OAI.NumberTheory.Beal.Mean.solve  (OAI.NumberTheory.Beal.Mean.Solve)
+      99  OAI.NumberTheory.Beal.Rate.Ladder.rates  (OAI.NumberTheory.Beal.Rate.Tactic)
+      95  OAI.NumberTheory.Beal.ScaledModel.WindowLaws.casesOn  (OAI.NumberTheory.Beal.Profile.Rules)
+      95  OAI.NumberTheory.Beal.ScaledModel.WindowLaws.recOn  (OAI.NumberTheory.Beal.Profile.Rules)
+      91  OAI.NumberTheory.Beal.Jets.Design.eventually  (OAI.NumberTheory.Beal.JetBounds.Optimization)
+      70  OAI.NumberTheory.Beal.LocalModel.interp_layer  (OAI.NumberTheory.Beal.Profile.RasterInterpolation)
+      70  OAI.NumberTheory.Beal.Mordell.Case.steps  (OAI.NumberTheory.Beal.Mordell.Key)
+      67  OAI.NumberTheory.Beal.LocalModel.H.localize  (OAI.NumberTheory.Beal.Profile.ProductLocalize)
+      65  OAI.NumberTheory.Beal.Degree.Penalty.transfer  (OAI.NumberTheory.Beal.Degree.Transfer)
+      65  OAI.NumberTheory.Beal.Jets.Clearing.exists_clearing  (OAI.NumberTheory.Beal.JetBounds.Clear)
+      65  OAI.NumberTheory.Beal.LocalModel.G.exists_lsc  (OAI.NumberTheory.Beal.Profile.RasterDensity)

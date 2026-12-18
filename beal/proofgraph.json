@@ -1,13 +1,1017 @@
 {
   "format": "pwb-proofgraph",
   "version": 1,
-  "main": "thm-beal",
+  "main": "cmp-beal",
   "ranking_rules": "rank-v1",
   "nodes": [
     {
-      "id": "def-beal",
+      "id": "thm-beal",
+      "kind": "theorem",
+      "text": "If \\(x,y,z\\) are positive integers and \\[ x^i+y^j=z^k,\\qquad i,j,k\\in\\Z,\\quad i,j,k\\ge3, \\] then some prime divides all three of \\(x,y,z\\).",
+      "uses": [
+        "thm-orders",
+        "lem-bounded",
+        "lem-cubic",
+        "lem-large"
+      ],
+      "lean": [
+        {
+          "name": "OAI.NumberTheory.Beal.conjecture",
+          "found": true,
+          "statement": "∀ (a b c x y z : ℕ),\n  0 < a → 0 < b → 0 < c → 3 ≤ x → 3 ≤ y → 3 ≤ z → a ^ x + b ^ y = c ^ z → ∃ p, Nat.Prime p ∧ p ∣ a ∧ p ∣ b ∧ p ∣ c",
+          "uses_sorry": false,
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "file": "OAI/NumberTheory/Beal/Main.lean",
+          "line_start": 30,
+          "line_end": 44
+        }
+      ],
+      "mathlib": [],
+      "content_hash": "bd31d2e8c03f908c7bb5c417aa851be89e06c58ab6fa757c12573675b42af374",
+      "status": "lean-checked",
+      "rank": {
+        "score": 55,
+        "reasons": [
+          "paper and Lean dependencies differ",
+          "4 dependent steps",
+          "1 step from the main theorem"
+        ]
+      },
+      "label": "Theorem 1.1 (Beal's conjecture)"
+    },
+    {
+      "id": "thm-orders",
+      "kind": "theorem",
+      "text": "In every primitive sum of \\(3\\)-full integers, \\begin{align*} M&<2^{65} P(T_iT_j)^{37500/5027} && (i\\ne j),\\\\ M&<2^{42} P(T_1T_2T_3)^{17550000/4362877}. \\end{align*} If in at least two of these terms every prime divisor other than \\(3\\) occurs to order at least four, then \\(M<2^{57}\\).",
+      "uses": [
+        "lem-combine",
+        "lem-arch",
+        "lem-Dtwo",
+        "lem-Dthree",
+        "lem-F4good",
+        "lem-F4inc",
+        "lem-Xtwo",
+        "lem-Xthree"
+      ],
+      "lean": [],
+      "mathlib": [],
+      "content_hash": "ac21ff8b2d00cf50559235526713babe1eca6b326f94f499138f5dadc08b2be8",
+      "status": "not-formalized",
+      "rank": {
+        "score": 74,
+        "reasons": [
+          "not formalized",
+          "6 dependent steps",
+          "2 steps from the main theorem"
+        ]
+      },
+      "label": "Theorem 1.2 (Primes of order three)"
+    },
+    {
+      "id": "thm-eisenstein",
+      "kind": "theorem",
+      "text": "Every primitive sum of \\(4\\)-full Eisenstein integers satisfies \\[ H<37.54,\\qquad M<2^{55}. \\]",
+      "uses": [
+        "lem-F4good",
+        "lem-Xtwo",
+        "lem-Xthree",
+        "lem-F3mono"
+      ],
+      "lean": [],
+      "mathlib": [],
+      "content_hash": "7a5e4b61b2c61cbd201a58db421dcbaa3cdbb7f51982061763abfe48ff6e73c0",
+      "status": "not-formalized",
+      "rank": {
+        "score": 78,
+        "reasons": [
+          "not formalized",
+          "8 dependent steps",
+          "3 steps from the main theorem"
+        ]
+      },
+      "label": "Theorem 1.3 (Eisenstein integers)"
+    },
+    {
+      "id": "lem-bounded",
+      "kind": "lemma",
+      "text": "There is no primitive sum \\(x^i+y^j=z^k<2^{57}\\) with positive integers \\(x,y,z\\) and integer exponents \\(i,j,k\\ge3\\), at most one of which equals three.",
+      "uses": [],
+      "lean": [],
+      "mathlib": [],
+      "content_hash": "0f05e86c036dfceffbba7bd52b3cc0ac1a74baf1261f0f89ea7dac9fbd58cbfa",
+      "status": "not-formalized",
+      "rank": {
+        "score": 74,
+        "reasons": [
+          "not formalized",
+          "6 dependent steps",
+          "2 steps from the main theorem"
+        ]
+      },
+      "label": "Lemma 2.1 (Finite computation)"
+    },
+    {
+      "id": "lem-fourier",
+      "kind": "lemma",
+      "text": "Let \\(x,y,z\\) be pairwise coprime nonzero integers with \\(z>0\\) and \\(x^3+y^3=z^k\\) for an integer \\(k\\ge3\\). Put \\[ S=x+y,\\qquad \\beta=\\zeta x+\\zeta^2y,\\qquad Q=\\beta\\bar\\beta=x^2-xy+y^2,\\qquad j=\\mathbf1_{3\\mid S}. \\] Then \\(S>0\\), \\(v_3(Q)=j\\), and \\(Q/3^j\\) is coprime to \\(6S\\). The three terms \\[ \\frac S{\\rho^j},\\qquad \\frac\\beta{\\rho^j},\\qquad \\frac{\\bar\\beta}{\\rho^j} \\] form a primitive sum in \\(\\E\\). Outside \\((\\rho)\\) all prime ideal orders in this sum are multiples of \\(k\\). The last two terms have order zero at \\((\\rho)\\). If \\(k\\ge4\\), all three terms are \\(4\\)-full and, writing \\(M\\) for their maximum modulus, we have \\[ 7^k\\le Q/3^j\\le M^2<e^{75.08},\\qquad k\\le38. \\]",
+      "uses": [
+        "thm-eisenstein"
+      ],
+      "lean": [],
+      "mathlib": [],
+      "content_hash": "70e5f2f9ece0a549b95254a9ead8c9343eead0ebbc5e8f82ac8c87c9974927d0",
+      "status": "not-formalized",
+      "rank": {
+        "score": 75,
+        "reasons": [
+          "not formalized",
+          "7 dependent steps",
+          "3 steps from the main theorem"
+        ]
+      },
+      "label": "Lemma 2.2"
+    },
+    {
+      "id": "lem-cubic",
+      "kind": "lemma",
+      "text": "Three nonzero cubes in $\\Z$ cannot sum to zero.",
+      "uses": [
+        "lem-fourier"
+      ],
+      "lean": [],
+      "mathlib": [],
+      "content_hash": "295a9e9c56d35896a3eabf4ef457219f02f5f5c0c8501c681b99a90c066c7770",
+      "status": "not-formalized",
+      "rank": {
+        "score": 71,
+        "reasons": [
+          "not formalized",
+          "5 dependent steps",
+          "2 steps from the main theorem"
+        ]
+      },
+      "label": "Lemma 2.3"
+    },
+    {
+      "id": "lem-large",
+      "kind": "lemma",
+      "text": "For every prime $p\\ge7$ there are no pairwise coprime nonzero integers $x,y,z$ with $z>0$ and $x^3+y^3=z^p$.",
+      "uses": [
+        "lem-fourier",
+        "thm-eisenstein"
+      ],
+      "lean": [],
+      "mathlib": [],
+      "content_hash": "7c5eef80afdf6354cb0795e3751363f46cda0d18801df1a81373088b91db0e53",
+      "status": "not-formalized",
+      "rank": {
+        "score": 71,
+        "reasons": [
+          "not formalized",
+          "5 dependent steps",
+          "2 steps from the main theorem"
+        ]
+      },
+      "label": "Lemma 2.4"
+    },
+    {
+      "id": "lem-irr",
+      "kind": "lemma",
+      "text": "Every mark \\(P_U\\) above a primitive sum \\(A=B+C\\) is nonrational in the following two cases. On \\(D\\) take \\(A,B,C\\in\\Z\\) with \\(|A|\\le\\min(|B|,|C|)\\). On \\(X\\) take any \\(A,B,C\\in\\E\\).",
+      "uses": [],
+      "lean": [],
+      "mathlib": [],
+      "content_hash": "41e0430b8eabfc80f7b39fef8828fa0fa4aacb7f1a00247731a807adf318c429",
+      "status": "not-formalized",
+      "rank": {
+        "score": 40,
+        "reasons": [
+          "not formalized"
+        ]
+      },
+      "label": "Lemma 3.1"
+    },
+    {
+      "id": "lem-F3height",
+      "kind": "lemma",
+      "text": "For a primitive sum as in Equation~\\eqref{eq:F3maps}, take \\(\\mathcal R=R_D\\) on \\(D\\) and \\(\\mathcal R=R_X^*\\) on \\(X\\). The mean height is \\begin{equation} \\overline{h(P_U)} =\\frac{H}{3m}+\\frac14\\log3+\\mathcal R(a,b,c) -\\big\\langle\\overline{\\delta_v}\\big\\rangle_2\\log2 -\\big\\langle\\overline{\\delta_v}\\big\\rangle_3\\log3 . \\end{equation} On \\(D\\) the formula holds for each mark with the bars omitted.",
+      "uses": [],
+      "lean": [],
+      "mathlib": [],
+      "content_hash": "51c98dd60cdf264f06a417355ce4c0d713bc5c57350430d1e2cb53a0360a4e2f",
+      "status": "not-formalized",
+      "rank": {
+        "score": 40,
+        "reasons": [
+          "not formalized"
+        ]
+      },
+      "label": "Lemma 3.2"
+    },
+    {
+      "id": "lem-F3mono",
+      "kind": "lemma",
+      "text": "On \\(a,b,c>0\\), \\(a\\le b+c\\), both \\(R_D\\) and \\(R_X^*\\) are nondecreasing in each variable. For \\(h>0\\) they satisfy \\[ R_D(ha,hb,hc)=R_D(a,b,c)+\\tfrac16\\log h,\\qquad R_X^*(ha,hb,hc)=R_X^*(a,b,c)+\\tfrac1{12}\\log h . \\] Moreover \\begin{equation} R_X^*(a,b,c) \\le \\tfrac12\\log Z_q\\bigl(\\tfrac12\\exp(2R_D(a,b,c))\\bigr) \\le \\tfrac12\\log Z_q(s^{1/3})=:R_X(b,c). \\end{equation} Both inequalities are strict for \\(a<b+c\\).",
+      "uses": [],
+      "lean": [],
+      "mathlib": [],
+      "content_hash": "70d6eef987bad8c5c66a7a0d24f4d1862e601fbb941c1a6d9fd6a844ef1b7d8a",
+      "status": "not-formalized",
+      "rank": {
+        "score": 79,
+        "reasons": [
+          "not formalized",
+          "9 dependent steps",
+          "4 steps from the main theorem"
+        ]
+      },
+      "label": "Lemma 3.3"
+    },
+    {
+      "id": "lem-Fcoefficient",
+      "kind": "lemma",
+      "text": "For algebraic arguments over \\(\\Q_p\\), \\(\\partial\\) obeys the product rule when the brackets multiply compatibly. For \\(t\\ne0\\) put \\(\\partial\\log t=(\\partial t)/t\\). With \\(\\xi\\) fixed, changing the roots for \\(t\\) changes \\(\\partial\\log t\\) by an integral element. For a polynomial \\(Q\\) over \\(\\Z_p\\) and integral algebraic arguments \\(\\mathbf t\\), \\[ Q(\\mathbf t)=0\\quad\\Longrightarrow\\quad \\sum_i Q_{X_i}(\\mathbf t)\\,\\partial t_i\\in\\OO_{\\C_p}. \\] In a finite tame extension of \\(\\Q_p\\) of ramification index \\(e_0\\), \\[ \\mathrm v(\\partial\\log t)\\ge-1\\quad(t\\ne0),\\qquad \\mathrm v(\\partial t)\\ge\\max\\{-1+1/e_0,\\mathrm v(t)-1\\} \\quad(t\\ \\text{integral}). \\] For an unramified unit \\(a\\) and \\(m\\in\\Z\\), \\(\\partial\\log(p^m a)\\equiv m/p\\pmod{\\OO_{\\C_p}}\\).",
+      "uses": [],
+      "lean": [],
+      "mathlib": [],
+      "content_hash": "30b79f310829960ad8f4b90869c8f4a941506bd41d324aa92ba1f204f49952d6",
+      "status": "not-formalized",
+      "rank": {
+        "score": 82,
+        "reasons": [
+          "not formalized",
+          "21 dependent steps",
+          "4 steps from the main theorem"
+        ]
+      },
+      "label": "Lemma 4.1 (First-order coefficients)"
+    },
+    {
+      "id": "lem-Fpair",
+      "kind": "lemma",
+      "text": "Assume Equation~\\eqref{Fdata}. Let \\(1\\le u<p\\), \\(q=p^k\\) with integer \\(k\\ge1\\), and suppose the slots at \\(u,qu\\) have orders \\(2,j\\). Put \\(x=wu\\). Since \\(dR(qu)=dR(u)/q\\), each upper pivot carries weight \\(1/q\\) against \\(dR(u)\\). For any measurable choice of disjoint pairs we may replace \\(I_2(x)+I_j(qx)/q\\) in Equation~\\eqref{Fisolated} as follows. \\begin{enumerate}[label=\\textup{(\\roman*)}] \\item For \\(j=1\\) and \\(x\\le c\\) we may use \\begin{equation} \\begin{aligned} J_q(x;c,d)=\\min\\big\\{&x/2+c/q,\\ x/2+d+1/q,\\\\ &3x/2+2/q,\\ d-x/2+(c+1)/q\\big\\}. \\end{aligned} \\end{equation} For \\(c=w=0\\) and \\(d\\le0\\) this is \\(\\min\\{0,d+1/q\\}\\). More precisely, fix a bracket of \\(s\\) independently of \\(x,q\\) and put \\(\\delta=\\mathrm v(\\partial s)\\). When the two layers at \\(u\\) are read first, their sum is \\(L=\\min(x,\\delta)\\) and the upper pivot satisfies \\[ m_{k,0}(u)/q\\ \\ge\\ J_q(x;c,\\delta)-L . \\] Use the same minimum in Equation~\\eqref{FJ} even if \\(\\delta>c\\), including \\(\\delta=+\\infty\\). \\item For \\(j=2\\), \\(q=p\\), \\(w=0\\) and \\(d\\le0\\) we may use \\begin{equation} \\min\\{0,(2+(p+1)d)/p\\}. \\end{equation} \\end{enumerate}",
+      "uses": [],
+      "lean": [],
+      "mathlib": [],
+      "content_hash": "0b01e54df9b61023eb42e3c017001439bebc6515f08b760870f247ecfef61777",
+      "status": "not-formalized",
+      "rank": {
+        "score": 80,
+        "reasons": [
+          "not formalized",
+          "18 dependent steps",
+          "5 steps from the main theorem"
+        ]
+      },
+      "label": "Lemma 4.2 (Two frequencies)"
+    },
+    {
+      "id": "lem-F4inc",
+      "kind": "lemma",
+      "text": "Let \\(s'\\ge0\\). On a flag of height \\(S_j\\), suppose that both \\((c,d)\\) and \\((c+s',d+s')\\) satisfy Equation~\\eqref{Fdata}. When passing from the first bounds to the second, increase \\(w\\) by \\(s'w_j\\), where \\(w_j\\) is the weight for this cover in the row \\(c=d=1\\) of Equation~\\eqref{eq:weightcheck}. Then the lower bound for \\(g_v\\) in Equation~\\eqref{Fisolated} increases by at least \\(s'T_j\\) on \\(D\\) or \\(s'T_{X,j}\\) on \\(X\\), where \\[ T_0=.29349,\\qquad T_1=.107545,\\qquad T_{X,0}=.30977,\\qquad T_{X,1}=.15530 . \\] On \\(D\\) the same increment holds for \\(w\\le c/2\\) if we use \\(J_q(x;c,d)\\) from Equation~\\eqref{FJ} on a fixed measurable choice of disjoint pairs and isolated tests elsewhere.",
+      "uses": [],
+      "lean": [],
+      "mathlib": [],
+      "content_hash": "388ee400c2d435009f4116fa39453151e2591f37df448443b0d51b84952db873",
+      "status": "not-formalized",
+      "rank": {
+        "score": 84,
+        "reasons": [
+          "not formalized",
+          "20 dependent steps",
+          "3 steps from the main theorem"
+        ]
+      },
+      "label": "Lemma 5.1 (Increments)"
+    },
+    {
+      "id": "lem-F4off",
+      "kind": "lemma",
+      "text": "In an integral chart with \\(\\mathrm v(\\partial s)\\ge-\\ell\\), \\(\\ell\\ge0\\), take \\(c=w=0\\), \\(d=-\\ell\\). We can use the following lower bounds \\(\\mathcal O_{D,p}(\\ell)\\), \\(\\mathcal O_{X,p}(\\ell)\\) for \\(g_v\\). \\[ \\begin{array}{c|cc} p&\\mathcal O_{D,p}(\\ell)&\\mathcal O_{X,p}(\\ell)\\\\ \\midrule >3&-5\\ell/13&-\\ell/2\\\\[2pt] 2&-5\\ell/13+\\tfrac5{13}\\min\\{\\ell,1/2\\} &\\min\\{0,1/3-\\ell/2\\}\\\\[2pt] 3&-5\\ell/13+\\tfrac4{13}\\min\\{\\ell,1/3\\} &-5\\ell/18+\\min\\{0,(1-2\\ell)/9\\} \\end{array} \\]",
+      "uses": [
+        "lem-Fpair"
+      ],
+      "lean": [],
+      "mathlib": [],
+      "content_hash": "6d8402f25971a9ef20b5fa88ba464da5f16184723924b1ca80ad9846ee8e7b9a",
+      "status": "not-formalized",
+      "rank": {
+        "score": 82,
+        "reasons": [
+          "not formalized",
+          "17 dependent steps",
+          "4 steps from the main theorem"
+        ]
+      },
+      "label": "Lemma 5.2 (Zero weight)"
+    },
+    {
+      "id": "lem-F4good",
+      "kind": "lemma",
+      "text": "In the setting of Equation~\\eqref{eq:master}, take a place \\(v\\mid p\\) with \\(p>3\\). If all three terms are units at \\(v\\), we may take \\(\\overline{g_v}=0\\). Otherwise let \\(m\\) be the valuation of the unique divisible term. For \\(k\\in\\{3,4\\}\\) with \\(k\\le m\\), the following mean gains are available. \\[ \\begin{array}{c|c|l} &\\text{divisible term}&\\text{lower bound for }\\overline{g_v}\\\\ \\midrule D&B\\ (j=0),\\ C\\ (j=1)& kG_j(k)+(m-k)T_j/2\\\\ D&A&0\\\\ X&A&kG(k)+(m-k)T_X\\\\ X&B\\text{ or }C&-\\max(0,4-m)/8 \\end{array} \\] On \\(D\\) we also allow \\(m=1,2\\) in \\(C\\) with \\(\\gamma_v=mG_1(3)\\) and loss \\(\\lambda_v\\le .235\\).",
+      "uses": [
+        "lem-Fcoefficient",
+        "lem-F4off",
+        "lem-F4inc"
+      ],
+      "lean": [],
+      "mathlib": [],
+      "content_hash": "5aaa737861705ea560b8ffdbfd80deab84aaaff095d10f44b86c74cc5a45f402",
+      "status": "not-formalized",
+      "rank": {
+        "score": 84,
+        "reasons": [
+          "not formalized",
+          "15 dependent steps",
+          "3 steps from the main theorem"
+        ]
+      },
+      "label": "Lemma 5.3"
+    },
+    {
+      "id": "lem-Dtwo",
+      "kind": "lemma",
+      "text": "For a primitive sum \\(A=B+C\\) over \\(\\Z\\) on \\(D\\), let \\(v\\mid2\\) and write \\(m\\) for the order of the even term. Suppose first \\(m\\ge3\\). If \\(A\\) is even, take \\(\\gamma_v=0\\). Otherwise put \\(j=0\\) for \\(B\\) even and \\(j=1\\) for \\(C\\) even, and take \\[ \\gamma_v= \\begin{cases} 3G_j(4)&m=3,\\\\ 4G_j(4)+(m-4)T_j/2&m\\ge4. \\end{cases} \\] The table gives lower bounds for the saving \\(-\\lambda_v\\). The last column bounds its mean over the two orderings of \\(B,C\\), whichever term is even. \\[ \\begin{array}{c|ccc|c} & A\\text{ even}& B\\text{ even}& C\\text{ even}&\\text{mean}\\\\ \\midrule m=3 &4/13&.2383&.3081&.273\\\\ m\\ge4 &4/13&.3065&.3097&4/13 \\end{array} \\] The bounds hold also with target \\(mG_j(4)\\) on the measured terms. For \\(C\\) even of order \\(m=1,2\\), the target \\(mG_1(3)\\) gives \\(\\lambda_v\\le .04202-1/26,\\ .08404-5/26\\), respectively.",
+      "uses": [
+        "lem-Fcoefficient",
+        "lem-F4inc"
+      ],
+      "lean": [],
+      "mathlib": [],
+      "content_hash": "0b16cf936e677806e8f2634bca48ae7d3f4287957daeeb73caadec8d6f2a69c5",
+      "status": "not-formalized",
+      "rank": {
+        "score": 84,
+        "reasons": [
+          "not formalized",
+          "11 dependent steps",
+          "3 steps from the main theorem"
+        ]
+      },
+      "label": "Lemma 6.1"
+    },
+    {
+      "id": "lem-Xtwo",
+      "kind": "lemma",
+      "text": "Let \\(A=B+C\\) be primitive over \\(\\Z\\) or \\(\\E\\), and let \\(v\\mid2\\). Suppose each positive valuation of \\(A,B,C\\) at \\(v\\) is at least three. On \\(X\\), with \\(\\gamma_v=G(4)\\mathrm v(A)\\), we can bound the loss in Equation~\\eqref{eq:master} by \\[ \\lambda_v\\le \\begin{cases} 3G(4)-1/6 & \\mathrm v(A)\\ge3,\\\\ 7/24 & \\mathrm v(BC)=3,\\\\ 1/6 & \\mathrm v(A)=0,\\quad \\mathrm v(BC)\\ne3. \\end{cases} \\] In particular \\(\\lambda_v\\le1/6\\) unless \\(\\mathrm v(BC)=3\\).",
+      "uses": [
+        "lem-Fcoefficient",
+        "lem-F4off",
+        "lem-F4inc"
+      ],
+      "lean": [],
+      "mathlib": [],
+      "content_hash": "64de9b684245f727c5ca90de39a4b322d8cbcc1cb25cec2859dd6c9a8589e9f1",
+      "status": "not-formalized",
+      "rank": {
+        "score": 84,
+        "reasons": [
+          "not formalized",
+          "13 dependent steps",
+          "3 steps from the main theorem"
+        ]
+      },
+      "label": "Lemma 6.2"
+    },
+    {
+      "id": "lem-F4cube",
+      "kind": "lemma",
+      "text": "Let \\(F/\\Q_3\\) be a finite tame extension containing \\(\\rho\\), with ramification index \\(h\\). For \\(j\\in\\{0,1\\}\\) put \\(\\epsilon=(-1)^j\\). Suppose \\(q\\in F^\\times\\) has valuation \\(b\\ge3/2\\). All roots of \\((\\epsilon U)^3=1+q\\) lie in an unramified extension of \\(F\\). For each root one may take \\[ c=b-3/2+j,\\qquad d=\\max\\{c-1,-1+1/h\\}, \\qquad e=(1-j)/2 . \\] For \\(c>0\\) use a short flag if \\(j=0\\) and a long flag if \\(j=1\\). At \\(c=0\\) use an integral coordinate chart with weight zero.",
+      "uses": [
+        "lem-Fcoefficient"
+      ],
+      "lean": [],
+      "mathlib": [],
+      "content_hash": "dde1fa3a6f41dbddb9241979454469931bb31574ca0a7b0b185587d0519e96eb",
+      "status": "not-formalized",
+      "rank": {
+        "score": 82,
+        "reasons": [
+          "not formalized",
+          "17 dependent steps",
+          "4 steps from the main theorem"
+        ]
+      },
+      "label": "Lemma 6.3 (Cube roots near a sign)"
+    },
+    {
+      "id": "lem-Dthree",
+      "kind": "lemma",
+      "text": "For rational inputs on \\(D\\), suppose every positive order at \\(3\\) is at least three. At rates \\(G_0(4),G_1(4)\\) on \\(B,C\\), even at order three, the loss \\(\\lambda_v\\) in Equation~\\eqref{eq:master} is at most \\(7/78\\). At order \\(m\\ge4\\) in either measured term of index \\(j\\), we may raise the target from \\(mG_j(4)\\) to \\(4G_j(4)+(m-4)T_j/2\\). If we allow \\(C\\) to have order \\(m=1\\) or \\(2\\), the target \\(mG_1(3)\\) at these orders gives loss at most \\(7/78+.235\\).",
+      "uses": [
+        "lem-F4cube",
+        "lem-F4inc"
+      ],
+      "lean": [],
+      "mathlib": [],
+      "content_hash": "0f7ed10eedc540b1e0fd3d1cdb44e3d8933d69df46faf9ea377eef0cebb8d1f4",
+      "status": "not-formalized",
+      "rank": {
+        "score": 84,
+        "reasons": [
+          "not formalized",
+          "11 dependent steps",
+          "3 steps from the main theorem"
+        ]
+      },
+      "label": "Lemma 6.4 (The dihedral cover at three)"
+    },
+    {
+      "id": "lem-Xthree",
+      "kind": "lemma",
+      "text": "On \\(X\\) use \\(\\gamma_v=G(4)\\mathrm v(A)\\). For rational inputs with all positive orders at \\(3\\) at least three, \\(\\lambda_v\\le5/36\\). For Eisenstein inputs with all positive orders at \\(\\rho\\) at least four, \\(\\lambda_v\\le7/18\\).",
+      "uses": [
+        "lem-Fcoefficient",
+        "lem-F4cube",
+        "lem-F4inc"
+      ],
+      "lean": [],
+      "mathlib": [],
+      "content_hash": "a2d9b2e2ba4b50b0dfd370236ad41e9d23e9bfd47d54845f817441bd648ac653",
+      "status": "not-formalized",
+      "rank": {
+        "score": 84,
+        "reasons": [
+          "not formalized",
+          "13 dependent steps",
+          "3 steps from the main theorem"
+        ]
+      },
+      "label": "Lemma 6.5 (The cover \\(X\\) at three)"
+    },
+    {
+      "id": "lem-combine",
+      "kind": "lemma",
+      "text": "On \\(D\\), when \\(A\\) is smallest in modulus, either ordering of \\(B,C\\) gives \\begin{equation} g_0 L_B+g_1 L_C-.02210\\sigma(B)-.00910\\sigma(C) < H/6+R_D(a,b,c)+C_D(q_2), \\end{equation} where \\(C_D(q_2)=(1/4+7/78)\\log3+f_D-q_2\\log2\\) and \\(q_2\\) is the lower bound for the saving at two in Lemma~\\ref{lem:Dtwo}. On \\(X\\), measuring any term \\(T\\) gives \\begin{equation} \\Delta H< z\\Sigma-(z-d)\\sigma(T) +R_X^*(a_T,b,c)+C_X-G_4\\log a_T, \\end{equation} where one may take \\[ C_X=.31050-.0945\\,\\mathbf1_{2\\mid T}. \\] If neither of the other two terms has order three at \\(2\\), one may also take \\(C_X=.224\\).",
+      "uses": [
+        "lem-Dtwo",
+        "lem-F4good",
+        "lem-F4inc",
+        "lem-Dthree",
+        "lem-Xtwo",
+        "lem-Xthree"
+      ],
+      "lean": [],
+      "mathlib": [],
+      "content_hash": "38af86bbefb65e0a48b3c2527076c976435ecbda9fd5673ab9ccea30b1677c61",
+      "status": "not-formalized",
+      "rank": {
+        "score": 78,
+        "reasons": [
+          "not formalized",
+          "8 dependent steps",
+          "3 steps from the main theorem"
+        ]
+      },
+      "label": "Lemma 7.1"
+    },
+    {
+      "id": "lem-arch",
+      "kind": "lemma",
+      "text": "In the two inequalities of Lemma~\\ref{lem:combine}, we have \\[ \\begin{array}{c|ccc} a\\le &1/6&.455&1/2\\\\ \\midrule R_D< &.277&.309&.313 \\end{array} \\qquad R_X^*< \\begin{cases} .3652&a_T<1,\\\\ .368&a_T=1 . \\end{cases} \\]",
+      "uses": [
+        "lem-combine"
+      ],
+      "lean": [],
+      "mathlib": [],
+      "content_hash": "f7dd7eb55db5cb2be7830e79eab8bd5f13fbe822f2b24bf6cbc47c127102a212",
+      "status": "not-formalized",
+      "rank": {
+        "score": 75,
+        "reasons": [
+          "not formalized",
+          "7 dependent steps",
+          "3 steps from the main theorem"
+        ]
+      },
+      "label": "Lemma 7.2 (Archimedean bounds)"
+    },
+    {
+      "id": "cor-witness",
+      "kind": "corollary",
+      "text": "In every primitive sum of \\(3\\)-full rational integers, at least two terms each have a prime divisor \\(p\\ge5\\) of order exactly three. In particular, no primitive sum in \\(\\Z\\) has three \\(4\\)-full terms.",
+      "uses": [
+        "thm-orders",
+        "lem-bounded"
+      ],
+      "lean": [],
+      "mathlib": [],
+      "content_hash": "e895b2e1c2d8dc68f1ddfd08ea52603685310fa0cf205416743ad3f9a5f05830",
+      "status": "not-formalized",
+      "rank": {
+        "score": 40,
+        "reasons": [
+          "not formalized"
+        ]
+      },
+      "label": "Corollary 7.3"
+    },
+    {
+      "id": "prop-family",
+      "kind": "proposition",
+      "text": "Infinitely many triples of positive integers \\(m,n,h\\) give primitive sums \\[ m^3=n^3+9h^3,\\qquad v_{919}(m)=v_{271}(n)=v_{73}(h)=v_2(h)=v_3(h)=1. \\]",
+      "uses": [],
+      "lean": [],
+      "mathlib": [],
+      "content_hash": "a8a4be45d17b774c69b305d26c62f31ea8ae29351a59c70637e7174d79654d0f",
+      "status": "not-formalized",
+      "rank": {
+        "score": 40,
+        "reasons": [
+          "not formalized"
+        ]
+      },
+      "label": "Proposition 7.4"
+    },
+    {
+      "id": "thm-repunit",
+      "kind": "theorem",
+      "text": "For integers \\(x\\ge2\\) and \\(n\\ge12\\), some prime occurs to order one or two in \\(N_n(x)\\).",
+      "uses": [
+        "lem-F4good",
+        "lem-F4cube",
+        "lem-Dthree",
+        "lem-Dtwo",
+        "lem-F4inc"
+      ],
+      "lean": [],
+      "mathlib": [],
+      "content_hash": "b4da20c0e28786b6b660832bf9d3e70e85c6ab813703379beae90ac1d4b3f770",
+      "status": "not-formalized",
+      "rank": {
+        "score": 43,
+        "reasons": [
+          "not formalized",
+          "1 dependent step"
+        ]
+      },
+      "label": "Theorem 8.1 (Prime orders in repunits)"
+    },
+    {
+      "id": "cor-nagell",
+      "kind": "corollary",
+      "text": "The integer solutions of \\(N_n(x)=y^q\\) with \\(x,y>1\\), \\(n>2\\) and \\(q\\ge2\\) are \\[ (x,y,n,q)=(3,11,5,2),\\quad (7,20,4,2),\\quad (18,7,3,3). \\]",
+      "uses": [
+        "thm-repunit"
+      ],
+      "lean": [],
+      "mathlib": [],
+      "content_hash": "0055c831775d79ef51bfa2302086254ccdfb903dc917d2adcb11a1d012891230",
+      "status": "not-formalized",
+      "rank": {
+        "score": 40,
+        "reasons": [
+          "not formalized"
+        ]
+      },
+      "label": "Corollary 8.2 (Positive Nagell--Ljunggren equation)"
+    },
+    {
+      "id": "thm-catalan",
+      "kind": "theorem",
+      "text": "Let \\(x,y\\in\\Q^\\times\\), \\(\\epsilon,\\delta\\in\\{1,-1\\}\\) and let \\(i,j\\ge2\\) be integers with \\((i,j)\\ne(2,2)\\). If \\[ \\epsilon x^i+\\delta y^j=1, \\] then, up to interchanging the terms, \\((i,j)=(2,3)\\) and \\((\\epsilon x^i,\\delta y^j)=(9,-8)\\).",
+      "uses": [
+        "thm-beal",
+        "lem-quartic-square",
+        "lem-cube-square"
+      ],
+      "lean": [],
+      "mathlib": [],
+      "content_hash": "ea04923eb264db4bb4507c8d2517fc4672a1749d6a8dcea9891234db55553c42",
+      "status": "not-formalized",
+      "rank": {
+        "score": 43,
+        "reasons": [
+          "not formalized",
+          "1 dependent step"
+        ]
+      },
+      "label": "Theorem 9.1 (Signed rational Catalan equation)"
+    },
+    {
+      "id": "lem-quartic-square",
+      "kind": "lemma",
+      "text": "Neither \\(s^4+t^4\\) nor \\(s^4-t^4\\) is a nonzero square for nonzero integers \\(s,t\\).",
+      "uses": [],
+      "lean": [],
+      "mathlib": [],
+      "content_hash": "c79584417b86c48b934d6e048604c4bb58bd5a91775474b74c3f538e71d1b349",
+      "status": "not-formalized",
+      "rank": {
+        "score": 46,
+        "reasons": [
+          "not formalized",
+          "2 dependent steps"
+        ]
+      },
+      "label": "Lemma 9.2"
+    },
+    {
+      "id": "lem-cube-square",
+      "kind": "lemma",
+      "text": "For \\(\\sigma=\\pm1\\), the rational affine points on \\(v^2=u^3+\\sigma\\) are \\[ \\begin{array}{c|l} \\sigma & (u,v)\\\\ \\hline 1 & (-1,0),\\ (0,\\pm1),\\ (2,\\pm3)\\\\ -1 & (1,0). \\end{array} \\]",
+      "uses": [],
+      "lean": [],
+      "mathlib": [],
+      "content_hash": "4e045e968af4bfa5282389c57afda640a0a2164f10138f563df6354814961a21",
+      "status": "not-formalized",
+      "rank": {
+        "score": 46,
+        "reasons": [
+          "not formalized",
+          "2 dependent steps"
+        ]
+      },
+      "label": "Lemma 9.3"
+    },
+    {
+      "id": "cor-repeat",
+      "kind": "corollary",
+      "text": "For coprime nonzero integers \\(A,B\\) and positive integers \\(m,n,Z\\) with \\(m\\ge4\\) and \\(n\\ge2\\), one has \\(\\lvert A^m\\pm B^m\\rvert\\ne Z^n\\) for both choices of sign.",
+      "uses": [
+        "thm-beal",
+        "thm-catalan"
+      ],
+      "lean": [],
+      "mathlib": [],
+      "content_hash": "674934a7f42b87e72d96221f0d51301b34391ce51e0f2d760144cd4e682579cb",
+      "status": "not-formalized",
+      "rank": {
+        "score": 40,
+        "reasons": [
+          "not formalized"
+        ]
+      },
+      "label": "Corollary 9.4 (A repeated exponent)"
+    },
+    {
+      "id": "lean-spectral",
+      "kind": "lemma",
+      "text": "Lean step with no counterpart in the paper's numbering. Lean statement: OAI.NumberTheory.Beal.Spectral.SpectralInequality",
+      "uses": [],
+      "lean": [
+        {
+          "name": "OAI.NumberTheory.Beal.Spectral.inequality",
+          "found": true,
+          "statement": "OAI.NumberTheory.Beal.Spectral.SpectralInequality",
+          "uses_sorry": false,
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "file": "OAI/NumberTheory/Beal/SpectralBound/Inequality.lean",
+          "line_start": 21,
+          "line_end": 31
+        }
+      ],
+      "mathlib": [],
+      "content_hash": "9dd5530d7097ba641e8a383aa54a228c2f6b6cd10bc7b523b608ce2e0dfa1a1d",
+      "status": "lean-checked",
+      "rank": {
+        "score": 0,
+        "reasons": []
+      },
+      "label": "Lean: Spectral.inequality"
+    },
+    {
+      "id": "lean-local-bridge",
+      "kind": "lemma",
+      "text": "Lean step with no counterpart in the paper's numbering. Lean statement: OAI.NumberTheory.Beal.Cyclic.LocalBridge",
+      "uses": [],
+      "lean": [
+        {
+          "name": "OAI.NumberTheory.Beal.Cyclic.localBridge",
+          "found": true,
+          "statement": "OAI.NumberTheory.Beal.Cyclic.LocalBridge",
+          "uses_sorry": false,
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "file": "OAI/NumberTheory/Beal/Cyclic/LocalEstimate.lean",
+          "line_start": 88,
+          "line_end": 104
+        }
+      ],
+      "mathlib": [],
+      "content_hash": "367eddb79b8e43677a8a63f5a6c20532c8a97838c78160d819603c7ad1519305",
+      "status": "lean-checked",
+      "rank": {
+        "score": 0,
+        "reasons": []
+      },
+      "label": "Lean: Cyclic.localBridge"
+    },
+    {
+      "id": "lean-global",
+      "kind": "lemma",
+      "text": "Lean step with no counterpart in the paper's numbering. Lean statement: OAI.NumberTheory.Beal.Spectral.SpectralInequality → OAI.NumberTheory.Beal.Cyclic.LocalBridge → OAI.NumberTheory.Beal.Cyclic.Global OAI.NumberTheory.Beal.Cyclic.Shape.Local",
+      "uses": [],
+      "lean": [
+        {
+          "name": "OAI.NumberTheory.Beal.Cyclic.global_of_spectral",
+          "found": true,
+          "statement": "OAI.NumberTheory.Beal.Spectral.SpectralInequality →\n  OAI.NumberTheory.Beal.Cyclic.LocalBridge →\n    OAI.NumberTheory.Beal.Cyclic.Global OAI.NumberTheory.Beal.Cyclic.Shape.Local",
+          "uses_sorry": false,
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "file": "OAI/NumberTheory/Beal/Cyclic/Bridge.lean",
+          "line_start": 35,
+          "line_end": 65
+        }
+      ],
+      "mathlib": [],
+      "content_hash": "c92aa9e850c15b1212dc5f1b7b2be668b1d49d91ec1c98feb1b03f6a90304dbc",
+      "status": "lean-checked",
+      "rank": {
+        "score": 0,
+        "reasons": []
+      },
+      "label": "Lean: Cyclic.global_of_spectral"
+    },
+    {
+      "id": "lean-rational",
+      "kind": "lemma",
+      "text": "Lean step with no counterpart in the paper's numbering. Lean statement: OAI.NumberTheory.Beal.Cyclic.Global OAI.NumberTheory.Beal.Cyclic.Shape.Local → OAI.NumberTheory.Beal.Cyclic.RationalBounds",
+      "uses": [],
+      "lean": [
+        {
+          "name": "OAI.NumberTheory.Beal.Cyclic.rationalBounds",
+          "found": true,
+          "statement": "OAI.NumberTheory.Beal.Cyclic.Global OAI.NumberTheory.Beal.Cyclic.Shape.Local →\n  OAI.NumberTheory.Beal.Cyclic.RationalBounds",
+          "uses_sorry": false,
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "file": "OAI/NumberTheory/Beal/Cyclic/Rational.lean",
+          "line_start": 179,
+          "line_end": 189
+        }
+      ],
+      "mathlib": [],
+      "content_hash": "cf2f0317fde8b709bb1a44d718c88a63654013c44f53080766410132e63f93d2",
+      "status": "lean-checked",
+      "rank": {
+        "score": 0,
+        "reasons": []
+      },
+      "label": "Lean: Cyclic.rationalBounds"
+    },
+    {
+      "id": "lean-degree-six",
+      "kind": "lemma",
+      "text": "Lean step with no counterpart in the paper's numbering. Lean statement: OAI.NumberTheory.Beal.Cyclic.Global OAI.NumberTheory.Beal.Cyclic.Shape.Local → OAI.NumberTheory.Beal.Cyclic.DegreeSix",
+      "uses": [],
+      "lean": [
+        {
+          "name": "OAI.NumberTheory.Beal.Cyclic.degreeSix_of_global",
+          "found": true,
+          "statement": "OAI.NumberTheory.Beal.Cyclic.Global OAI.NumberTheory.Beal.Cyclic.Shape.Local → OAI.NumberTheory.Beal.Cyclic.DegreeSix",
+          "uses_sorry": false,
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "file": "OAI/NumberTheory/Beal/Cyclic/DegreeSixBound.lean",
+          "line_start": 316,
+          "line_end": 349
+        }
+      ],
+      "mathlib": [],
+      "content_hash": "273c651193ca9130b187636310cdc1597f9edeec83deb750bed1476730bff4da",
+      "status": "lean-checked",
+      "rank": {
+        "score": 0,
+        "reasons": []
+      },
+      "label": "Lean: Cyclic.degreeSix_of_global"
+    },
+    {
+      "id": "lean-degree-twelve",
+      "kind": "lemma",
+      "text": "Lean step with no counterpart in the paper's numbering. Lean statement: OAI.NumberTheory.Beal.Cyclic.Global OAI.NumberTheory.Beal.Cyclic.Shape.Local → OAI.NumberTheory.Beal.Cyclic.DegreeTwelve",
+      "uses": [],
+      "lean": [
+        {
+          "name": "OAI.NumberTheory.Beal.Cyclic.degreeTwelve_of_global",
+          "found": true,
+          "statement": "OAI.NumberTheory.Beal.Cyclic.Global OAI.NumberTheory.Beal.Cyclic.Shape.Local → OAI.NumberTheory.Beal.Cyclic.DegreeTwelve",
+          "uses_sorry": false,
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "file": "OAI/NumberTheory/Beal/Cyclic/DegreeTwelveEstimate.lean",
+          "line_start": 45,
+          "line_end": 60
+        }
+      ],
+      "mathlib": [],
+      "content_hash": "710cbd2d3e6783a7ea10eb6f53bb148042f9122ab359d83a97286fa17620ba99",
+      "status": "lean-checked",
+      "rank": {
+        "score": 0,
+        "reasons": []
+      },
+      "label": "Lean: Cyclic.degreeTwelve_of_global"
+    },
+    {
+      "id": "lean-pairs",
+      "kind": "lemma",
+      "text": "Lean step with no counterpart in the paper's numbering. All reduced signatures with smallest exponent at least four or middle exponent at least five. Lean statement: OAI.NumberTheory.Beal.Cyclic.RationalBounds → OAI.NumberTheory.Beal.Cyclic.DegreeSix → OAI.NumberTheory.Beal.Cyclic.DegreeTwelve → ∀ ⦃i j k : ℕ⦄, OAI.NumberTheory.Beal.ReducedExponent i → OAI.NumberTheory.Beal.ReducedExponent j → OAI.NumberTheory.Beal.ReducedExponent k → i ≤ j → j ≤ k → i ≥ 4 ∨ j ≥ 5 → OAI.NumberTheory.Beal.Exclude i j k",
+      "uses": [],
+      "lean": [
+        {
+          "name": "OAI.NumberTheory.Beal.Pair.exclude",
+          "found": true,
+          "statement": "OAI.NumberTheory.Beal.Cyclic.RationalBounds →\n  OAI.NumberTheory.Beal.Cyclic.DegreeSix →\n    OAI.NumberTheory.Beal.Cyclic.DegreeTwelve →\n      ∀ ⦃i j k : ℕ⦄,\n        OAI.NumberTheory.Beal.ReducedExponent i →\n          OAI.NumberTheory.Beal.ReducedExponent j →\n            OAI.NumberTheory.Beal.ReducedExponent k →\n              i ≤ j → j ≤ k → i ≥ 4 ∨ j ≥ 5 → OAI.NumberTheory.Beal.Exclude i j k",
+          "uses_sorry": false,
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "file": "OAI/NumberTheory/Beal/Pair.lean",
+          "line_start": 218,
+          "line_end": 231
+        }
+      ],
+      "mathlib": [],
+      "content_hash": "4f9bc764086817b0b6b875b9c516eb33e19a92e93f2e888866ae155c8bde5585",
+      "status": "lean-checked",
+      "rank": {
+        "score": 0,
+        "reasons": []
+      },
+      "label": "Lean: Pair.exclude"
+    },
+    {
+      "id": "lean-33k",
+      "kind": "lemma",
+      "text": "Lean step with no counterpart in the paper's numbering. Lean statement: OAI.NumberTheory.Beal.Cyclic.Global OAI.NumberTheory.Beal.Cyclic.Shape.Local → ∀ ⦃k : ℕ⦄, Nat.Prime k → 5 ≤ k → OAI.NumberTheory.Beal.Exclude 3 3 k",
+      "uses": [],
+      "lean": [
+        {
+          "name": "OAI.NumberTheory.Beal.exclude33k",
+          "found": true,
+          "statement": "OAI.NumberTheory.Beal.Cyclic.Global OAI.NumberTheory.Beal.Cyclic.Shape.Local →\n  ∀ ⦃k : ℕ⦄, Nat.Prime k → 5 ≤ k → OAI.NumberTheory.Beal.Exclude 3 3 k",
+          "uses_sorry": false,
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "file": "OAI/NumberTheory/Beal/TwoCubes/Main.lean",
+          "line_start": 25,
+          "line_end": 42
+        }
+      ],
+      "mathlib": [],
+      "content_hash": "8eb6458bee9ce5448ae372bf820fe0fd698bc81ea6c5f1e85e6a3d2e0d90922a",
+      "status": "lean-checked",
+      "rank": {
+        "score": 0,
+        "reasons": []
+      },
+      "label": "Lean: exclude33k"
+    },
+    {
+      "id": "lean-345",
+      "kind": "lemma",
+      "text": "Lean step with no counterpart in the paper's numbering. Lean statement: OAI.NumberTheory.Beal.Cyclic.DegreeSix → OAI.NumberTheory.Beal.Cyclic.DegreeTwelve → OAI.NumberTheory.Beal.Exclude 3 4 5",
+      "uses": [],
+      "lean": [
+        {
+          "name": "OAI.NumberTheory.Beal.Edwards.exclude345",
+          "found": true,
+          "statement": "OAI.NumberTheory.Beal.Cyclic.DegreeSix → OAI.NumberTheory.Beal.Cyclic.DegreeTwelve → OAI.NumberTheory.Beal.Exclude 3 4 5",
+          "uses_sorry": false,
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "file": "OAI/NumberTheory/Beal/Edwards/Main.lean",
+          "line_start": 15,
+          "line_end": 20
+        }
+      ],
+      "mathlib": [],
+      "content_hash": "1a7ae9d22bdb71217efeefb7692543a32142dc6c0da93a4d7f6cef856a489032",
+      "status": "lean-checked",
+      "rank": {
+        "score": 0,
+        "reasons": []
+      },
+      "label": "Lean: Edwards.exclude345"
+    },
+    {
+      "id": "lean-347",
+      "kind": "lemma",
+      "text": "Lean step with no counterpart in the paper's numbering. No primitive solution to U⁴ + V³ = Z⁷ in nonzero signed integers with height ≤ 2²⁴⁰. Lean statement: OAI.NumberTheory.Beal.Klein.HeightExclusion",
+      "uses": [],
+      "lean": [
+        {
+          "name": "OAI.NumberTheory.Beal.Klein.finite347",
+          "found": true,
+          "statement": "OAI.NumberTheory.Beal.Klein.HeightExclusion",
+          "uses_sorry": false,
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "file": "OAI/NumberTheory/Beal/Klein/Signature347.lean",
+          "line_start": 16,
+          "line_end": 23
+        }
+      ],
+      "mathlib": [],
+      "content_hash": "b321dff36d8adc2cb8e24fa0cbfe53b8f92b4e8d5611387f4ef03ad9f498aa22",
+      "status": "lean-checked",
+      "rank": {
+        "score": 0,
+        "reasons": []
+      },
+      "label": "Lean: Klein.finite347"
+    },
+    {
+      "id": "lean-34k",
+      "kind": "lemma",
+      "text": "Lean step with no counterpart in the paper's numbering. Lean statement: OAI.NumberTheory.Beal.Cyclic.RationalBounds → OAI.NumberTheory.Beal.Cyclic.DegreeSix → OAI.NumberTheory.Beal.Cyclic.DegreeTwelve → OAI.NumberTheory.Beal.Klein.HeightExclusion → ∀ ⦃k : ℕ⦄, Nat.Prime k → 7 ≤ k → OAI.NumberTheory.Beal.Exclude 3 4 k",
+      "uses": [],
+      "lean": [
+        {
+          "name": "OAI.NumberTheory.Beal.Mordell.exclude34",
+          "found": true,
+          "statement": "OAI.NumberTheory.Beal.Cyclic.RationalBounds →\n  OAI.NumberTheory.Beal.Cyclic.DegreeSix →\n    OAI.NumberTheory.Beal.Cyclic.DegreeTwelve →\n      OAI.NumberTheory.Beal.Klein.HeightExclusion → ∀ ⦃k : ℕ⦄, Nat.Prime k → 7 ≤ k → OAI.NumberTheory.Beal.Exclude 3 4 k",
+          "uses_sorry": false,
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "file": "OAI/NumberTheory/Beal/Mordell/Signature34.lean",
+          "line_start": 94,
+          "line_end": 142
+        }
+      ],
+      "mathlib": [],
+      "content_hash": "1aac97ad5c5e33fe4edafe6308d3328a88093c31df68172b38ea951de0910d31",
+      "status": "lean-checked",
+      "rank": {
+        "score": 0,
+        "reasons": []
+      },
+      "label": "Lean: Mordell.exclude34"
+    },
+    {
+      "id": "lean-families",
+      "kind": "lemma",
+      "text": "Lean step with no counterpart in the paper's numbering. Beal's conjecture follows by excluding four families of sorted reduced signatures. They are `i ≥ 4 ∨ j ≥ 5`, `(3,3,p)` for primes `p ≥ 5`, `(3,4,5)` and `(3,4,p)` for primes `p ≥ 7`. The exclusions for `(3,3,3)`, `(3,3,4)` and `(3,4,4)` are in `SmallSignatures`. Lean statement: (∀ ⦃i j k : ℕ⦄, OAI.NumberTheory.Beal.ReducedExponent i → OAI.NumberTheory.Beal.ReducedExponent j → OAI.NumberTheory.Beal.ReducedExponent k → i ≤ j → j ≤ k → i ≥ 4 ∨ j ≥ 5 → OAI.NumberTheory.Beal.Exclude i j k) → (∀ ⦃k : ℕ⦄, Nat.Prime k → 5 ≤ k → OAI.NumberTheory.Beal.Exclude 3 3 k) → OAI.NumberTheory.Beal.Exclude 3 4 5 → (∀ ⦃k : ℕ⦄, Nat.Prime k → 7 ≤ k → OAI.NumberTheory.Beal.Exclude 3 4 k) → ∀ (a b c x y z : ℕ), 0 < a → 0 < b → 0 < c → 3 ≤ x → 3 ≤ y → 3 ≤ z → a ^ x + b ^ y = c ^ z → ∃ p, Nat.Prime p ∧ p ∣ a ∧ p ∣ b ∧ p ∣ c",
+      "uses": [],
+      "lean": [
+        {
+          "name": "OAI.NumberTheory.Beal.conjecture_of_signature_families",
+          "found": true,
+          "statement": "(∀ ⦃i j k : ℕ⦄,\n    OAI.NumberTheory.Beal.ReducedExponent i →\n      OAI.NumberTheory.Beal.ReducedExponent j →\n        OAI.NumberTheory.Beal.ReducedExponent k → i ≤ j → j ≤ k → i ≥ 4 ∨ j ≥ 5 → OAI.NumberTheory.Beal.Exclude i j k) →\n  (∀ ⦃k : ℕ⦄, Nat.Prime k → 5 ≤ k → OAI.NumberTheory.Beal.Exclude 3 3 k) →\n    OAI.NumberTheory.Beal.Exclude 3 4 5 →\n      (∀ ⦃k : ℕ⦄, Nat.Prime k → 7 ≤ k → OAI.NumberTheory.Beal.Exclude 3 4 k) →\n        ∀ (a b c x y z : ℕ),\n          0 < a →\n            0 < b → 0 < c → 3 ≤ x → 3 ≤ y → 3 ≤ z → a ^ x + b ^ y = c ^ z → ∃ p, Nat.Prime p ∧ p ∣ a ∧ p ∣ b ∧ p ∣ c",
+          "uses_sorry": false,
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "file": "OAI/NumberTheory/Beal/Signatures.lean",
+          "line_start": 52,
+          "line_end": 81
+        }
+      ],
+      "mathlib": [],
+      "content_hash": "c94ce79aa352b9c036f9d20e5f5c94c2610f62b1efb5935a313405f39931ecf2",
+      "status": "lean-checked",
+      "rank": {
+        "score": 0,
+        "reasons": []
+      },
+      "label": "Lean: conjecture_of_signature_families"
+    },
+    {
+      "id": "cmp-statement",
       "kind": "definition",
-      "text": "For natural numbers $A, B, C \\ne 0$ and exponents $x, y, z > 2$, if $A^x + B^y = C^z$ then $\\gcd(A, B, C) > 1$.",
+      "text": "For natural numbers $A, B, C \\ne 0$ and exponents $x, y, z > 2$, if $A^x + B^y = C^z$ then $\\gcd(A, B, C) > 1$. (ComparatorChallenges/Beal.lean; not in the paper.)",
       "uses": [],
       "lean": [
         {
@@ -26,7 +1030,7 @@
         }
       ],
       "mathlib": [],
-      "content_hash": "818d4d16385f33dff8849db634a0b90ba3ff1af2abf5be5b7022109d5023fbd0",
+      "content_hash": "89891f59b2255aed4b80b5d09b5617892de32b74891b35a37e305ccec2456033",
       "status": "lean-checked",
       "rank": {
         "score": 24,
@@ -35,48 +1039,15 @@
           "1 step from the main theorem"
         ]
       },
-      "label": "Beal statement (Formal Conjectures form)"
+      "label": "Comparator statement (Formal Conjectures)"
     },
     {
-      "id": "thm-common-prime",
+      "id": "cmp-beal",
       "kind": "theorem",
-      "text": "Every solution of $a^x + b^y = c^z$ in positive integers with $x, y, z \\ge 3$ has a prime dividing $a$, $b$ and $c$.",
-      "uses": [],
-      "lean": [
-        {
-          "name": "OAI.NumberTheory.Beal.conjecture",
-          "found": true,
-          "statement": "∀ (a b c x y z : ℕ),\n  0 < a → 0 < b → 0 < c → 3 ≤ x → 3 ≤ y → 3 ≤ z → a ^ x + b ^ y = c ^ z → ∃ p, Nat.Prime p ∧ p ∣ a ∧ p ∣ b ∧ p ∣ c",
-          "uses_sorry": false,
-          "axioms": [
-            "Classical.choice",
-            "Quot.sound",
-            "propext"
-          ],
-          "file": "OAI/NumberTheory/Beal/Main.lean",
-          "line_start": 30,
-          "line_end": 44
-        }
-      ],
-      "mathlib": [],
-      "content_hash": "ef6de9c69ca82897f048c8dbffb8082b50b06836272eae2c103a2e740799bb02",
-      "status": "lean-checked",
-      "rank": {
-        "score": 24,
-        "reasons": [
-          "2 dependent steps",
-          "1 step from the main theorem"
-        ]
-      },
-      "label": "Main theorem (common prime)"
-    },
-    {
-      "id": "thm-beal",
-      "kind": "theorem",
-      "text": "Beal's conjecture holds in the gcd form above: a common prime divides $\\gcd(A, B, C)$, which is therefore greater than 1.",
+      "text": "The comparator statement holds: a common prime of $A, B, C$ divides $\\gcd(A, B, C)$, which is therefore greater than 1.",
       "uses": [
-        "def-beal",
-        "thm-common-prime"
+        "cmp-statement",
+        "thm-beal"
       ],
       "lean": [
         {
@@ -95,7 +1066,7 @@
         }
       ],
       "mathlib": [],
-      "content_hash": "5019a07df254661ee676e0052852a45c08f3388421e0001d90badabf40a16753",
+      "content_hash": "8c8513dad8ac4692b4f476cd52dc2c1972590398d2580a16aa79625df7137a4f",
       "status": "lean-checked",
       "rank": {
         "score": 23,
@@ -104,14 +1075,14 @@
           "main theorem"
         ]
       },
-      "label": "Beal's conjecture"
+      "label": "Beal's conjecture, gcd form (comparator target)"
     },
     {
-      "id": "cor-flt",
+      "id": "cmp-flt",
       "kind": "corollary",
-      "text": "Taking $x = y = z = n$ and a coprime solution gives Fermat's Last Theorem for every $n \\ge 3$.",
+      "text": "Taking equal exponents $x = y = z = n$ and reducing to coprime bases gives Fermat's Last Theorem for every $n \\ge 3$. (Stated in the paper's introduction, without a number.)",
       "uses": [
-        "thm-beal"
+        "cmp-beal"
       ],
       "lean": [
         {
@@ -130,21 +1101,217 @@
         }
       ],
       "mathlib": [],
-      "content_hash": "8a23375201c80359b1e4bd4a0a32725644608405a709cec3fa73f2f8fa114bfe",
+      "content_hash": "cd85fe0074bcd09b1008674f9f60a5ab5cd23a5556f2dd6347061955785e6b84",
       "status": "lean-checked",
       "rank": {
         "score": 0,
         "reasons": []
       },
-      "label": "Fermat's Last Theorem"
+      "label": "Fermat's Last Theorem (comparator target)"
     }
   ],
   "findings": [
     {
+      "check": "link",
+      "severity": "warning",
+      "message": "Step has no Lean code and cites no Mathlib result",
+      "node": "thm-orders"
+    },
+    {
+      "check": "link",
+      "severity": "warning",
+      "message": "Step has no Lean code and cites no Mathlib result",
+      "node": "thm-eisenstein"
+    },
+    {
+      "check": "link",
+      "severity": "warning",
+      "message": "Step has no Lean code and cites no Mathlib result",
+      "node": "lem-bounded"
+    },
+    {
+      "check": "link",
+      "severity": "warning",
+      "message": "Step has no Lean code and cites no Mathlib result",
+      "node": "lem-fourier"
+    },
+    {
+      "check": "link",
+      "severity": "warning",
+      "message": "Step has no Lean code and cites no Mathlib result",
+      "node": "lem-cubic"
+    },
+    {
+      "check": "link",
+      "severity": "warning",
+      "message": "Step has no Lean code and cites no Mathlib result",
+      "node": "lem-large"
+    },
+    {
+      "check": "link",
+      "severity": "warning",
+      "message": "Step has no Lean code and cites no Mathlib result",
+      "node": "lem-irr"
+    },
+    {
+      "check": "link",
+      "severity": "warning",
+      "message": "Step has no Lean code and cites no Mathlib result",
+      "node": "lem-F3height"
+    },
+    {
+      "check": "link",
+      "severity": "warning",
+      "message": "Step has no Lean code and cites no Mathlib result",
+      "node": "lem-F3mono"
+    },
+    {
+      "check": "link",
+      "severity": "warning",
+      "message": "Step has no Lean code and cites no Mathlib result",
+      "node": "lem-Fcoefficient"
+    },
+    {
+      "check": "link",
+      "severity": "warning",
+      "message": "Step has no Lean code and cites no Mathlib result",
+      "node": "lem-Fpair"
+    },
+    {
+      "check": "link",
+      "severity": "warning",
+      "message": "Step has no Lean code and cites no Mathlib result",
+      "node": "lem-F4inc"
+    },
+    {
+      "check": "link",
+      "severity": "warning",
+      "message": "Step has no Lean code and cites no Mathlib result",
+      "node": "lem-F4off"
+    },
+    {
+      "check": "link",
+      "severity": "warning",
+      "message": "Step has no Lean code and cites no Mathlib result",
+      "node": "lem-F4good"
+    },
+    {
+      "check": "link",
+      "severity": "warning",
+      "message": "Step has no Lean code and cites no Mathlib result",
+      "node": "lem-Dtwo"
+    },
+    {
+      "check": "link",
+      "severity": "warning",
+      "message": "Step has no Lean code and cites no Mathlib result",
+      "node": "lem-Xtwo"
+    },
+    {
+      "check": "link",
+      "severity": "warning",
+      "message": "Step has no Lean code and cites no Mathlib result",
+      "node": "lem-F4cube"
+    },
+    {
+      "check": "link",
+      "severity": "warning",
+      "message": "Step has no Lean code and cites no Mathlib result",
+      "node": "lem-Dthree"
+    },
+    {
+      "check": "link",
+      "severity": "warning",
+      "message": "Step has no Lean code and cites no Mathlib result",
+      "node": "lem-Xthree"
+    },
+    {
+      "check": "link",
+      "severity": "warning",
+      "message": "Step has no Lean code and cites no Mathlib result",
+      "node": "lem-combine"
+    },
+    {
+      "check": "link",
+      "severity": "warning",
+      "message": "Step has no Lean code and cites no Mathlib result",
+      "node": "lem-arch"
+    },
+    {
+      "check": "link",
+      "severity": "warning",
+      "message": "Step has no Lean code and cites no Mathlib result",
+      "node": "cor-witness"
+    },
+    {
+      "check": "link",
+      "severity": "warning",
+      "message": "Step has no Lean code and cites no Mathlib result",
+      "node": "prop-family"
+    },
+    {
+      "check": "link",
+      "severity": "warning",
+      "message": "Step has no Lean code and cites no Mathlib result",
+      "node": "thm-repunit"
+    },
+    {
+      "check": "link",
+      "severity": "warning",
+      "message": "Step has no Lean code and cites no Mathlib result",
+      "node": "cor-nagell"
+    },
+    {
+      "check": "link",
+      "severity": "warning",
+      "message": "Step has no Lean code and cites no Mathlib result",
+      "node": "thm-catalan"
+    },
+    {
+      "check": "link",
+      "severity": "warning",
+      "message": "Step has no Lean code and cites no Mathlib result",
+      "node": "lem-quartic-square"
+    },
+    {
+      "check": "link",
+      "severity": "warning",
+      "message": "Step has no Lean code and cites no Mathlib result",
+      "node": "lem-cube-square"
+    },
+    {
+      "check": "link",
+      "severity": "warning",
+      "message": "Step has no Lean code and cites no Mathlib result",
+      "node": "cor-repeat"
+    },
+    {
+      "check": "graph-diff",
+      "severity": "warning",
+      "message": "The Lean proof uses lean-33k, lean-345, lean-347, lean-34k, lean-degree-six, lean-degree-twelve, lean-families, lean-global, lean-local-bridge, lean-pairs, lean-rational, lean-spectral, which the paper does not cite for this step",
+      "node": "thm-beal",
+      "details": {
+        "lean_only": [
+          "lean-33k",
+          "lean-345",
+          "lean-347",
+          "lean-34k",
+          "lean-degree-six",
+          "lean-degree-twelve",
+          "lean-families",
+          "lean-global",
+          "lean-local-bridge",
+          "lean-pairs",
+          "lean-rational",
+          "lean-spectral"
+        ]
+      }
+    },
+    {
       "check": "main-statement",
       "severity": "warning",
       "message": "The main statement relies on definitions written in this project: BealConjecture.bealConjecture. Check each against its standard meaning (definition-fidelity).",
-      "node": "thm-beal",
+      "node": "cmp-beal",
       "details": {
         "definitions": [
           "BealConjecture.bealConjecture"

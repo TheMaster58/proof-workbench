@@ -1,10 +1,56 @@
 Wrote out/proofgraph.json
-WARNING main-statement   [thm-beal] The main statement relies on definitions written in this project: BealConjecture.bealConjecture. Check each against its standard meaning (definition-fidelity).
+WARNING main-statement   [cmp-beal] The main statement relies on definitions written in this project: BealConjecture.bealConjecture. Check each against its standard meaning (definition-fidelity).
+WARNING link             [cor-nagell] Step has no Lean code and cites no Mathlib result
+WARNING link             [cor-repeat] Step has no Lean code and cites no Mathlib result
+WARNING link             [cor-witness] Step has no Lean code and cites no Mathlib result
+WARNING link             [lem-Dthree] Step has no Lean code and cites no Mathlib result
+WARNING link             [lem-Dtwo] Step has no Lean code and cites no Mathlib result
+WARNING link             [lem-F3height] Step has no Lean code and cites no Mathlib result
+WARNING link             [lem-F3mono] Step has no Lean code and cites no Mathlib result
+WARNING link             [lem-F4cube] Step has no Lean code and cites no Mathlib result
+WARNING link             [lem-F4good] Step has no Lean code and cites no Mathlib result
+WARNING link             [lem-F4inc] Step has no Lean code and cites no Mathlib result
+WARNING link             [lem-F4off] Step has no Lean code and cites no Mathlib result
+WARNING link             [lem-Fcoefficient] Step has no Lean code and cites no Mathlib result
+WARNING link             [lem-Fpair] Step has no Lean code and cites no Mathlib result
+WARNING link             [lem-Xthree] Step has no Lean code and cites no Mathlib result
+WARNING link             [lem-Xtwo] Step has no Lean code and cites no Mathlib result
+WARNING link             [lem-arch] Step has no Lean code and cites no Mathlib result
+WARNING link             [lem-bounded] Step has no Lean code and cites no Mathlib result
+WARNING link             [lem-combine] Step has no Lean code and cites no Mathlib result
+WARNING link             [lem-cube-square] Step has no Lean code and cites no Mathlib result
+WARNING link             [lem-cubic] Step has no Lean code and cites no Mathlib result
+WARNING link             [lem-fourier] Step has no Lean code and cites no Mathlib result
+WARNING link             [lem-irr] Step has no Lean code and cites no Mathlib result
+WARNING link             [lem-large] Step has no Lean code and cites no Mathlib result
+WARNING link             [lem-quartic-square] Step has no Lean code and cites no Mathlib result
+WARNING link             [prop-family] Step has no Lean code and cites no Mathlib result
+WARNING graph-diff       [thm-beal] The Lean proof uses lean-33k, lean-345, lean-347, lean-34k, lean-degree-six, lean-degree-twelve, lean-families, lean-global, lean-local-bridge, lean-pairs, lean-rational, lean-spectral, which the paper does not cite for this step
+WARNING link             [thm-catalan] Step has no Lean code and cites no Mathlib result
+WARNING link             [thm-eisenstein] Step has no Lean code and cites no Mathlib result
+WARNING link             [thm-orders] Step has no Lean code and cites no Mathlib result
+WARNING link             [thm-repunit] Step has no Lean code and cites no Mathlib result
 
-0 error(s), 1 warning(s), 4 step(s)
+0 error(s), 31 warning(s), 45 step(s)
 Attention ranking (rank-v1), highest first:
 
-   24  Beal statement (Formal Conjectures form) lean-checked    2 dependent steps; 1 step from the main theorem
-   24  Main theorem (common prime) lean-checked    2 dependent steps; 1 step from the main theorem
-   23  Beal's conjecture        lean-checked    1 dependent step; main theorem
-    0  Fermat's Last Theorem    lean-checked    
+   84  Lemma 6.4 (The dihedral cover at three) not-formalized  not formalized; 11 dependent steps; 3 steps from the main theorem
+   84  Lemma 6.1                not-formalized  not formalized; 11 dependent steps; 3 steps from the main theorem
+   84  Lemma 5.3                not-formalized  not formalized; 15 dependent steps; 3 steps from the main theorem
+   84  Lemma 5.1 (Increments)   not-formalized  not formalized; 20 dependent steps; 3 steps from the main theorem
+   84  Lemma 6.5 (The cover \(X\) at three) not-formalized  not formalized; 13 dependent steps; 3 steps from the main theorem
+   84  Lemma 6.2                not-formalized  not formalized; 13 dependent steps; 3 steps from the main theorem
+   82  Lemma 6.3 (Cube roots near a sign) not-formalized  not formalized; 17 dependent steps; 4 steps from the main theorem
+   82  Lemma 5.2 (Zero weight)  not-formalized  not formalized; 17 dependent steps; 4 steps from the main theorem
+   82  Lemma 4.1 (First-order coefficients) not-formalized  not formalized; 21 dependent steps; 4 steps from the main theorem
+   80  Lemma 4.2 (Two frequencies) not-formalized  not formalized; 18 dependent steps; 5 steps from the main theorem
+   79  Lemma 3.3                not-formalized  not formalized; 9 dependent steps; 4 steps from the main theorem
+   78  Lemma 7.1                not-formalized  not formalized; 8 dependent steps; 3 steps from the main theorem
+   78  Theorem 1.3 (Eisenstein integers) not-formalized  not formalized; 8 dependent steps; 3 steps from the main theorem
+   75  Lemma 7.2 (Archimedean bounds) not-formalized  not formalized; 7 dependent steps; 3 steps from the main theorem
+   75  Lemma 2.2                not-formalized  not formalized; 7 dependent steps; 3 steps from the main theorem
+   74  Lemma 2.1 (Finite computation) not-formalized  not formalized; 6 dependent steps; 2 steps from the main theorem
+   74  Theorem 1.2 (Primes of order three) not-formalized  not formalized; 6 dependent steps; 2 steps from the main theorem
+   71  Lemma 2.3                not-formalized  not formalized; 5 dependent steps; 2 steps from the main theorem
+   71  Lemma 2.4                not-formalized  not formalized; 5 dependent steps; 2 steps from the main theorem
+   55  Theorem 1.1 (Beal's conjecture) lean-checked    paper and Lean dependencies differ; 4 dependent steps; 1 step from the main theorem

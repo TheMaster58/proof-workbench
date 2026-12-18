@@ -29,16 +29,6 @@
       "file": "OAI.NumberTheory.Beal.Mordell.Certificate"
     },
     {
-      "name": "OAI.NumberTheory.Beal.Cone.Costs.casesOn",
-      "lines": 154,
-      "file": "OAI.NumberTheory.Beal.Cone.Costs"
-    },
-    {
-      "name": "OAI.NumberTheory.Beal.Cone.Costs.recOn",
-      "lines": 154,
-      "file": "OAI.NumberTheory.Beal.Cone.Costs"
-    },
-    {
       "name": "OAI.NumberTheory.Beal.Mean.solve",
       "lines": 99,
       "file": "OAI.NumberTheory.Beal.Mean.Solve"
@@ -47,16 +37,6 @@
       "name": "OAI.NumberTheory.Beal.Rate.Ladder.rates",
       "lines": 99,
       "file": "OAI.NumberTheory.Beal.Rate.Tactic"
-    },
-    {
-      "name": "OAI.NumberTheory.Beal.ScaledModel.WindowLaws.casesOn",
-      "lines": 95,
-      "file": "OAI.NumberTheory.Beal.Profile.Rules"
-    },
-    {
-      "name": "OAI.NumberTheory.Beal.ScaledModel.WindowLaws.recOn",
-      "lines": 95,
-      "file": "OAI.NumberTheory.Beal.Profile.Rules"
     },
     {
       "name": "OAI.NumberTheory.Beal.Jets.Design.eventually",
@@ -92,6 +72,26 @@
       "name": "OAI.NumberTheory.Beal.LocalModel.G.exists_lsc",
       "lines": 65,
       "file": "OAI.NumberTheory.Beal.Profile.RasterDensity"
+    },
+    {
+      "name": "OAI.NumberTheory.Beal.NeutralSubstitution.hasBasis_often",
+      "lines": 63,
+      "file": "OAI.NumberTheory.Beal.NeutralSubstitution.Coercive"
+    },
+    {
+      "name": "OAI.NumberTheory.Beal.Segre.periods",
+      "lines": 59,
+      "file": "OAI.NumberTheory.Beal.Segre.Period"
+    },
+    {
+      "name": "OAI.NumberTheory.Beal.Edwards.angular",
+      "lines": 58,
+      "file": "OAI.NumberTheory.Beal.Edwards.Bounds"
+    },
+    {
+      "name": "OAI.NumberTheory.Beal.LocalModel.Saturation.propagate",
+      "lines": 55,
+      "file": "OAI.NumberTheory.Beal.Profile.Saturation"
     }
   ],
   "main": {

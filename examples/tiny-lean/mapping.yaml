@@ -1,0 +1,36 @@
+# Paper side of the tiny Lean project. The paper says Theorem 4 follows from
+# Lemmas 1 and 2; the Lean proof actually uses an unnamed helper and Lemma 3.
+format: pwb-mapping
+version: 1
+paper:
+  title: "Tiny Lean example"
+main: thm-main
+main_statement: "∀ (n : Nat), 0 < n + 1 ∧ n < n + 1"
+nodes:
+  - id: def-prime
+    label: Definition 0
+    kind: definition
+    text: "A natural number $p$ is prime if $p \\ge 2$ and its only divisors are $1$ and $p$."
+    lean: [Tiny.IsPrime]
+  - id: lem-prime
+    label: Lemma 1
+    kind: lemma
+    text: "Every prime is at least 2."
+    uses: [def-prime]
+    lean: [Tiny.two_le_of_prime]
+  - id: lem-dvd
+    label: Lemma 2
+    kind: lemma
+    text: "Every number divides itself."
+    lean: [Tiny.dvd_self]
+  - id: lem-lt
+    label: Lemma 3
+    kind: lemma
+    text: "$n < n + 1$."
+    lean: [Tiny.lt_succ]
+  - id: thm-main
+    label: Theorem 4
+    kind: theorem
+    text: "For every $n$, $0 < n + 1$ and $n < n + 1$. Proof: by Lemmas 1 and 2."
+    uses: [lem-prime, lem-dvd]
+    lean: [Tiny.main]

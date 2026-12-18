@@ -1,0 +1,9 @@
+name = "tiny"
+defaultTargets = ["Tiny"]
+
+[[require]]
+name = "proofworkbench"
+path = "../../exporter"
+
+[[lean_lib]]
+name = "Tiny"

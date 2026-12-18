@@ -24,3 +24,27 @@ jobs:
           diff -u examples/tiny/proofgraph.json /tmp/proofgraph.json
       - name: Example ledger verifies
         run: pwb ledger verify examples/ledger
+
+  lean-exporter:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install elan
+        run: |
+          curl -sSfL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: python -m pip install -e cli
+      - name: Build the tiny Lean project and the exporter
+        working-directory: examples/tiny-lean
+        run: lake build ProofWorkbench Tiny
+      - name: Export and build the proof graph
+        working-directory: examples/tiny-lean
+        run: |
+          lake env lean Export.lean
+          pwb build --export pwb-export.json --mapping mapping.yaml --source-root . -o /tmp/proofgraph.json --fail-on never
+      - name: Output matches the committed example
+        working-directory: examples/tiny-lean
+        run: diff -u proofgraph.json /tmp/proofgraph.json

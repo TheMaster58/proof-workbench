@@ -36,7 +36,9 @@ runs:
 
     - name: Export declarations
       shell: bash
-      run: lake env lean "${{ inputs.export-lean-file }}"
+      run: |
+        lake build ProofWorkbench
+        lake env lean "${{ inputs.export-lean-file }}"
 
     - uses: actions/setup-python@v5
       with:

@@ -26,7 +26,7 @@ Phase 1 (extraction core) in progress.
 | --- | --- | --- |
 | Schemas | [`schema/`](schema/) | v1 drafted |
 | CLI `pwb`: build, checks, ranking, ledger | [`cli/`](cli/) | working, 36 tests |
-| Lean exporter | [`exporter/`](exporter/) | first draft, not yet compiled |
+| Lean exporter | [`exporter/`](exporter/) | works on Lean v4.34.1; tested end to end in CI |
 | GitHub Action | [`action/`](action/) | drafted |
 | Ledger repo template | [`ledger-template/`](ledger-template/) | drafted |
 | Web app | [`web/`](web/) | Phases 2–3 |
@@ -44,6 +44,9 @@ pwb rank /tmp/proofgraph.json
 # verify the sample ledger
 pwb ledger verify examples/ledger
 ```
+
+A second example, [`examples/tiny-lean`](examples/tiny-lean), is a real Lean project: CI builds it,
+runs the exporter and checks that `pwb build` finds its planted problems.
 
 The example's main theorem is flagged because its Lean proof takes a different route from the
 paper (it skips Lemma 2 and goes through Lemma 4, which still uses `sorry`).

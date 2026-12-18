@@ -1,10 +1,8 @@
 /-
   ProofWorkbench.Export: writes a `pwb-lean-export` (v1) JSON file.
 
-  STATUS: first draft, not yet compiled. Compiling it against the pinned Lean
-  version and fixing any API drift is the first Phase 1 task. The output
-  format it must produce is `schema/lean-export.schema.json`; the Python side
-  is already tested against that format.
+  Tested on Lean v4.34.1 (see examples/tiny-lean and CI). The output format
+  is `schema/lean-export.schema.json`.
 
   Usage, in the proof's repository:
 
@@ -52,7 +50,13 @@ def exportDecl (n : Name) (ci : ConstantInfo) : CommandElabM Json := do
     return (← ppExpr ci.type).pretty
   let axioms ← collectAxioms n
   let typeDeps := ci.type.getUsedConstants
-  let valueDeps := match ci.value? with
+  -- `ConstantInfo.value?` skips theorems, so read each kind's body directly.
+  let value? : Option Expr := match ci with
+    | .thmInfo v    => some v.value
+    | .defnInfo v   => some v.value
+    | .opaqueInfo v => some v.value
+    | _             => none
+  let valueDeps := match value? with
     | some v => v.getUsedConstants
     | none   => #[]
   let mut fields : List (String × Json) := [

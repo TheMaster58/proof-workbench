@@ -2,9 +2,9 @@
 
 Writes the `pwb-lean-export` JSON described in [`../schema/lean-export.schema.json`](../schema/lean-export.schema.json).
 
-> **Status: first draft, not yet compiled.** Compiling it and fixing any API differences
-> is the first Phase 1 task. Add a `lean-toolchain` file pinned to the same Lean
-> version as the proofs you test against (the pilot repos' toolchain).
+> **Status: compiles and runs on Lean v4.34.1** (the toolchain of OpenAI's `openai/math`
+> repo). CI builds it and runs it end to end on [`examples/tiny-lean`](../examples/tiny-lean)
+> on every push. Not yet run on a Mathlib-scale project.
 
 ## Use in a proof repository
 

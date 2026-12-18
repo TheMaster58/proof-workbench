@@ -250,7 +250,58 @@ def main_statement_check(ctx: Context) -> list[Finding]:
     return []
 
 
-ALL_CHECKS = (structure_check, link_check, graph_diff, axiom_check, sorry_check, main_statement_check)
+def statement_definitions(ctx: Context, names: list[str]) -> list[str]:
+    """Project definitions that the statements of `names` rely on, followed through definitions.
+
+    A Lean statement can look harmless while its meaning sits in a definition the
+    project itself wrote (for example `theorem beal_conjecture : bealConjecture`).
+    Every such definition needs a human definition-fidelity check.
+    """
+    found: list[str] = []
+    seen: set[str] = set()
+    queue = deque(dep for n in names if n in ctx.decls for dep in ctx.decls[n]["type_deps"])
+    while queue:
+        name = queue.popleft()
+        if name in seen:
+            continue
+        seen.add(name)
+        decl = ctx.decls.get(name)
+        if decl is None or decl["kind"] not in {"definition", "opaque", "inductive"}:
+            continue
+        found.append(name)
+        queue.extend(decl["type_deps"])
+        queue.extend(decl["value_deps"])
+    return sorted(found)
+
+
+def statement_definitions_check(ctx: Context) -> list[Finding]:
+    if ctx.main not in ctx.nodes:
+        return []
+    defs = statement_definitions(ctx, ctx.nodes[ctx.main]["lean"])
+    if not defs:
+        return []
+    return [
+        Finding(
+            "main-statement",
+            "warning",
+            "The main statement relies on definitions written in this project: "
+            + ", ".join(defs)
+            + ". Check each against its standard meaning (definition-fidelity).",
+            ctx.main,
+            {"definitions": defs},
+        )
+    ]
+
+
+ALL_CHECKS = (
+    structure_check,
+    link_check,
+    graph_diff,
+    axiom_check,
+    sorry_check,
+    main_statement_check,
+    statement_definitions_check,
+)
 
 
 def run_all(ctx: Context) -> list[Finding]:

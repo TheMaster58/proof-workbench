@@ -9,6 +9,7 @@ from pathlib import Path
 from typing import Any
 
 from . import __version__, ledger
+from .summary import format_report, summarize
 from .build import InputError, build_proofgraph, load_document
 from .schemas import SCHEMA_FILES, schema_errors
 
@@ -30,7 +31,10 @@ def cmd_build(args: argparse.Namespace) -> int:
     export = load_document(args.export)
     mapping = load_document(args.mapping)
     graph = build_proofgraph(
-        export, mapping, {"repo": args.repo, "commit": args.commit}, source_root=args.source_root
+        export,
+        mapping,
+        {"repo": args.repo, "commit": args.commit, "mathlib_rev": args.mathlib_rev},
+        source_root=args.source_root,
     )
     text = json.dumps(graph, indent=2, ensure_ascii=False) + "\n"
     if args.output == "-":
@@ -67,6 +71,19 @@ def cmd_rank(args: argparse.Namespace) -> int:
         label = node.get("label", node["id"])
         print(f"{node['rank']['score']:5}  {label:24} {node['status']:15} {'; '.join(node['rank']['reasons'])}")
     return 0
+
+
+def cmd_summary(args: argparse.Namespace) -> int:
+    export = load_document(args.export)
+    errors = schema_errors("lean-export", export)
+    if errors:
+        raise InputError(f"{args.export} is not a valid Lean export:\n  " + "\n  ".join(errors))
+    report = summarize(export, main=args.main or None, top=args.top)
+    print(format_report(report))
+    if args.json:
+        Path(args.json).write_text(json.dumps(report, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+    missing = report.get("main", {}).get("missing")
+    return 1 if missing else 0
 
 
 def cmd_validate(args: argparse.Namespace) -> int:
@@ -113,6 +130,7 @@ def build_parser() -> argparse.ArgumentParser:
     p.add_argument("--source-root", help="root of the Lean sources, used to hash declarations the export did not hash")
     p.add_argument("--repo", help="owner/repo of the proof, recorded in the bundle")
     p.add_argument("--commit", help="commit the bundle was built from")
+    p.add_argument("--mathlib-rev", help="Mathlib revision the proof was built against")
     p.add_argument("-o", "--output", default="proofgraph.json", help="output path, or - for stdout")
     p.add_argument("--fail-on", choices=["error", "warning", "never"], default="error")
     p.set_defaults(func=cmd_build)
@@ -125,6 +143,13 @@ def build_parser() -> argparse.ArgumentParser:
     p.add_argument("proofgraph")
     p.add_argument("--top", type=int, default=20)
     p.set_defaults(func=cmd_rank)
+
+    p = sub.add_parser("summary", help="whole-project report on a Lean export: size, sorry, axioms, main-theorem footprint")
+    p.add_argument("--export", required=True)
+    p.add_argument("--main", action="append", help="main declaration (repeatable)")
+    p.add_argument("--top", type=int, default=10, help="how many of the longest declarations to list")
+    p.add_argument("--json", help="also write the report as JSON")
+    p.set_defaults(func=cmd_summary)
 
     p = sub.add_parser("validate", help="check a file against one of the schemas")
     p.add_argument("kind", choices=sorted(SCHEMA_FILES))

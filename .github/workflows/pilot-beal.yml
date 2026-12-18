@@ -1,0 +1,105 @@
+name: pilot-beal
+# Pilot run on OpenAI's Beal formalization. Started by hand from the Actions tab.
+on:
+  workflow_dispatch:
+    inputs:
+      math_ref:
+        description: openai/math commit to check
+        default: d8a83e95f2784780115951f4e26343f0de305676
+
+permissions:
+  contents: read
+
+jobs:
+  beal:
+    runs-on: ubuntu-latest
+    timeout-minutes: 355
+    env:
+      LAKE_DIR: math/lean
+    steps:
+      - name: Check out proof-workbench
+        uses: actions/checkout@v4
+        with:
+          path: pwb
+
+      - name: Check out openai/math (lean/ only)
+        uses: actions/checkout@v4
+        with:
+          repository: openai/math
+          ref: ${{ inputs.math_ref }}
+          path: math
+          sparse-checkout: lean
+          lfs: false
+
+      - name: Free disk space for Mathlib
+        run: |
+          sudo rm -rf /usr/share/dotnet /usr/local/lib/android /opt/ghc /opt/hostedtoolcache/CodeQL
+          df -h /
+
+      - name: Install elan
+        run: |
+          curl -sSfL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+
+      - name: Restore build cache
+        uses: actions/cache/restore@v4
+        with:
+          path: ${{ env.LAKE_DIR }}/.lake
+          key: beal-lake-${{ inputs.math_ref }}-${{ github.run_id }}
+          restore-keys: beal-lake-${{ inputs.math_ref }}-
+
+      - name: Download Mathlib build cache
+        working-directory: ${{ env.LAKE_DIR }}
+        run: lake exe cache get
+
+      - name: Build the Beal formalization
+        working-directory: ${{ env.LAKE_DIR }}
+        run: lake build OAI.NumberTheory.Beal.FermatLastTheorem
+
+      - name: Save build cache
+        if: always()
+        uses: actions/cache/save@v4
+        with:
+          path: ${{ env.LAKE_DIR }}/.lake
+          key: beal-lake-${{ inputs.math_ref }}-${{ github.run_id }}
+
+      - name: Build the exporter
+        working-directory: pwb/exporter
+        run: lake build
+
+      - name: Export declarations
+        working-directory: ${{ env.LAKE_DIR }}
+        run: |
+          cp "$GITHUB_WORKSPACE/pwb/pilots/beal/Export.lean" PwbExport.lean
+          lake env bash -c 'LEAN_PATH="$LEAN_PATH:$GITHUB_WORKSPACE/pwb/exporter/.lake/build/lib/lean" lean PwbExport.lean'
+          mkdir -p "$GITHUB_WORKSPACE/out"
+          mv beal-export.json "$GITHUB_WORKSPACE/out/"
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install pwb
+        run: python -m pip install ./pwb/cli
+
+      - name: Whole-project summary
+        run: |
+          pwb summary --export out/beal-export.json \
+            --main BealConjecture.beal_conjecture \
+            --main OAI.NumberTheory.Beal.fermatLastTheorem \
+            --top 15 --json out/summary.json | tee out/summary.txt
+
+      - name: Build the proof graph
+        run: |
+          MATHLIB_REV=$(python -c "import json; m=json.load(open('$LAKE_DIR/lake-manifest.json')); print(next(p['rev'] for p in m['packages'] if p['name'].lower()=='mathlib'))")
+          pwb build --export out/beal-export.json --mapping pwb/pilots/beal/mapping.yaml \
+            --source-root "$LAKE_DIR" --repo openai/math --commit "${{ inputs.math_ref }}" \
+            --mathlib-rev "$MATHLIB_REV" -o out/proofgraph.json --fail-on never | tee out/findings.txt
+          pwb rank out/proofgraph.json | tee -a out/findings.txt
+
+      - name: Upload results
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: beal-pilot
+          path: out/

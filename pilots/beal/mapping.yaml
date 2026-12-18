@@ -1,0 +1,46 @@
+# Top-level mapping for OpenAI's Beal release (openai/math, December 14, 2026).
+#
+# Seeded from lean/formalization.yaml (main results: BealConjecture.beal_conjecture
+# and OAI.NumberTheory.Beal.fermatLastTheorem) and ComparatorChallenges/Beal.json.
+# Only the top of the argument is mapped; splitting the 45-page paper into
+# finer steps is the "tree-building" review task.
+format: pwb-mapping
+version: 1
+paper:
+  title: "Beal's conjecture and primes of order three"
+  url: "https://github.com/openai/math/tree/main/preprints/Beals-conjecture-and-primes-of-order-three-December-14-2026"
+main: thm-beal
+nodes:
+  - id: def-beal
+    label: Beal statement (Formal Conjectures form)
+    kind: definition
+    text: >-
+      For natural numbers $A, B, C \ne 0$ and exponents $x, y, z > 2$,
+      if $A^x + B^y = C^z$ then $\gcd(A, B, C) > 1$.
+    lean: [BealConjecture.bealConjecture]
+
+  - id: thm-common-prime
+    label: Main theorem (common prime)
+    kind: theorem
+    text: >-
+      Every solution of $a^x + b^y = c^z$ in positive integers with
+      $x, y, z \ge 3$ has a prime dividing $a$, $b$ and $c$.
+    lean: [OAI.NumberTheory.Beal.conjecture]
+
+  - id: thm-beal
+    label: Beal's conjecture
+    kind: theorem
+    text: >-
+      Beal's conjecture holds in the gcd form above: a common prime divides
+      $\gcd(A, B, C)$, which is therefore greater than 1.
+    uses: [def-beal, thm-common-prime]
+    lean: [BealConjecture.beal_conjecture]
+
+  - id: cor-flt
+    label: Fermat's Last Theorem
+    kind: corollary
+    text: >-
+      Taking $x = y = z = n$ and a coprime solution gives Fermat's Last Theorem
+      for every $n \ge 3$.
+    uses: [thm-beal]
+    lean: [OAI.NumberTheory.Beal.fermatLastTheorem]

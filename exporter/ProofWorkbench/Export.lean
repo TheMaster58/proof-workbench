@@ -77,15 +77,11 @@ def exportDecl (n : Name) (ci : ConstantInfo) : CommandElabM Json := do
     ]
   return Json.mkObj fields
 
-/-- `#pwb_export Prefix "out.json"` exports every declaration whose name starts with `Prefix`. -/
-syntax (name := pwbExport) "#pwb_export " ident str : command
-
-@[command_elab pwbExport] def elabPwbExport : CommandElab := fun stx => do
-  let pfx := stx[1].getId
-  let some out := stx[2].isStrLit? | throwError "expected an output file name"
+/-- Write the export for every non-internal declaration accepted by `keep`. -/
+def writeExport (pfx : Name) (out : String) (keep : Environment → Name → Bool) : CommandElabM Unit := do
   let env ← getEnv
   let names := env.constants.fold (init := #[]) fun acc n _ =>
-    if pfx.isPrefixOf n && !n.isInternal then acc.push n else acc
+    if !n.isInternal && keep env n then acc.push n else acc
   let mut decls : Array Json := #[]
   for n in names.qsort (·.toString < ·.toString) do
     if let some ci := env.find? n then
@@ -99,5 +95,24 @@ syntax (name := pwbExport) "#pwb_export " ident str : command
   ]
   IO.FS.writeFile out (doc.pretty ++ "\n")
   logInfo m!"pwb: exported {decls.size} declarations under {pfx} to {out}"
+
+/-- `#pwb_export Prefix "out.json"` exports every declaration whose name starts with `Prefix`. -/
+syntax (name := pwbExport) "#pwb_export " ident str : command
+
+@[command_elab pwbExport] def elabPwbExport : CommandElab := fun stx => do
+  let pfx := stx[1].getId
+  let some out := stx[2].isStrLit? | throwError "expected an output file name"
+  writeExport pfx out fun _ n => pfx.isPrefixOf n
+
+/-- `#pwb_export_modules Prefix "out.json"` exports every declaration defined in a module
+whose name starts with `Prefix`, whatever namespace the declaration itself uses. -/
+syntax (name := pwbExportModules) "#pwb_export_modules " ident str : command
+
+@[command_elab pwbExportModules] def elabPwbExportModules : CommandElab := fun stx => do
+  let pfx := stx[1].getId
+  let some out := stx[2].isStrLit? | throwError "expected an output file name"
+  writeExport pfx out fun env n => match moduleOf? env n with
+    | some m => pfx.isPrefixOf m
+    | none   => false
 
 end ProofWorkbench

@@ -106,20 +106,35 @@ export function StepDetail({ model, step, onSelect, compact = false }: Props) {
   );
 }
 
+const CHIPS_SHOWN = 30;
+
 function Relations({ title, ids, model, onSelect, empty }: { title: string; ids: string[]; model: Model; onSelect: (id: string) => void; empty: string }) {
+  const [all, setAll] = useState(false);
+  useEffect(() => setAll(false), [ids]);
+  const shown = all ? ids : ids.slice(0, CHIPS_SHOWN);
   return (
     <div className="relations">
-      <h4>{title}</h4>
+      <h4>
+        {title}
+        {ids.length > CHIPS_SHOWN && <span className="count"> {ids.length.toLocaleString()}</span>}
+      </h4>
       {ids.length === 0 ? (
         <p className="muted">{empty}</p>
       ) : (
-        <ul className="chips">
-          {ids.map((id) => (
-            <li key={id}>
-              <StepChip id={id} model={model} onSelect={onSelect} />
-            </li>
-          ))}
-        </ul>
+        <>
+          <ul className="chips">
+            {shown.map((id) => (
+              <li key={id}>
+                <StepChip id={id} model={model} onSelect={onSelect} />
+              </li>
+            ))}
+          </ul>
+          {shown.length < ids.length && (
+            <button className="show-more" onClick={() => setAll(true)}>
+              Show all {ids.length.toLocaleString()}
+            </button>
+          )}
+        </>
       )}
     </div>
   );

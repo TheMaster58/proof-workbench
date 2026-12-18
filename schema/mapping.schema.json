@@ -64,7 +64,8 @@
       "properties": {
         "id": {
           "type": "string",
-          "pattern": "^[A-Za-z0-9_.:-]+$"
+          "pattern": "^[^\\s#/?]+$",
+          "description": "Any characters except whitespace, #, / and ? (ids appear in links). Lean names such as h₁ or μ' are fine."
         },
         "label": {
           "type": "string",

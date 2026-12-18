@@ -9,11 +9,12 @@ const MapView = lazy(() => import("./components/MapView"));
 
 const EXAMPLES = [
   { id: "beal", title: "Beal's conjecture (OpenAI, Dec 2026)" },
+  { id: "beal-lean", title: "Beal: every Lean declaration (5,708 steps)" },
   { id: "tiny-lean", title: "Tiny Lean example" },
   { id: "tiny", title: "Toy example: a prime above every n" },
 ];
 
-const plural = (n: number, word: string) => `${n} ${word}${n === 1 ? "" : "s"}`;
+const plural = (n: number, word: string) => `${n.toLocaleString()} ${word}${n === 1 ? "" : "s"}`;
 
 type Loaded = { model: Model; source: string } | { error: string; source: string } | null;
 
@@ -141,11 +142,11 @@ export default function App() {
       )}
       {model && (
         <div className={`workspace view-${view}`}>
-          <Navigator model={model} selected={selected} onSelect={select} tab={tab} onTab={setTab} />
+          <Navigator key={loaded!.source} model={model} selected={selected} onSelect={select} tab={tab} onTab={setTab} />
           <main id="detail" className="detail" tabIndex={-1}>
             {view === "map" && (
               <Suspense fallback={<p className="loading">Drawing the map…</p>}>
-                <MapView model={model} selected={selected} onSelect={select} />
+                <MapView key={loaded!.source} model={model} selected={selected} onSelect={select} />
               </Suspense>
             )}
             {step ? <StepDetail model={model} step={step} onSelect={select} compact={view === "map"} /> : <p className="empty">Choose a step on the left.</p>}
@@ -221,7 +222,7 @@ function Header({
               <li key={status}>
                 <StatusMark status={status} size={15} title={false} />
                 <span>
-                  {n} {STATUS_COUNT_LABEL[status]}
+                  {n.toLocaleString()} {STATUS_COUNT_LABEL[status]}
                 </span>
               </li>
             ))}

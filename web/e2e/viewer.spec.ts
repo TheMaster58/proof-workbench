@@ -55,7 +55,7 @@ test.describe("proof viewer", () => {
   test("the map draws and selects a step on load", async ({ page }) => {
     await page.goto("./#step=thm-beal&view=map");
     await expect(page.locator(".map-canvas canvas").first()).toBeVisible();
-    await expect(page.getByText("Lean uses it, the paper does not cite it")).toBeVisible();
+    await expect(page.getByText("Used by Lean, not cited by the paper")).toBeVisible();
     await expect(page.locator("#step-title")).toHaveText("Theorem 1.1 (Beal's conjecture)");
   });
 
@@ -77,5 +77,60 @@ test.describe("proof viewer", () => {
     await expect(page.getByRole("heading", { level: 1 })).toHaveText("A toy example: a prime above every n");
     await input.setInputFiles({ name: "export.json", mimeType: "application/json", buffer: Buffer.from('{"format":"pwb-lean-export"}') });
     await expect(page.getByRole("alert")).toContainText("This is not a proof graph");
+  });
+
+  test("map filters hide steps without redrawing", async ({ page }) => {
+    await page.goto("./#step=thm-beal&view=map");
+    const canvas = page.locator(".map-canvas");
+    await expect(canvas).toHaveAttribute("data-shown", /\d+/);
+    const all = Number(await canvas.getAttribute("data-shown"));
+    const shown = async () => Number(await canvas.getAttribute("data-shown"));
+    await page.getByLabel("29 not formalized").uncheck();
+    await expect.poll(shown).toBe(all - 29);
+    await page.getByLabel("Hide steps that exist only in Lean").check();
+    await expect.poll(shown).toBe(all - 29 - 12);
+    await page.getByLabel("29 not formalized").check();
+    await page.getByLabel("Hide steps that exist only in Lean").uncheck();
+    await expect.poll(shown).toBe(all);
+  });
+});
+
+test.describe("a large proof (5,708 steps)", () => {
+  test.setTimeout(60_000);
+
+  test("opens quickly, pages the lists and folds the outline", async ({ page }) => {
+    await page.goto("./");
+    await page.getByLabel("Example proof").selectOption("beal-lean");
+    await expect(page.getByText("5,708 checked by Lean").first()).toBeVisible({ timeout: 20_000 });
+    await expect(page.locator(".attention .nav-item")).toHaveCount(200);
+    await page.getByRole("button", { name: /^Show 200 more/ }).click();
+    await expect(page.locator(".attention .nav-item")).toHaveCount(400);
+
+    await page.getByRole("tab", { name: "Outline" }).click();
+    const rows = page.locator(".outline .nav-item");
+    const closed = await rows.count();
+    expect(closed).toBeLessThan(20);
+    await page.getByRole("button", { name: /^Show the \d+ steps conjecture uses/ }).click();
+    await expect.poll(() => rows.count()).toBeGreaterThan(closed);
+  });
+
+  test("the map shows the neighbourhood of the chosen step", async ({ page }) => {
+    await page.goto("./?example=beal-lean#step=BealConjecture-beal_conjecture&view=map");
+    await page.getByLabel("Example proof").selectOption("beal-lean");
+    await page.getByRole("button", { name: "Map", exact: true }).click();
+    await expect(page.getByText(/This proof has 5,708 steps, so the map shows the \d+ around/)).toBeVisible({ timeout: 20_000 });
+    const shown = Number(await page.locator(".map-canvas").getAttribute("data-shown"));
+    expect(shown).toBeGreaterThan(1);
+    expect(shown).toBeLessThanOrEqual(60);
+  });
+
+  test("long relation lists are cut short until asked", async ({ page }) => {
+    await page.goto("./");
+    await page.getByLabel("Example proof").selectOption("beal-lean");
+    await expect(page.locator("#step-title")).toHaveText("Cone.Costs", { timeout: 20_000 });
+    const usedBy = page.locator(".relations").nth(1);
+    await expect(usedBy.locator(".chips li")).toHaveCount(30);
+    await usedBy.getByRole("button", { name: /^Show all/ }).click();
+    await expect.poll(() => usedBy.locator(".chips li").count()).toBeGreaterThan(30);
   });
 });

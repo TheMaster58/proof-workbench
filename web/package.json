@@ -15,7 +15,6 @@
     "@fontsource/juliamono": "^5.2.2",
     "@fontsource/stix-two-text": "^5.3.1",
     "cytoscape": "^3.35.1",
-    "cytoscape-elk": "^2.4.0",
     "elkjs": "^0.12.2",
     "katex": "^0.16.27",
     "react": "^19.3.1",

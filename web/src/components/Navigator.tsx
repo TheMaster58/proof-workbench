@@ -1,5 +1,5 @@
-import { useMemo, useRef, useState, type KeyboardEvent } from "react";
-import { matches, type Model, type OutlineItem } from "../model";
+import { useEffect, useMemo, useRef, useState, type JSX, type KeyboardEvent } from "react";
+import { matches, stepTitle, type Model, type OutlineItem } from "../model";
 import type { Finding } from "../types";
 import { findingSummary, StepLabel } from "./Bits";
 import { StatusMark } from "./StatusMark";
@@ -82,14 +82,37 @@ interface ListProps {
   onSelect: (id: string) => void;
 }
 
+const PAGE = 200;
+/** Outlines up to this size open fully; larger ones open one level and expand on demand. */
+const OPEN_ALL_BELOW = 120;
+/** "Expand all" is offered up to this size. */
+const EXPAND_ALL_MAX = 1000;
+
+/** Show long lists a page at a time. */
+function usePaged<T>(items: T[], resetKey: string) {
+  const [count, setCount] = useState(PAGE);
+  useEffect(() => setCount(PAGE), [resetKey]);
+  return { items: items.slice(0, count), left: Math.max(0, items.length - count), more: () => setCount((c) => c + PAGE) };
+}
+
+function ShowMore({ left, onClick }: { left: number; onClick: () => void }) {
+  if (left <= 0) return null;
+  return (
+    <button className="show-more" onClick={onClick}>
+      Show {Math.min(PAGE, left)} more ({left.toLocaleString()} not shown)
+    </button>
+  );
+}
+
 function AttentionList({ model, query, selected, onSelect }: ListProps) {
-  const steps = model.attention.filter((s) => matches(s, query));
+  const steps = useMemo(() => model.attention.filter((s) => matches(s, query)), [model, query]);
+  const page = usePaged(steps, query);
   if (!steps.length) return <p className="empty">No step matches "{query}".</p>;
   return (
     <>
       <p className="nav-note">Highest score first, by the published rules ({model.graph.ranking_rules}).</p>
       <ol className="attention">
-        {steps.map((s) => (
+        {page.items.map((s) => (
           <li key={s.id}>
             <button className={`nav-item${s.id === selected ? " selected" : ""}`} aria-current={s.id === selected} onClick={() => onSelect(s.id)}>
               <StatusMark status={s.status} size={16} />
@@ -106,7 +129,24 @@ function AttentionList({ model, query, selected, onSelect }: ListProps) {
           </li>
         ))}
       </ol>
+      <ShowMore left={page.left} onClick={page.more} />
     </>
+  );
+}
+
+function branchIds(item: OutlineItem, out: string[] = []): string[] {
+  if (!item.repeat && item.children.length) {
+    out.push(item.id);
+    item.children.forEach((c) => branchIds(c, out));
+  }
+  return out;
+}
+
+function Disclosure({ open }: { open: boolean }) {
+  return (
+    <svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true" className={open ? "chevron open" : "chevron"}>
+      <path d="M4 2.5 L8 6 L4 9.5" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" />
+    </svg>
   );
 }
 
@@ -116,47 +156,98 @@ function Outline({ model, query, selected, onSelect }: ListProps) {
     if (!filtering) return null;
     return new Set(model.steps.filter((s) => matches(s, query)).map((s) => s.id));
   }, [model, query, filtering]);
+  const allBranches = useMemo(() => branchIds(model.outline), [model]);
+  const [expanded, setExpanded] = useState<Set<string>>(() =>
+    model.steps.length <= OPEN_ALL_BELOW ? new Set(allBranches) : new Set([model.outline.id]),
+  );
+  const toggle = (id: string) =>
+    setExpanded((prev) => {
+      const next = new Set(prev);
+      if (next.has(id)) next.delete(id);
+      else next.add(id);
+      return next;
+    });
 
-  const render = (item: OutlineItem) => {
+  const render = (item: OutlineItem): JSX.Element | null => {
     const step = model.byId.get(item.id);
     if (!step) return null;
-    const children = item.children.map(render).filter(Boolean);
+    const branch = !item.repeat && item.children.length > 0;
+    // While searching, branches holding a match open by themselves.
+    const open = branch && (filtering || expanded.has(item.id));
+    const children = open ? item.children.map(render).filter((c): c is JSX.Element => c !== null) : [];
     const shown = !visible || visible.has(item.id) || children.length > 0;
     if (!shown) return null;
     return (
       <li key={`${item.id}-${item.depth}`}>
-        <button className={`nav-item${item.id === selected ? " selected" : ""}${item.repeat ? " repeat" : ""}`} aria-current={item.id === selected} onClick={() => onSelect(item.id)}>
-          <StatusMark status={step.status} size={16} />
-          <span className="nav-title">
-            <StepLabel step={step} model={model} />
-          </span>
-          {item.repeat && <span className="repeat-note">listed above</span>}
-        </button>
+        <div className="outline-row">
+          {branch && !filtering ? (
+            <button
+              className="disclosure"
+              aria-expanded={open}
+              aria-label={`${open ? "Hide" : "Show"} the ${item.children.length} steps ${stepTitle(step)} uses`}
+              onClick={() => toggle(item.id)}
+            >
+              <Disclosure open={open} />
+            </button>
+          ) : (
+            <span className="disclosure-space" />
+          )}
+          <button className={`nav-item${item.id === selected ? " selected" : ""}${item.repeat ? " repeat" : ""}`} aria-current={item.id === selected} onClick={() => onSelect(item.id)}>
+            <StatusMark status={step.status} size={16} />
+            <span className="nav-title">
+              <StepLabel step={step} model={model} />
+            </span>
+            {item.repeat && <span className="repeat-note">listed above</span>}
+            {branch && !open && <span className="repeat-note">{item.children.length}</span>}
+          </button>
+        </div>
         {children.length > 0 && <ul>{children}</ul>}
       </li>
     );
   };
 
-  const off = model.offPath.map((id) => model.byId.get(id)!).filter((s) => !visible || visible.has(s.id));
+  const off = useMemo(
+    () => model.offPath.map((id) => model.byId.get(id)!).filter((s) => !visible || visible.has(s.id)),
+    [model, visible],
+  );
+  const offPage = usePaged(off, query);
   return (
     <>
-      <p className="nav-note">The main result, then what each step uses.</p>
+      <div className="nav-note outline-note">
+        <span>The main result, then what each step uses.</span>
+        {!filtering && allBranches.length > 1 && (
+          <span className="outline-actions">
+            {model.steps.length <= EXPAND_ALL_MAX && (
+              <button className="link-button" onClick={() => setExpanded(new Set(allBranches))}>
+                Expand all
+              </button>
+            )}
+            <button className="link-button" onClick={() => setExpanded(new Set([model.outline.id]))}>
+              Collapse all
+            </button>
+          </span>
+        )}
+      </div>
       <ul className="outline">{render(model.outline)}</ul>
       {off.length > 0 && (
         <>
           <h3 className="nav-group">Not needed for the main result</h3>
           <ul className="outline">
-            {off.map((s) => (
+            {offPage.items.map((s) => (
               <li key={s.id}>
-                <button className={`nav-item${s.id === selected ? " selected" : ""}`} aria-current={s.id === selected} onClick={() => onSelect(s.id)}>
-                  <StatusMark status={s.status} size={16} />
-                  <span className="nav-title">
-                  <StepLabel step={s} model={model} />
-                </span>
-                </button>
+                <div className="outline-row">
+                  <span className="disclosure-space" />
+                  <button className={`nav-item${s.id === selected ? " selected" : ""}`} aria-current={s.id === selected} onClick={() => onSelect(s.id)}>
+                    <StatusMark status={s.status} size={16} />
+                    <span className="nav-title">
+                      <StepLabel step={s} model={model} />
+                    </span>
+                  </button>
+                </div>
               </li>
             ))}
           </ul>
+          <ShowMore left={offPage.left} onClick={offPage.more} />
         </>
       )}
     </>
@@ -183,7 +274,7 @@ function FindingsList({ model, query, selected, onSelect }: ListProps) {
               {SEVERITY_TITLE[g.sev]} <span className="tab-count">{g.items.length}</span>
             </h3>
             <ul className="findings">
-              {g.items.map((f, i) => (
+              {g.items.slice(0, PAGE * 5).map((f, i) => (
                 <li key={i}>
                   <FindingButton finding={f} model={model} selected={selected} onSelect={onSelect} />
                 </li>

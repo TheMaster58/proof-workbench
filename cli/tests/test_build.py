@@ -167,3 +167,11 @@ def test_generated_declaration_without_source_lines(export, mapping, tmp_path):
     generated.pop("line_end")
     graph = build_proofgraph(export, mapping, source_root=tmp_path)
     assert schema_errors("proofgraph", graph) == []
+
+
+def test_step_ids_may_use_lean_unicode(export, mapping):
+    mapping["nodes"][0]["id"] = "Tiny-h₁'"
+    mapping["nodes"][4]["uses"] = ["Tiny-h₁'", "lem-not-dvd", "lem-fact-pos"]
+    assert schema_errors("mapping", mapping) == []
+    mapping["nodes"][0]["id"] = "has space"
+    assert schema_errors("mapping", mapping) != []

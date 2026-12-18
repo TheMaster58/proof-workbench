@@ -1,0 +1,94 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://proof-workbench.dev/schema/proofgraph/v1.json",
+  "title": "Proof graph (v1)",
+  "description": "What `pwb build` writes: paper steps linked to Lean code, with check findings and attention ranking. This is the bundle the viewer and the hosted app read.",
+  "type": "object",
+  "required": ["format", "version", "main", "nodes", "findings", "ranking_rules"],
+  "additionalProperties": false,
+  "properties": {
+    "format": { "const": "pwb-proofgraph" },
+    "version": { "const": 1 },
+    "source": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "repo": { "type": "string" },
+        "commit": { "type": "string" },
+        "lean_version": { "type": "string" },
+        "mathlib_rev": { "type": "string" }
+      }
+    },
+    "paper": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "title": { "type": "string" },
+        "url": { "type": "string" }
+      }
+    },
+    "main": { "type": "string" },
+    "ranking_rules": { "type": "string", "description": "Version of the ranking rules used, e.g. rank-v1" },
+    "nodes": { "type": "array", "items": { "$ref": "#/$defs/node" } },
+    "findings": { "type": "array", "items": { "$ref": "#/$defs/finding" } }
+  },
+  "$defs": {
+    "node": {
+      "type": "object",
+      "required": ["id", "kind", "text", "uses", "lean", "mathlib", "content_hash", "status", "rank"],
+      "additionalProperties": false,
+      "properties": {
+        "id": { "type": "string" },
+        "label": { "type": "string" },
+        "kind": { "type": "string" },
+        "text": { "type": "string" },
+        "uses": { "type": "array", "items": { "type": "string" } },
+        "lean": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["name", "found"],
+            "additionalProperties": false,
+            "properties": {
+              "name": { "type": "string" },
+              "found": { "type": "boolean" },
+              "statement": { "type": "string" },
+              "file": { "type": "string" },
+              "line_start": { "type": "integer" },
+              "line_end": { "type": "integer" },
+              "uses_sorry": { "type": "boolean" },
+              "axioms": { "type": "array", "items": { "type": "string" } }
+            }
+          }
+        },
+        "mathlib": { "type": "array", "items": { "type": "string" } },
+        "content_hash": { "type": "string", "pattern": "^[0-9a-f]{64}$", "description": "Hash of this step's paper text and linked Lean code. Sign-offs bind to it." },
+        "status": {
+          "enum": ["lean-checked", "uses-sorry", "mathlib", "not-formalized", "broken-link"],
+          "description": "lean-checked: every linked declaration exists and is sorry-free. mathlib: cites existing Mathlib results only."
+        },
+        "rank": {
+          "type": "object",
+          "required": ["score", "reasons"],
+          "additionalProperties": false,
+          "properties": {
+            "score": { "type": "number" },
+            "reasons": { "type": "array", "items": { "type": "string" } }
+          }
+        }
+      }
+    },
+    "finding": {
+      "type": "object",
+      "required": ["check", "severity", "message"],
+      "additionalProperties": false,
+      "properties": {
+        "check": { "enum": ["link", "graph-diff", "axioms", "sorry", "main-statement", "structure"] },
+        "severity": { "enum": ["error", "warning", "info"] },
+        "node": { "type": "string" },
+        "message": { "type": "string" },
+        "details": { "type": "object" }
+      }
+    }
+  }
+}

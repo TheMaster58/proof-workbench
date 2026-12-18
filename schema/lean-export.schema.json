@@ -1,0 +1,125 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://proof-workbench.dev/schema/lean-export/v1.json",
+  "title": "Lean export (v1)",
+  "description": "What the Lean exporter writes: every declaration the project defines, with its dependencies, axioms and hashes.",
+  "type": "object",
+  "required": [
+    "format",
+    "version",
+    "root_module",
+    "declarations"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "format": {
+      "const": "pwb-lean-export"
+    },
+    "version": {
+      "const": 1
+    },
+    "root_module": {
+      "type": "string",
+      "description": "Name prefix of the project's own declarations, e.g. OAI.NumberTheory.ABC"
+    },
+    "lean_version": {
+      "type": "string"
+    },
+    "mathlib_rev": {
+      "type": "string"
+    },
+    "declarations": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/declaration"
+      }
+    }
+  },
+  "$defs": {
+    "declaration": {
+      "type": "object",
+      "required": [
+        "name",
+        "kind",
+        "statement",
+        "type_deps",
+        "value_deps",
+        "axioms",
+        "uses_sorry"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "name": {
+          "type": "string"
+        },
+        "kind": {
+          "enum": [
+            "theorem",
+            "definition",
+            "axiom",
+            "opaque",
+            "inductive",
+            "constructor",
+            "recursor",
+            "quotient",
+            "other"
+          ]
+        },
+        "module": {
+          "type": "string"
+        },
+        "statement": {
+          "type": "string",
+          "description": "Pretty-printed type of the declaration"
+        },
+        "file": {
+          "type": "string",
+          "description": "Path relative to the source root; derived from module when missing"
+        },
+        "line_start": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "line_end": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "type_deps": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "Constants used in the statement"
+        },
+        "value_deps": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "Constants used in the proof or definition body"
+        },
+        "axioms": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "Every axiom the declaration depends on, transitively"
+        },
+        "uses_sorry": {
+          "type": "boolean"
+        },
+        "statement_hash": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$",
+          "description": "SHA-256 of the statement text; computed by pwb when missing"
+        },
+        "proof_hash": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$",
+          "description": "SHA-256 of the declaration's source lines; computed by pwb from file and line range when missing"
+        }
+      },
+      "description": "statement_hash and proof_hash may be left out: `pwb build --source-root` then computes them from the statement and the declaration's source lines."
+    }
+  }
+}

@@ -1,0 +1,22 @@
+{
+  "entry_hash": "c35153d5b7bddb90bab8531f6c9377b92d603eda5a52d83cbdca5e688208fe7d",
+  "format": "pwb-ledger-entry",
+  "kind": "review",
+  "prev_hash": "fe1fed3b56178cba198043cc5d2d9c467ec574f4cb3534ec68332ba61faf87d0",
+  "review": {
+    "bundle": "3f2a9c1",
+    "content_hash": "1acb7b93dc67dd7fc0d375628f5befc6e38ba09c1d34fd3cc1af1b9eeb26d469",
+    "node": "cor-infinite",
+    "note": "Corollary 6 follows immediately from Theorem 5.",
+    "project": "example/tiny-primes",
+    "reviewer": {
+      "name": "Test Reviewer C",
+      "orcid": "0000-0000-0000-0028"
+    },
+    "task_type": "informal-step",
+    "verdict": "approve"
+  },
+  "seq": 3,
+  "timestamp": "2026-12-17T11:15:42Z",
+  "version": 1
+}

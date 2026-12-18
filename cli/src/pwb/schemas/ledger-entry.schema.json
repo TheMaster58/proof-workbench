@@ -1,0 +1,86 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://proof-workbench.dev/schema/ledger-entry/v1.json",
+  "title": "Ledger entry (v1)",
+  "description": "One file in the public ledger repo. `entry_hash` is the SHA-256 of the entry in canonical JSON without `entry_hash`; `prev_hash` is the previous entry's `entry_hash` (64 zeros for the first). Three kinds: a public review, a sealed review from a private project (only its hash is public), and the reveal of a sealed review.",
+  "type": "object",
+  "required": ["format", "version", "seq", "prev_hash", "timestamp", "kind", "entry_hash"],
+  "properties": {
+    "format": { "const": "pwb-ledger-entry" },
+    "version": { "const": 1 },
+    "seq": { "type": "integer", "minimum": 1 },
+    "prev_hash": { "$ref": "#/$defs/sha256" },
+    "timestamp": { "type": "string", "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}Z$" },
+    "kind": { "enum": ["review", "sealed", "reveal"] },
+    "entry_hash": { "$ref": "#/$defs/sha256" }
+  },
+  "oneOf": [
+    {
+      "properties": {
+        "kind": { "const": "review" },
+        "review": { "$ref": "#/$defs/review" }
+      },
+      "required": ["review"],
+      "not": { "anyOf": [{ "required": ["sealed_hash"] }, { "required": ["reveals"] }] }
+    },
+    {
+      "properties": {
+        "kind": { "const": "sealed" },
+        "sealed_hash": { "$ref": "#/$defs/sha256" }
+      },
+      "required": ["sealed_hash"],
+      "not": { "anyOf": [{ "required": ["review"] }, { "required": ["reveals"] }] }
+    },
+    {
+      "properties": {
+        "kind": { "const": "reveal" },
+        "reveals": { "type": "integer", "minimum": 1, "description": "seq of the sealed entry" },
+        "review": { "$ref": "#/$defs/review" },
+        "salt": { "type": "string", "minLength": 16 }
+      },
+      "required": ["reveals", "review", "salt"],
+      "not": { "required": ["sealed_hash"] }
+    }
+  ],
+  "$defs": {
+    "sha256": { "type": "string", "pattern": "^[0-9a-f]{64}$" },
+    "review": {
+      "type": "object",
+      "required": ["reviewer", "project", "bundle", "node", "content_hash", "task_type", "verdict", "note"],
+      "additionalProperties": false,
+      "properties": {
+        "reviewer": {
+          "type": "object",
+          "required": ["orcid"],
+          "additionalProperties": false,
+          "properties": {
+            "orcid": { "type": "string", "pattern": "^\\d{4}-\\d{4}-\\d{4}-\\d{3}[\\dX]$" },
+            "name": { "type": "string" }
+          }
+        },
+        "project": { "type": "string", "description": "owner/repo of the proof" },
+        "bundle": { "type": "string", "pattern": "^[0-9a-f]{7,64}$", "description": "Commit of the proof repo the bundle was built from" },
+        "node": { "type": "string" },
+        "content_hash": { "$ref": "#/$defs/sha256" },
+        "task_type": {
+          "enum": [
+            "statement-alignment",
+            "definition-fidelity",
+            "informal-step",
+            "tree-building",
+            "paper-lean-linking",
+            "proof-equivalence",
+            "novelty-marking",
+            "summary",
+            "formalization",
+            "counterexample-hunt"
+          ]
+        },
+        "verdict": { "enum": ["approve", "objection", "resolution", "retraction"] },
+        "refers_to": { "type": ["integer", "null"], "minimum": 1, "description": "seq of the entry this resolves or retracts" },
+        "conflicts": { "type": "string", "description": "Declared conflicts of interest, if any" },
+        "note": { "type": "string" }
+      }
+    }
+  }
+}

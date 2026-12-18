@@ -1,0 +1,10 @@
+{
+  "entry_hash": "3c3f351ce24ba7bcaf5bed1df1d154b5f23d372d155a738f1f726eda361415a7",
+  "format": "pwb-ledger-entry",
+  "kind": "sealed",
+  "prev_hash": "c35153d5b7bddb90bab8531f6c9377b92d603eda5a52d83cbdca5e688208fe7d",
+  "sealed_hash": "bd91a199193004a745937ccfef6a40de2520088e403d40a7f40bb6580c5031df",
+  "seq": 4,
+  "timestamp": "2026-12-17T12:00:00Z",
+  "version": 1
+}

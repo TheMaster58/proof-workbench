@@ -1,0 +1,71 @@
+# proof-workbench
+
+Tools for **human** review of AI-generated mathematical proofs.
+
+AI systems now release papers that claim proofs of open problems together with Lean
+formalizations. Checking them is slow: the paper and the Lean code can disagree, parts may be
+unformalized or rely on `sorry`, and nobody knows which steps have actually been checked by a
+person. proof-workbench does three things:
+
+1. **Deterministic checks.** It links each step of the paper to its Lean code and reports, with
+   certainty, what a program can establish: missing links, dependencies that appear only in the
+   paper or only in Lean, non-standard axioms, `sorry`, and a changed main statement.
+2. **Attention ranking.** It ranks steps by how much human attention they need, using
+   published rules, with the reason shown for every score.
+3. **A public sign-off ledger.** Every human verdict (approval, objection, resolution,
+   retraction) is one file in a public git repo, hash-chained and bound to the exact content
+   that was reviewed, so anyone can audit who verified what.
+
+There is no AI in the product. Every judgement about meaning is a human task.
+
+## Status
+
+Phase 1 (extraction core) in progress.
+
+| Part | Folder | State |
+| --- | --- | --- |
+| Schemas | [`schema/`](schema/) | v1 drafted |
+| CLI `pwb`: build, checks, ranking, ledger | [`cli/`](cli/) | working, 36 tests |
+| Lean exporter | [`exporter/`](exporter/) | first draft, not yet compiled |
+| GitHub Action | [`action/`](action/) | drafted |
+| Ledger repo template | [`ledger-template/`](ledger-template/) | drafted |
+| Web app | [`web/`](web/) | Phases 2–3 |
+
+## Try it
+
+```sh
+python -m pip install -e "cli[dev]"
+
+# build the example bundle: a toy proof with deliberate problems
+pwb build --export examples/tiny/export.json --mapping examples/tiny/mapping.yaml \
+          -o /tmp/proofgraph.json --fail-on never
+pwb rank /tmp/proofgraph.json
+
+# verify the sample ledger
+pwb ledger verify examples/ledger
+```
+
+The example's main theorem is flagged because its Lean proof takes a different route from the
+paper (it skips Lemma 2 and goes through Lemma 4, which still uses `sorry`).
+
+## How the pieces fit
+
+```text
+proof repo (Lean + mapping) --GitHub Action--> proofgraph.json --> web app (viewer, review tasks)
+                                                                        |
+reviewers (ORCID) ------------------------------------------------------+
+                                                                        v
+                         ledger bot (GitHub App) --one signed commit per entry--> public ledger repo
+                                                                        |
+                                                  anyone: git clone + pwb ledger verify --git
+```
+
+## Two repositories
+
+- **proof-workbench** (this repo): the code, Apache-2.0.
+- **proof-ledger**: the public ledger, created from [`ledger-template/`](ledger-template/).
+  Both live under [TheMaster58](https://github.com/TheMaster58).
+
+## Licence
+
+Code: [Apache-2.0](LICENSE). Ledger data licence: to be decided (CC0 or CC BY 4.0).

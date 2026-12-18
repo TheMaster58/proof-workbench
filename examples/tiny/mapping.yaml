@@ -1,0 +1,54 @@
+# Paper side of a toy proof ("there is a prime above every n"), written by hand
+# the way a reviewer would map an AI release that has no blueprint.
+#
+# It is deliberately imperfect so every check has something to find:
+#   - the main proof's Lean code takes a different route than the paper says
+#   - one lemma's Lean proof still uses sorry
+#   - one step is not formalized at all
+format: pwb-mapping
+version: 1
+paper:
+  title: "A toy example: a prime above every n"
+  url: "https://example.org/tiny-primes.pdf"
+main: thm-main
+main_statement: "∀ (n : ℕ), ∃ p, Nat.Prime p ∧ n < p"
+nodes:
+  - id: lem-factor
+    label: Lemma 1
+    kind: lemma
+    text: "Every integer $n \\ge 2$ has a prime factor."
+    lean: [Tiny.exists_prime_factor]
+
+  - id: lem-not-dvd
+    label: Lemma 2
+    kind: lemma
+    text: "If $p$ is prime and $p \\le n$, then $p \\nmid n! + 1$."
+    lean: [Tiny.prime_not_dvd_succ_factorial]
+
+  - id: lem-fact-pos
+    label: Fact 3
+    kind: lemma
+    text: "$n! > 0$ for every $n$."
+    mathlib: [Nat.factorial_pos]
+
+  - id: lem-bound
+    label: Lemma 4
+    kind: lemma
+    text: "$n < n! + 1$ for every $n$."
+    lean: [Tiny.factorial_bound]
+
+  - id: thm-main
+    label: Theorem 5
+    kind: theorem
+    text: >-
+      For every $n$ there is a prime $p > n$.
+      Proof: let $p$ be a prime factor of $n! + 1$ (Lemma 1, using Fact 3).
+      By Lemma 2, $p > n$.
+    uses: [lem-factor, lem-not-dvd, lem-fact-pos]
+    lean: [Tiny.exists_prime_gt]
+
+  - id: cor-infinite
+    label: Corollary 6
+    kind: corollary
+    text: "There are infinitely many primes."
+    uses: [thm-main]

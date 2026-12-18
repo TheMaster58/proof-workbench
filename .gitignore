@@ -1,0 +1,17 @@
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+.pytest_cache/
+build/
+dist/
+
+# Lean
+.lake/
+lake-packages/
+
+# Node (web/)
+node_modules/
+.next/
+
+.DS_Store

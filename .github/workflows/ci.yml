@@ -1,0 +1,26 @@
+name: ci
+on:
+  push:
+  pull_request:
+
+jobs:
+  python:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        python-version: ["3.11", "3.12", "3.13"]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+      - run: python -m pip install -e "cli[dev]"
+      - name: Tests
+        run: python -m pytest cli
+      - name: Example bundle is up to date
+        run: |
+          pwb build --export examples/tiny/export.json --mapping examples/tiny/mapping.yaml \
+            --repo example/tiny-primes --commit 3f2a9c1 -o /tmp/proofgraph.json --fail-on never
+          diff -u examples/tiny/proofgraph.json /tmp/proofgraph.json
+      - name: Example ledger verifies
+        run: pwb ledger verify examples/ledger

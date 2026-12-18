@@ -1,0 +1,22 @@
+{
+  "entry_hash": "fe1fed3b56178cba198043cc5d2d9c467ec574f4cb3534ec68332ba61faf87d0",
+  "format": "pwb-ledger-entry",
+  "kind": "review",
+  "prev_hash": "8c0d9c58f1f887c3678394c428617c7d53a0daa87800d668b99a7407684abc65",
+  "review": {
+    "bundle": "3f2a9c1",
+    "content_hash": "c0a5b1301e1d155ab66a65bf0bdde83676a5fc95aac44aee01add2f07ca70bba",
+    "node": "thm-main",
+    "note": "The Lean proof goes through Tiny.factorial_bound (Lemma 4, which uses sorry) instead of Lemma 2 as the paper says.",
+    "project": "example/tiny-primes",
+    "reviewer": {
+      "name": "Test Reviewer B",
+      "orcid": "0000-0000-0000-001X"
+    },
+    "task_type": "proof-equivalence",
+    "verdict": "objection"
+  },
+  "seq": 2,
+  "timestamp": "2026-12-17T10:40:05Z",
+  "version": 1
+}

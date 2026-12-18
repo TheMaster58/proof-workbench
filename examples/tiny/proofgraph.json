@@ -1,0 +1,245 @@
+{
+  "format": "pwb-proofgraph",
+  "version": 1,
+  "main": "thm-main",
+  "ranking_rules": "rank-v1",
+  "nodes": [
+    {
+      "id": "lem-factor",
+      "kind": "lemma",
+      "text": "Every integer $n \\ge 2$ has a prime factor.",
+      "uses": [],
+      "lean": [
+        {
+          "name": "Tiny.exists_prime_factor",
+          "found": true,
+          "statement": "∀ (n : ℕ), 2 ≤ n → ∃ p, Nat.Prime p ∧ p ∣ n",
+          "uses_sorry": false,
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "file": "Tiny/Basic.lean",
+          "line_start": 10,
+          "line_end": 14
+        }
+      ],
+      "mathlib": [],
+      "content_hash": "df6b15c5a957281ce3a3e5b41230eaa4e5bb3e6ebd85f2469da888b0963a5ad1",
+      "status": "lean-checked",
+      "rank": {
+        "score": 24,
+        "reasons": [
+          "2 dependent steps",
+          "1 step from the main theorem"
+        ]
+      },
+      "label": "Lemma 1"
+    },
+    {
+      "id": "lem-not-dvd",
+      "kind": "lemma",
+      "text": "If $p$ is prime and $p \\le n$, then $p \\nmid n! + 1$.",
+      "uses": [],
+      "lean": [
+        {
+          "name": "Tiny.prime_not_dvd_succ_factorial",
+          "found": true,
+          "statement": "∀ {n p : ℕ}, Nat.Prime p → p ≤ n → ¬p ∣ n.factorial + 1",
+          "uses_sorry": false,
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "file": "Tiny/Basic.lean",
+          "line_start": 16,
+          "line_end": 24
+        }
+      ],
+      "mathlib": [],
+      "content_hash": "69a601130241e140765a34b63d8648ac247aaf99c0991cfc82f650258e7e978b",
+      "status": "lean-checked",
+      "rank": {
+        "score": 24,
+        "reasons": [
+          "2 dependent steps",
+          "1 step from the main theorem"
+        ]
+      },
+      "label": "Lemma 2"
+    },
+    {
+      "id": "lem-fact-pos",
+      "kind": "lemma",
+      "text": "$n! > 0$ for every $n$.",
+      "uses": [],
+      "lean": [],
+      "mathlib": [
+        "Nat.factorial_pos"
+      ],
+      "content_hash": "6149b7f403497ad793ef41b243a4389d77592c62dfdece6a233a404d102b43a9",
+      "status": "mathlib",
+      "rank": {
+        "score": 14,
+        "reasons": [
+          "cites Mathlib",
+          "2 dependent steps",
+          "1 step from the main theorem"
+        ]
+      },
+      "label": "Fact 3"
+    },
+    {
+      "id": "lem-bound",
+      "kind": "lemma",
+      "text": "$n < n! + 1$ for every $n$.",
+      "uses": [],
+      "lean": [
+        {
+          "name": "Tiny.factorial_bound",
+          "found": true,
+          "statement": "∀ (n : ℕ), n < n.factorial + 1",
+          "uses_sorry": true,
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext",
+            "sorryAx"
+          ],
+          "file": "Tiny/Basic.lean",
+          "line_start": 26,
+          "line_end": 27
+        }
+      ],
+      "mathlib": [],
+      "content_hash": "ea22863f43e7c36c6a8700e2c989b05d02d01b1487d60fa4eec1d46616c8add0",
+      "status": "uses-sorry",
+      "rank": {
+        "score": 35,
+        "reasons": [
+          "Lean proof uses sorry"
+        ]
+      },
+      "label": "Lemma 4"
+    },
+    {
+      "id": "thm-main",
+      "kind": "theorem",
+      "text": "For every $n$ there is a prime $p > n$. Proof: let $p$ be a prime factor of $n! + 1$ (Lemma 1, using Fact 3). By Lemma 2, $p > n$.",
+      "uses": [
+        "lem-factor",
+        "lem-not-dvd",
+        "lem-fact-pos"
+      ],
+      "lean": [
+        {
+          "name": "Tiny.exists_prime_gt",
+          "found": true,
+          "statement": "∀ (n : ℕ), ∃ p, Nat.Prime p ∧ n < p",
+          "uses_sorry": true,
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext",
+            "sorryAx"
+          ],
+          "file": "Tiny/Basic.lean",
+          "line_start": 40,
+          "line_end": 58
+        }
+      ],
+      "mathlib": [],
+      "content_hash": "c0a5b1301e1d155ab66a65bf0bdde83676a5fc95aac44aee01add2f07ca70bba",
+      "status": "uses-sorry",
+      "rank": {
+        "score": 83,
+        "reasons": [
+          "Lean proof uses sorry",
+          "paper and Lean dependencies differ",
+          "1 dependent step",
+          "main theorem"
+        ]
+      },
+      "label": "Theorem 5"
+    },
+    {
+      "id": "cor-infinite",
+      "kind": "corollary",
+      "text": "There are infinitely many primes.",
+      "uses": [
+        "thm-main"
+      ],
+      "lean": [],
+      "mathlib": [],
+      "content_hash": "1acb7b93dc67dd7fc0d375628f5befc6e38ba09c1d34fd3cc1af1b9eeb26d469",
+      "status": "not-formalized",
+      "rank": {
+        "score": 40,
+        "reasons": [
+          "not formalized"
+        ]
+      },
+      "label": "Corollary 6"
+    }
+  ],
+  "findings": [
+    {
+      "check": "link",
+      "severity": "warning",
+      "message": "Step has no Lean code and cites no Mathlib result",
+      "node": "cor-infinite"
+    },
+    {
+      "check": "graph-diff",
+      "severity": "warning",
+      "message": "The paper says this step uses lem-not-dvd, but its Lean proof does not",
+      "node": "thm-main",
+      "details": {
+        "paper_only": [
+          "lem-not-dvd"
+        ]
+      }
+    },
+    {
+      "check": "graph-diff",
+      "severity": "warning",
+      "message": "The Lean proof uses lem-bound, which the paper does not cite for this step",
+      "node": "thm-main",
+      "details": {
+        "lean_only": [
+          "lem-bound"
+        ]
+      }
+    },
+    {
+      "check": "sorry",
+      "severity": "warning",
+      "message": "'Tiny.factorial_bound' relies on sorry",
+      "node": "lem-bound",
+      "details": {
+        "name": "Tiny.factorial_bound"
+      }
+    },
+    {
+      "check": "sorry",
+      "severity": "error",
+      "message": "'Tiny.exists_prime_gt' relies on sorry",
+      "node": "thm-main",
+      "details": {
+        "name": "Tiny.exists_prime_gt"
+      }
+    }
+  ],
+  "source": {
+    "lean_version": "4.x (sample)",
+    "mathlib_rev": "sample",
+    "repo": "example/tiny-primes",
+    "commit": "3f2a9c1"
+  },
+  "paper": {
+    "title": "A toy example: a prime above every n",
+    "url": "https://example.org/tiny-primes.pdf"
+  }
+}

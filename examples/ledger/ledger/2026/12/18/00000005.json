@@ -1,0 +1,24 @@
+{
+  "entry_hash": "4f7f9d66f370327fd5e636a94715e2ec47bb34bc0f1effc64d3cb102eceb7c86",
+  "format": "pwb-ledger-entry",
+  "kind": "reveal",
+  "prev_hash": "3c3f351ce24ba7bcaf5bed1df1d154b5f23d372d155a738f1f726eda361415a7",
+  "reveals": 4,
+  "review": {
+    "bundle": "3f2a9c1",
+    "content_hash": "69a601130241e140765a34b63d8648ac247aaf99c0991cfc82f650258e7e978b",
+    "node": "lem-not-dvd",
+    "note": "Checked Lemma 2 by hand.",
+    "project": "example/tiny-primes",
+    "reviewer": {
+      "name": "Test Reviewer C",
+      "orcid": "0000-0000-0000-0028"
+    },
+    "task_type": "informal-step",
+    "verdict": "approve"
+  },
+  "salt": "0f3c9a2b7d1e4f6a8b0c2d4e6f8a1b3c",
+  "seq": 5,
+  "timestamp": "2026-12-18T09:00:00Z",
+  "version": 1
+}

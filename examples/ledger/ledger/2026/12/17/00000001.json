@@ -1,0 +1,22 @@
+{
+  "entry_hash": "8c0d9c58f1f887c3678394c428617c7d53a0daa87800d668b99a7407684abc65",
+  "format": "pwb-ledger-entry",
+  "kind": "review",
+  "prev_hash": "0000000000000000000000000000000000000000000000000000000000000000",
+  "review": {
+    "bundle": "3f2a9c1",
+    "content_hash": "df6b15c5a957281ce3a3e5b41230eaa4e5bb3e6ebd85f2469da888b0963a5ad1",
+    "node": "lem-factor",
+    "note": "Lean statement matches Lemma 1: every n >= 2 has a prime factor.",
+    "project": "example/tiny-primes",
+    "reviewer": {
+      "name": "Josiah Carberry (fictional)",
+      "orcid": "0000-0002-1825-0097"
+    },
+    "task_type": "statement-alignment",
+    "verdict": "approve"
+  },
+  "seq": 1,
+  "timestamp": "2026-12-17T10:02:11Z",
+  "version": 1
+}

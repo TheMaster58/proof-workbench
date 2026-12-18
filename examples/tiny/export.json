@@ -1,0 +1,148 @@
+{
+  "format": "pwb-lean-export",
+  "version": 1,
+  "root_module": "Tiny",
+  "lean_version": "4.x (sample)",
+  "mathlib_rev": "sample",
+  "declarations": [
+    {
+      "name": "Tiny.exists_prime_factor",
+      "kind": "theorem",
+      "module": "Tiny.Basic",
+      "statement": "∀ (n : ℕ), 2 ≤ n → ∃ p, Nat.Prime p ∧ p ∣ n",
+      "file": "Tiny/Basic.lean",
+      "line_start": 10,
+      "line_end": 14,
+      "type_deps": [
+        "Nat",
+        "LE.le",
+        "Nat.Prime",
+        "Dvd.dvd"
+      ],
+      "value_deps": [
+        "Nat.exists_prime_and_dvd"
+      ],
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "uses_sorry": false,
+      "statement_hash": "ecc0767a0b9e52749904beeb3a981a433047c58f6b00d08439ee66d660601a97",
+      "proof_hash": "f2ed7df58e41cc3da186bb7c23278e371ec7025218d0c0df163e93718201394f"
+    },
+    {
+      "name": "Tiny.prime_not_dvd_succ_factorial",
+      "kind": "theorem",
+      "module": "Tiny.Basic",
+      "statement": "∀ {n p : ℕ}, Nat.Prime p → p ≤ n → ¬p ∣ n.factorial + 1",
+      "file": "Tiny/Basic.lean",
+      "line_start": 16,
+      "line_end": 24,
+      "type_deps": [
+        "Nat",
+        "Nat.Prime",
+        "LE.le",
+        "Dvd.dvd",
+        "Nat.factorial"
+      ],
+      "value_deps": [
+        "Nat.dvd_factorial",
+        "Nat.Prime.one_lt",
+        "Nat.dvd_add_right"
+      ],
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "uses_sorry": false,
+      "statement_hash": "20435f7ac948bc24cf96c457cb4154af12bfc8ea36171fc032cea6873c0280d6",
+      "proof_hash": "e816be673b6cc469765ec5390837d04b9a7e7236a1505dbe31383754e0381332"
+    },
+    {
+      "name": "Tiny.factorial_bound",
+      "kind": "theorem",
+      "module": "Tiny.Basic",
+      "statement": "∀ (n : ℕ), n < n.factorial + 1",
+      "file": "Tiny/Basic.lean",
+      "line_start": 26,
+      "line_end": 27,
+      "type_deps": [
+        "Nat",
+        "LT.lt",
+        "Nat.factorial"
+      ],
+      "value_deps": [
+        "sorryAx"
+      ],
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext",
+        "sorryAx"
+      ],
+      "uses_sorry": true,
+      "statement_hash": "a02458443e19c9576395df31c0b2d35247221ba9c61c271b70a7c1fa9a1af14f",
+      "proof_hash": "484aab2f2cd0f77b3c30f91521ba9a76c8c501112a53e100154a098c274f03d3"
+    },
+    {
+      "name": "Tiny.aux_min_fac",
+      "kind": "theorem",
+      "module": "Tiny.Basic",
+      "statement": "∀ (n : ℕ), n < (n.factorial + 1).minFac",
+      "file": "Tiny/Basic.lean",
+      "line_start": 29,
+      "line_end": 38,
+      "type_deps": [
+        "Nat",
+        "LT.lt",
+        "Nat.factorial",
+        "Nat.minFac"
+      ],
+      "value_deps": [
+        "Nat.minFac_prime",
+        "Tiny.factorial_bound",
+        "Nat.minFac_le"
+      ],
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext",
+        "sorryAx"
+      ],
+      "uses_sorry": true,
+      "statement_hash": "2c46f22cab638ff854ab89fd038670b55c16643b5cc44d2036197b35ecf393ac",
+      "proof_hash": "56af4c7a116c3a8db0049b707e73eb67b710d54f3bb36197e231758732f0c1fe"
+    },
+    {
+      "name": "Tiny.exists_prime_gt",
+      "kind": "theorem",
+      "module": "Tiny.Basic",
+      "statement": "∀ (n : ℕ), ∃ p, Nat.Prime p ∧ n < p",
+      "file": "Tiny/Basic.lean",
+      "line_start": 40,
+      "line_end": 58,
+      "type_deps": [
+        "Nat",
+        "Nat.Prime",
+        "LT.lt"
+      ],
+      "value_deps": [
+        "Tiny.exists_prime_factor",
+        "Tiny.aux_min_fac",
+        "Nat.factorial_pos",
+        "Nat.minFac_prime"
+      ],
+      "axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext",
+        "sorryAx"
+      ],
+      "uses_sorry": true,
+      "statement_hash": "99067afdc9fc46bb6279d45d43fa07197f6bb56004fd6621e34413c644de330f",
+      "proof_hash": "a491b4d4c7891a8467ac5147e4c42b07cd1c3c28a310df67356aa39bfc3ca25d"
+    }
+  ]
+}

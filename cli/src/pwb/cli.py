@@ -33,7 +33,7 @@ def cmd_build(args: argparse.Namespace) -> int:
     graph = build_proofgraph(
         export,
         mapping,
-        {"repo": args.repo, "commit": args.commit, "mathlib_rev": args.mathlib_rev},
+        {"repo": args.repo, "commit": args.commit, "mathlib_rev": args.mathlib_rev, "source_dir": args.source_dir},
         source_root=args.source_root,
     )
     text = json.dumps(graph, indent=2, ensure_ascii=False) + "\n"
@@ -131,6 +131,7 @@ def build_parser() -> argparse.ArgumentParser:
     p.add_argument("--repo", help="owner/repo of the proof, recorded in the bundle")
     p.add_argument("--commit", help="commit the bundle was built from")
     p.add_argument("--mathlib-rev", help="Mathlib revision the proof was built against")
+    p.add_argument("--source-dir", help="folder inside the repo that Lean file paths are relative to (for source links)")
     p.add_argument("-o", "--output", default="proofgraph.json", help="output path, or - for stdout")
     p.add_argument("--fail-on", choices=["error", "warning", "never"], default="error")
     p.set_defaults(func=cmd_build)

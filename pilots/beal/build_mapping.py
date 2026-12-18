@@ -26,7 +26,7 @@ from pathlib import Path
 import yaml
 
 sys.path.insert(0, str(Path(__file__).parent))
-from tex_to_mapping import KEPT, LABEL_NAMES, node_id, parse  # noqa: E402
+from tex_to_mapping import KEPT, LABEL_NAMES, extract_macros, node_id, parse  # noqa: E402
 
 from pwb.build import make_context  # noqa: E402
 from pwb.checks import lean_dependencies  # noqa: E402
@@ -100,7 +100,8 @@ def docstring(source_root: Path, decl: dict) -> str | None:
 
 
 def main(tex_path: str, export_path: str, source_root: str) -> None:
-    results = parse(Path(tex_path).read_text(encoding="utf-8"))
+    tex = Path(tex_path).read_text(encoding="utf-8")
+    results = parse(tex)
     for r in results:
         for extra in MANUAL_USES.get(r.label or "", []):
             if extra not in r.uses:
@@ -140,6 +141,7 @@ def main(tex_path: str, export_path: str, source_root: str) -> None:
         "paper": {
             "title": "Beal's conjecture and primes of order three",
             "url": "https://github.com/openai/math/tree/main/preprints/Beals-conjecture-and-primes-of-order-three-December-14-2026",
+            "macros": extract_macros(tex),
         },
         "main": "cmp-beal",
         "nodes": nodes,

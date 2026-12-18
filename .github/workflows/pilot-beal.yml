@@ -97,7 +97,7 @@ jobs:
         run: |
           MATHLIB_REV=$(python -c "import json; m=json.load(open('$LAKE_DIR/lake-manifest.json')); print(next(p['rev'] for p in m['packages'] if p['name'].lower()=='mathlib'))")
           pwb build --export out/beal-export.json --mapping pwb/pilots/beal/mapping.yaml \
-            --source-root "$LAKE_DIR" --repo openai/math --commit "${{ inputs.math_ref }}" \
+            --source-root "$LAKE_DIR" --source-dir lean --repo openai/math --commit "${{ inputs.math_ref }}" \
             --mathlib-rev "$MATHLIB_REV" -o out/proofgraph.json --fail-on never | tee out/findings.txt
           pwb rank out/proofgraph.json | tee -a out/findings.txt
 

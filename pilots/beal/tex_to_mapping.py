@@ -119,6 +119,52 @@ def parse(tex: str) -> list[Result]:
     return results
 
 
+def _braced(tex: str, pos: int) -> tuple[str, int] | None:
+    """Read a {...} group starting at pos (balanced). Returns (content, end) or None."""
+    while pos < len(tex) and tex[pos].isspace():
+        pos += 1
+    if pos >= len(tex) or tex[pos] != "{":
+        return None
+    depth = 0
+    for i in range(pos, len(tex)):
+        if tex[i] == "{" and tex[i - 1] != "\\":
+            depth += 1
+        elif tex[i] == "}" and tex[i - 1] != "\\":
+            depth -= 1
+            if depth == 0:
+                return tex[pos + 1 : i], i + 1
+    return None
+
+
+MACRO_DEF = re.compile(r"\\(?:re)?newcommand\*?|\\DeclareMathOperator\*?")
+
+
+def extract_macros(tex: str) -> dict[str, str]:
+    """Zero- and n-argument macros from the preamble, in the form KaTeX accepts."""
+    tex = _strip_comments(tex)
+    preamble = tex.split("\\begin{document}", 1)[0]
+    macros: dict[str, str] = {}
+    for m in MACRO_DEF.finditer(preamble):
+        name = _braced(preamble, m.end())
+        if name is None:
+            continue
+        pos = name[1]
+        opt = re.match(r"\s*\[\d\]", preamble[pos:])
+        if opt:
+            pos += opt.end()
+        body = _braced(preamble, pos)
+        if body is None or not name[0].startswith("\\"):
+            continue
+        if "\\mark" in body[0] or name[0].endswith("rulewidth"):
+            continue  # page-layout commands, not mathematics
+        if m.group(0).startswith("\\DeclareMathOperator"):
+            star = m.group(0).endswith("*")
+            macros[name[0]] = f"\\operatorname{'*' if star else ''}{{{body[0]}}}"
+        else:
+            macros[name[0]] = body[0]
+    return macros
+
+
 def node_id(r: Result) -> str:
     return r.label.replace(":", "-") if r.label else f"{r.env[:3]}-{r.number}"
 

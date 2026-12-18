@@ -1,0 +1,216 @@
+{
+  "format": "pwb-proofgraph",
+  "version": 1,
+  "main": "thm-main",
+  "ranking_rules": "rank-v1",
+  "nodes": [
+    {
+      "id": "def-prime",
+      "kind": "definition",
+      "text": "A natural number $p$ is prime if $p \\ge 2$ and its only divisors are $1$ and $p$.",
+      "uses": [],
+      "lean": [
+        {
+          "name": "Tiny.IsPrime",
+          "found": true,
+          "statement": "Nat → Prop",
+          "uses_sorry": false,
+          "axioms": [],
+          "file": "Tiny/Basic.lean",
+          "line_start": 8,
+          "line_end": 9
+        }
+      ],
+      "mathlib": [],
+      "content_hash": "e8f247c3164730ef1550671d37cc3b5ea7b3724ed21e7de2242e4faf8b45201a",
+      "status": "lean-checked",
+      "rank": {
+        "score": 22,
+        "reasons": [
+          "2 dependent steps",
+          "2 steps from the main theorem"
+        ]
+      },
+      "label": "Definition 0"
+    },
+    {
+      "id": "lem-prime",
+      "kind": "lemma",
+      "text": "Every prime is at least 2.",
+      "uses": [
+        "def-prime"
+      ],
+      "lean": [
+        {
+          "name": "Tiny.two_le_of_prime",
+          "found": true,
+          "statement": "∀ {p : Nat}, Tiny.IsPrime p → 2 ≤ p",
+          "uses_sorry": false,
+          "axioms": [],
+          "file": "Tiny/Basic.lean",
+          "line_start": 11,
+          "line_end": 13
+        }
+      ],
+      "mathlib": [],
+      "content_hash": "25712b1335d78b569bee786751ee12bb7c9d6a53986675a72302abdb42e74aa9",
+      "status": "lean-checked",
+      "rank": {
+        "score": 21,
+        "reasons": [
+          "1 dependent step",
+          "1 step from the main theorem"
+        ]
+      },
+      "label": "Lemma 1"
+    },
+    {
+      "id": "lem-dvd",
+      "kind": "lemma",
+      "text": "Every number divides itself.",
+      "uses": [],
+      "lean": [
+        {
+          "name": "Tiny.dvd_self",
+          "found": true,
+          "statement": "∀ (n : Nat), n ∣ n",
+          "uses_sorry": false,
+          "axioms": [
+            "propext"
+          ],
+          "file": "Tiny/Basic.lean",
+          "line_start": 15,
+          "line_end": 17
+        }
+      ],
+      "mathlib": [],
+      "content_hash": "648a04700bf6fa99fd856dfae115a964c3b85ea4b5c869d17a2f96c3b203ce2f",
+      "status": "lean-checked",
+      "rank": {
+        "score": 21,
+        "reasons": [
+          "1 dependent step",
+          "1 step from the main theorem"
+        ]
+      },
+      "label": "Lemma 2"
+    },
+    {
+      "id": "lem-lt",
+      "kind": "lemma",
+      "text": "$n < n + 1$.",
+      "uses": [],
+      "lean": [
+        {
+          "name": "Tiny.lt_succ",
+          "found": true,
+          "statement": "∀ (n : Nat), n < n + 1",
+          "uses_sorry": true,
+          "axioms": [
+            "sorryAx"
+          ],
+          "file": "Tiny/Basic.lean",
+          "line_start": 23,
+          "line_end": 25
+        }
+      ],
+      "mathlib": [],
+      "content_hash": "dec383c998aca449d2362b36df1ba331574c0717bf129f2ae10f6887fc151398",
+      "status": "uses-sorry",
+      "rank": {
+        "score": 35,
+        "reasons": [
+          "Lean proof uses sorry"
+        ]
+      },
+      "label": "Lemma 3"
+    },
+    {
+      "id": "thm-main",
+      "kind": "theorem",
+      "text": "For every $n$, $0 < n + 1$ and $n < n + 1$. Proof: by Lemmas 1 and 2.",
+      "uses": [
+        "lem-prime",
+        "lem-dvd"
+      ],
+      "lean": [
+        {
+          "name": "Tiny.main",
+          "found": true,
+          "statement": "∀ (n : Nat), 0 < n + 1 ∧ n < n + 1",
+          "uses_sorry": true,
+          "axioms": [
+            "sorryAx"
+          ],
+          "file": "Tiny/Basic.lean",
+          "line_start": 27,
+          "line_end": 29
+        }
+      ],
+      "mathlib": [],
+      "content_hash": "53f7dc2355e27a9c5a1f9467ec944c8a1d4ad88a8803881d50c044d2d79ab09c",
+      "status": "uses-sorry",
+      "rank": {
+        "score": 80,
+        "reasons": [
+          "Lean proof uses sorry",
+          "paper and Lean dependencies differ",
+          "main theorem"
+        ]
+      },
+      "label": "Theorem 4"
+    }
+  ],
+  "findings": [
+    {
+      "check": "graph-diff",
+      "severity": "warning",
+      "message": "The paper says this step uses lem-dvd, lem-prime, but its Lean proof does not",
+      "node": "thm-main",
+      "details": {
+        "paper_only": [
+          "lem-dvd",
+          "lem-prime"
+        ]
+      }
+    },
+    {
+      "check": "graph-diff",
+      "severity": "warning",
+      "message": "The Lean proof uses lem-lt, which the paper does not cite for this step",
+      "node": "thm-main",
+      "details": {
+        "lean_only": [
+          "lem-lt"
+        ]
+      }
+    },
+    {
+      "check": "sorry",
+      "severity": "warning",
+      "message": "'Tiny.lt_succ' relies on sorry",
+      "node": "lem-lt",
+      "details": {
+        "name": "Tiny.lt_succ"
+      }
+    },
+    {
+      "check": "sorry",
+      "severity": "error",
+      "message": "'Tiny.main' relies on sorry",
+      "node": "thm-main",
+      "details": {
+        "name": "Tiny.main"
+      }
+    }
+  ],
+  "source": {
+    "lean_version": "4.34.1",
+    "repo": "TheMaster58/proof-workbench",
+    "commit": "537e91f6afc37038d2891cd64e7d013eb33a11d5",
+    "source_dir": "examples/tiny-lean"
+  },
+  "paper": {
+    "title": "Tiny Lean example"
+  }
+}

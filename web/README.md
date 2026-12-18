@@ -1,13 +1,28 @@
-# Web app (Phases 2 and 3)
+# Viewer (Phase 2)
 
-Not started yet. Planned stack:
+A static web app for reviewing a proof graph (`proofgraph.json` from `pwb build`):
 
-- Next.js (TypeScript) on Vercel
-- Cytoscape.js with ELK layout for the proof graph, KaTeX for math, Shiki for Lean code
-- ORCID sign-in (GitHub optional)
-- Upstash Redis for task claims, locks, sessions and notification queues
-- Sign-offs written to the public ledger repo by a GitHub App ("ledger bot") that queues
-  entries and commits them one at a time using the `pwb ledger append` rules
+- **Attention order**: steps ranked by the published rules, with the reason for each score
+- **Outline**: the main result, then what each step uses
+- **Findings**: every check result, linked to its step
+- **Step page**: the paper's text (typeset with KaTeX and the paper's own macros) next to the Lean
+  statement and the exact source lines, fetched from GitHub at the commit the bundle was built from
+- **Map**: the dependency graph; blue dashed lines are dependencies only Lean has, red dashed lines
+  dependencies only the paper has
 
-Phase 2 starts as a static viewer that reads `proofgraph.json`
-(see [`../examples/tiny/proofgraph.json`](../examples/tiny/proofgraph.json) for real input).
+It opens three examples (the Beal pilot, `tiny-lean`, `tiny`) or any `proofgraph.json` you open or drop
+on the page. Opened files stay in your browser. `?data=<url>` loads a proof graph from a URL, and
+`#step=<id>` links to a step.
+
+```sh
+npm install
+npm run dev        # local development
+npm test           # unit tests (vitest)
+npm run build      # static site in dist/
+npm run e2e        # browser tests (Playwright) against the built site
+```
+
+Deployed to GitHub Pages by `.github/workflows/pages.yml`.
+
+Stack: React, TypeScript and Vite; KaTeX for math; Cytoscape.js with the ELK layered layout for the
+map; STIX Two Text for paper text, Atkinson Hyperlegible for the interface and JuliaMono for Lean.

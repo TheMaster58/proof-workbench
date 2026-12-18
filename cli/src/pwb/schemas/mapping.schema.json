@@ -4,39 +4,109 @@
   "title": "Paper mapping (v1)",
   "description": "The paper side of a proof: its steps, which steps each one uses, and the Lean declarations each step is linked to. Written by hand (YAML or JSON) when a release has no blueprint.",
   "type": "object",
-  "required": ["format", "version", "main", "nodes"],
+  "required": [
+    "format",
+    "version",
+    "main",
+    "nodes"
+  ],
   "additionalProperties": false,
   "properties": {
-    "format": { "const": "pwb-mapping" },
-    "version": { "const": 1 },
+    "format": {
+      "const": "pwb-mapping"
+    },
+    "version": {
+      "const": 1
+    },
     "paper": {
       "type": "object",
       "additionalProperties": false,
       "properties": {
-        "title": { "type": "string" },
-        "url": { "type": "string" }
+        "title": {
+          "type": "string"
+        },
+        "url": {
+          "type": "string"
+        },
+        "macros": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "string"
+          },
+          "description": "LaTeX macros the paper text uses, e.g. {\"\\\\Z\": \"\\\\mathbb{Z}\"}; #1, #2 for arguments"
+        }
       }
     },
-    "main": { "type": "string", "description": "Id of the node for the main theorem" },
-    "main_statement": { "type": "string", "description": "Pinned reference statement of the main theorem, compared with the Lean statement" },
+    "main": {
+      "type": "string",
+      "description": "Id of the node for the main theorem"
+    },
+    "main_statement": {
+      "type": "string",
+      "description": "Pinned reference statement of the main theorem, compared with the Lean statement"
+    },
     "nodes": {
       "type": "array",
-      "items": { "$ref": "#/$defs/node" }
+      "items": {
+        "$ref": "#/$defs/node"
+      }
     }
   },
   "$defs": {
     "node": {
       "type": "object",
-      "required": ["id", "kind", "text"],
+      "required": [
+        "id",
+        "kind",
+        "text"
+      ],
       "additionalProperties": false,
       "properties": {
-        "id": { "type": "string", "pattern": "^[A-Za-z0-9_.:-]+$" },
-        "label": { "type": "string", "description": "How the paper refers to it, e.g. Lemma 4.2" },
-        "kind": { "enum": ["definition", "lemma", "proposition", "theorem", "corollary", "remark"] },
-        "text": { "type": "string", "description": "The step as written in the paper (LaTeX allowed)" },
-        "uses": { "type": "array", "items": { "type": "string" }, "default": [] },
-        "lean": { "type": "array", "items": { "type": "string" }, "default": [], "description": "Project declarations that formalize this step" },
-        "mathlib": { "type": "array", "items": { "type": "string" }, "default": [], "description": "Existing Mathlib results this step cites instead" }
+        "id": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9_.:-]+$"
+        },
+        "label": {
+          "type": "string",
+          "description": "How the paper refers to it, e.g. Lemma 4.2"
+        },
+        "kind": {
+          "enum": [
+            "definition",
+            "lemma",
+            "proposition",
+            "theorem",
+            "corollary",
+            "remark"
+          ]
+        },
+        "text": {
+          "type": "string",
+          "description": "The step as written in the paper (LaTeX allowed)"
+        },
+        "uses": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "default": []
+        },
+        "lean": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "default": [],
+          "description": "Project declarations that formalize this step"
+        },
+        "mathlib": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "default": [],
+          "description": "Existing Mathlib results this step cites instead"
+        }
       }
     }
   }

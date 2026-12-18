@@ -10,6 +10,41 @@ version: 1
 paper:
   title: Beal's conjecture and primes of order three
   url: https://github.com/openai/math/tree/main/preprints/Beals-conjecture-and-primes-of-order-three-December-14-2026
+  macros:
+    \Z: \mathbb Z
+    \Q: \mathbb Q
+    \R: \mathbb R
+    \N: \mathbb N
+    \F: \mathbb F
+    \C: \mathbb C
+    \E: \mathcal E
+    \OO: \mathcal O
+    \Gal: \operatorname{Gal}
+    \ord: \operatorname{ord}
+    \Spec: \operatorname{Spec}
+    \Tr: \operatorname{Tr}
+    \Hom: \operatorname{Hom}
+    \GL: \operatorname{GL}
+    \SL: \operatorname{SL}
+    \vol: \operatorname{vol}
+    \rank: \operatorname{rank}
+    \rad: \operatorname{rad}
+    \diag: \operatorname{diag}
+    \supp: \operatorname{supp}
+    \lcm: \operatorname{lcm}
+    \End: \operatorname{End}
+    \Aut: \operatorname{Aut}
+    \paperpart: \clearpage\part{#1}\thispagestyle{plain}
+    \locator: "\n  \\expandafter\\def\\csname #1lab@#2\\endcsname{#4}\n  \\expandafter\\def\\csname #1full@#2\\\
+      endcsname{#3~#4}"
+    \getlocator: "\\ifcsname #1@#2\\endcsname\\csname #1@#2\\endcsname\n   \\else\\PackageError{Companion}{Unknown\
+      \ #1 reference #2}{}\\fi"
+    \Plab: \getlocator{Plab}{#1}
+    \Pfull: \getlocator{Pfull}{#1}
+    \Wlab: \getlocator{Wlab}{#1}
+    \Wfull: \getlocator{Wfull}{#1}
+    \Hlab: \getlocator{Hlab}{#1}
+    \Hfull: \getlocator{Hfull}{#1}
 main: cmp-beal
 nodes:
 - id: thm-beal

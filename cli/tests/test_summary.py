@@ -61,3 +61,12 @@ def test_longest_lists_only_written_declarations():
     )
     names = [item["name"] for item in summarize(export)["longest"]]
     assert "Tiny.IsPrime.rec" not in names
+
+
+def test_longest_skips_generated_definitions():
+    export = _export()
+    export["declarations"].append(
+        {**export["declarations"][0], "name": "Tiny.IsPrime.casesOn", "kind": "definition", "line_start": 1, "line_end": 500}
+    )
+    names = [item["name"] for item in summarize(export)["longest"]]
+    assert "Tiny.IsPrime.casesOn" not in names

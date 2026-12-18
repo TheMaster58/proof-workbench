@@ -13,6 +13,12 @@ from typing import Any
 from .checks import SORRY_AXIOM, STANDARD_AXIOMS
 
 
+# Definitions Lean generates for every inductive type or structure.
+GENERATED_SUFFIXES = frozenset(
+    {"casesOn", "recOn", "rec", "noConfusion", "noConfusionType", "below", "brecOn", "binductionOn", "ibelow", "ctorIdx"}
+)
+
+
 def _lines(decl: dict[str, Any]) -> int:
     if "line_start" in decl and "line_end" in decl:
         return decl["line_end"] - decl["line_start"] + 1
@@ -42,7 +48,11 @@ def summarize(export: dict[str, Any], main: list[str] | None = None, top: int = 
         if set(d["axioms"]) - STANDARD_AXIOMS - {SORRY_AXIOM}
     }
     all_axioms = sorted({a for d in decls.values() for a in d["axioms"]})
-    written = [d for d in decls.values() if d["kind"] in {"theorem", "definition", "opaque"}]
+    written = [
+        d
+        for d in decls.values()
+        if d["kind"] in {"theorem", "definition", "opaque"} and d["name"].rsplit(".", 1)[-1] not in GENERATED_SUFFIXES
+    ]
     longest = sorted(written, key=lambda d: (-_lines(d), d["name"]))[:top]
 
     report: dict[str, Any] = {

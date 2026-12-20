@@ -1,0 +1,139 @@
+name: pilot-abc
+# Pilot run on OpenAI's abc release ("The abc conjecture", Dec 11, 2026).
+# Start it from the Actions tab, or push to a branch named pilot/...
+on:
+  workflow_dispatch:
+    inputs:
+      math_ref:
+        description: openai/math commit to check
+        default: d8a83e95f2784780115951f4e26343f0de305676
+  push:
+    branches: ["pilot/**"]
+    paths:
+      - pilots/abc/**
+      - pilots/beal/tex_to_mapping.py
+      - pilots/publish_results.sh
+      - .github/workflows/pilot-abc.yml
+
+permissions:
+  contents: write   # to publish results to the pilot-results branch
+
+defaults:
+  run:
+    shell: bash -eo pipefail {0}
+
+jobs:
+  abc:
+    runs-on: ubuntu-latest
+    timeout-minutes: 355
+    env:
+      # Same commit as the Beal pilot by default, so both runs share one build cache.
+      # The abc paper and Lean files are unchanged between this commit and Dec 19.
+      MATH_REF: ${{ inputs.math_ref || 'd8a83e95f2784780115951f4e26343f0de305676' }}
+      LAKE_DIR: math/lean
+      PAPER_DIR: math/preprints/The-abc-conjecture-December-11-2026
+    steps:
+      - name: Check out proof-workbench
+        uses: actions/checkout@v4
+        with:
+          path: pwb
+
+      - name: Check out openai/math (lean/ and the abc paper only)
+        uses: actions/checkout@v4
+        with:
+          repository: openai/math
+          ref: ${{ env.MATH_REF }}
+          path: math
+          sparse-checkout: |
+            lean
+            preprints/The-abc-conjecture-December-11-2026
+          lfs: false
+
+      - name: Free disk space for Mathlib
+        run: |
+          sudo rm -rf /usr/share/dotnet /usr/local/lib/android /opt/ghc /opt/hostedtoolcache/CodeQL
+          df -h /
+
+      - name: Install elan
+        run: |
+          curl -sSfL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+
+      - name: Restore build cache
+        uses: actions/cache/restore@v4
+        with:
+          path: ${{ env.LAKE_DIR }}/.lake
+          key: abc-lake-${{ env.MATH_REF }}-${{ github.run_id }}
+          # Fall back to the Beal pilot's cache: it already built the shared OAI modules.
+          restore-keys: |
+            abc-lake-${{ env.MATH_REF }}-
+            beal-lake-${{ env.MATH_REF }}-
+
+      - name: Download Mathlib build cache
+        working-directory: ${{ env.LAKE_DIR }}
+        run: lake exe cache get
+
+      - name: Build the abc formalization
+        working-directory: ${{ env.LAKE_DIR }}
+        run: lake build OAI.NumberTheory.ABC.Main OAI.NumberTheory.ABC.Effective.Main
+
+      - name: Save build cache
+        if: always()
+        uses: actions/cache/save@v4
+        with:
+          path: ${{ env.LAKE_DIR }}/.lake
+          key: abc-lake-${{ env.MATH_REF }}-${{ github.run_id }}
+
+      - name: Build the exporter
+        working-directory: pwb/exporter
+        run: lake build
+
+      - name: Export declarations
+        working-directory: ${{ env.LAKE_DIR }}
+        run: |
+          cp "$GITHUB_WORKSPACE/pwb/pilots/abc/Export.lean" PwbExport.lean
+          lake env bash -c 'LEAN_PATH="$LEAN_PATH:$GITHUB_WORKSPACE/pwb/exporter/.lake/build/lib/lean" lean PwbExport.lean'
+          mkdir -p "$GITHUB_WORKSPACE/out"
+          mv abc-export.json "$GITHUB_WORKSPACE/out/"
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install pwb
+        run: python -m pip install ./pwb/cli
+
+      - name: Whole-project summary
+        run: |
+          pwb summary --export out/abc-export.json \
+            --main OAI.NumberTheory.ABC.abc \
+            --main OAI.NumberTheory.ABC.Effective.explicit_abc_bound \
+            --top 15 --json out/summary.json | tee out/summary.txt
+
+      - name: Draft the mapping from the paper and the export
+        run: |
+          python pwb/pilots/abc/build_mapping.py "$PAPER_DIR/build/main.tex" out/abc-export.json "$LAKE_DIR" > out/mapping.yaml
+          pwb validate mapping out/mapping.yaml
+
+      - name: Build the proof graph
+        run: |
+          MATHLIB_REV=$(python -c "import json; m=json.load(open('$LAKE_DIR/lake-manifest.json')); print(next(p['rev'] for p in m['packages'] if p['name'].lower()=='mathlib'))")
+          pwb build --export out/abc-export.json --mapping out/mapping.yaml \
+            --source-root "$LAKE_DIR" --source-dir lean --repo openai/math --commit "$MATH_REF" \
+            --mathlib-rev "$MATHLIB_REV" -o out/proofgraph.json --fail-on never | tee out/findings.txt
+          pwb rank out/proofgraph.json --top 25 | tee -a out/findings.txt
+
+      - name: Upload results
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: abc-pilot
+          path: out/
+
+      - name: Publish results to the pilot-results branch
+        if: always()
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          pwb/pilots/publish_results.sh abc out \
+            "openai/math commit: $MATH_REF" "workflow run: $GITHUB_RUN_ID" "proof-workbench commit: $GITHUB_SHA"

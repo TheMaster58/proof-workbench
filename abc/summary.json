@@ -1,0 +1,110 @@
+{
+  "root_module": "OAI.NumberTheory.ABC",
+  "lean_version": "4.34.1",
+  "declarations": 3188,
+  "by_kind": {
+    "constructor": 77,
+    "definition": 857,
+    "inductive": 67,
+    "opaque": 1,
+    "recursor": 67,
+    "theorem": 2119
+  },
+  "source_lines": 17737,
+  "axioms_used": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "uses_sorry": [],
+  "unusual_axioms": {},
+  "longest": [
+    {
+      "name": "OAI.NumberTheory.ABC.Effective.Line.Division.specialization",
+      "lines": 79,
+      "file": "OAI.NumberTheory.ABC.Effective.Line.Division"
+    },
+    {
+      "name": "OAI.NumberTheory.ABC.Effective.Price.obstruction",
+      "lines": 57,
+      "file": "OAI.NumberTheory.ABC.Effective.Price.RepeatedTarget"
+    },
+    {
+      "name": "OAI.NumberTheory.ABC.Count.exists_budget",
+      "lines": 56,
+      "file": "OAI.NumberTheory.ABC.Count.Concentration"
+    },
+    {
+      "name": "OAI.NumberTheory.ABC.Cost.bonus_insert",
+      "lines": 55,
+      "file": "OAI.NumberTheory.ABC.Cost.Copy"
+    },
+    {
+      "name": "OAI.NumberTheory.ABC.Polar.slotOp_nonempty",
+      "lines": 54,
+      "file": "OAI.NumberTheory.ABC.Polar.RetractionSlot"
+    },
+    {
+      "name": "OAI.NumberTheory.ABC.Vanishing.target_of_aux_bad",
+      "lines": 53,
+      "file": "OAI.NumberTheory.ABC.Vanishing.Target"
+    },
+    {
+      "name": "OAI.NumberTheory.ABC.Cost.copy_filter_bound",
+      "lines": 51,
+      "file": "OAI.NumberTheory.ABC.Cost.Switch"
+    },
+    {
+      "name": "OAI.NumberTheory.ABC.Zero.wronskian_kill",
+      "lines": 51,
+      "file": "OAI.NumberTheory.ABC.Zero.Wronskian"
+    },
+    {
+      "name": "OAI.NumberTheory.ABC.Effective.Fold.Plan.realize",
+      "lines": 50,
+      "file": "OAI.NumberTheory.ABC.Effective.Fold.NetworkConstruction"
+    },
+    {
+      "name": "OAI.NumberTheory.ABC.Effective.Price.transfer",
+      "lines": 50,
+      "file": "OAI.NumberTheory.ABC.Effective.Price.Transfer"
+    },
+    {
+      "name": "OAI.NumberTheory.ABC.Cost.Restore.route_res",
+      "lines": 49,
+      "file": "OAI.NumberTheory.ABC.Cost.RestoreRoute"
+    },
+    {
+      "name": "OAI.NumberTheory.ABC.Split.factor_base",
+      "lines": 49,
+      "file": "OAI.NumberTheory.ABC.Split.Factor"
+    },
+    {
+      "name": "OAI.NumberTheory.ABC.Effective.Rational.replace_label",
+      "lines": 46,
+      "file": "OAI.NumberTheory.ABC.Effective.Rational.Replacement"
+    },
+    {
+      "name": "OAI.NumberTheory.ABC.Zero.wronskian_kernel",
+      "lines": 46,
+      "file": "OAI.NumberTheory.ABC.Zero.Wronskian"
+    },
+    {
+      "name": "OAI.NumberTheory.ABC.Effective.optimal_search_of_log_radical_bound",
+      "lines": 45,
+      "file": "OAI.NumberTheory.ABC.Effective.OptimalSearch"
+    }
+  ],
+  "main": {
+    "names": [
+      "OAI.NumberTheory.ABC.abc",
+      "OAI.NumberTheory.ABC.Effective.explicit_abc_bound"
+    ],
+    "missing": [],
+    "depends_on": 1567,
+    "share_of_project": 0.492,
+    "not_needed": 1621,
+    "uses_sorry": [],
+    "unusual_axioms": {}
+  }
+}

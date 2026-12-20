@@ -1,0 +1,80 @@
+Wrote out/proofgraph.json
+WARNING link             [abc-classical] Step has no Lean code and cites no Mathlib result
+WARNING link             [activation-error] Step has no Lean code and cites no Mathlib result
+WARNING link             [assembly-assemble] Step has no Lean code and cites no Mathlib result
+WARNING link             [assembly-data] Step has no Lean code and cites no Mathlib result
+WARNING link             [assembly-impossible] Step has no Lean code and cites no Mathlib result
+WARNING link             [branch-aux] Step has no Lean code and cites no Mathlib result
+WARNING link             [branch-lift] Step has no Lean code and cites no Mathlib result
+WARNING link             [branch-result] Step has no Lean code and cites no Mathlib result
+WARNING link             [branch-taylor] Step has no Lean code and cites no Mathlib result
+WARNING graph-diff       [cmp-classical] The Lean proof uses lean-finite-obstruction, lean-rational-probes-radical-pos, lean-rational-reduction, which the paper does not cite for this step
+WARNING main-statement   [cmp-classical] The main statement relies on definitions written in this project: OAI.NumberTheory.ABC.abc.match_1, OAI.NumberTheory.ABC.quality, OAI.NumberTheory.ABC.radical. Check each against its standard meaning (definition-fidelity).
+WARNING graph-diff       [cmp-effective] The Lean proof uses lean-effective-effective-abc, lean-effective-effectivebound-bound, lean-effective-effectivebound-effective, lean-effective-effectivebound-enumeration, lean-effective-effectivebound-optimal, lean-effective-effectivebound-strict, lean-effective-effectivebound-threshold-eq, lean-effective-effectivebound-value, lean-effective-line-nonvanishing, lean-effective-one-target, lean-effective-rational-log-radical-bound-of-nonvanishing, which the paper does not cite for this step
+WARNING link             [convex-copy] Step has no Lean code and cites no Mathlib result
+WARNING link             [convex-joint] Step has no Lean code and cites no Mathlib result
+WARNING link             [convex-residue] Step has no Lean code and cites no Mathlib result
+WARNING link             [curves-elimination] Step has no Lean code and cites no Mathlib result
+WARNING link             [curves-subtract] Step has no Lean code and cites no Mathlib result
+WARNING link             [decoder-normal] Step has no Lean code and cites no Mathlib result
+WARNING link             [decoder-packets] Step has no Lean code and cites no Mathlib result
+WARNING link             [decoder-robust] Step has no Lean code and cites no Mathlib result
+WARNING link             [interface-energy] Step has no Lean code and cites no Mathlib result
+WARNING link             [moving-branch] Step has no Lean code and cites no Mathlib result
+WARNING link             [moving-selection] Step has no Lean code and cites no Mathlib result
+WARNING link             [moving-splitting] Step has no Lean code and cites no Mathlib result
+WARNING link             [moving-weights] Step has no Lean code and cites no Mathlib result
+WARNING link             [polar-dual] Step has no Lean code and cites no Mathlib result
+WARNING link             [polar-lemma] Step has no Lean code and cites no Mathlib result
+WARNING link             [polar-linear] Step has no Lean code and cites no Mathlib result
+WARNING link             [polar-signs] Step has no Lean code and cites no Mathlib result
+WARNING link             [prices-height] Step has no Lean code and cites no Mathlib result
+WARNING link             [prices-input] Step has no Lean code and cites no Mathlib result
+WARNING link             [prices-menu] Step has no Lean code and cites no Mathlib result
+WARNING link             [prices-residue] Step has no Lean code and cites no Mathlib result
+WARNING link             [quant-choices] Step has no Lean code and cites no Mathlib result
+WARNING link             [rational-finite] Step has no Lean code and cites no Mathlib result
+WARNING link             [rational-pairing] Step has no Lean code and cites no Mathlib result
+WARNING link             [stack-bound] Step has no Lean code and cites no Mathlib result
+WARNING link             [stack-coupon] Step has no Lean code and cites no Mathlib result
+WARNING link             [thm-abc] Step has no Lean code and cites no Mathlib result
+WARNING link             [thm-binary] Step has no Lean code and cites no Mathlib result
+WARNING link             [thm-curves] Step has no Lean code and cites no Mathlib result
+WARNING link             [thm-obstruction] Step has no Lean code and cites no Mathlib result
+WARNING link             [thm-scales] Step has no Lean code and cites no Mathlib result
+WARNING link             [transport-expansion] Step has no Lean code and cites no Mathlib result
+WARNING link             [transport-hermite] Step has no Lean code and cites no Mathlib result
+WARNING link             [transport-line] Step has no Lean code and cites no Mathlib result
+WARNING link             [wit-count] Step has no Lean code and cites no Mathlib result
+WARNING link             [wit-stability] Step has no Lean code and cites no Mathlib result
+WARNING link             [wit-target] Step has no Lean code and cites no Mathlib result
+WARNING link             [wit-zero] Step has no Lean code and cites no Mathlib result
+
+0 error(s), 50 warning(s), 63 step(s)
+Attention ranking (rank-v1), highest first:
+
+   70  Definition 8.1 (Transport data) not-formalized  not formalized; 10 dependent steps
+   70  Lemma 6.1 (Normal form)  not-formalized  not formalized; 11 dependent steps
+   70  Lemma 6.2 (Packet coordinates) not-formalized  not formalized; 10 dependent steps
+   70  Lemma 2.2 (Substitution) not-formalized  not formalized; 11 dependent steps
+   70  Lemma 3.2 (Number of vanishing conditions) not-formalized  not formalized; 10 dependent steps
+   68  Proposition 4.1          not-formalized  not formalized; 4 dependent steps; 2 steps from the main theorem
+   67  Lemma 9.2 (Height estimate) not-formalized  not formalized; 9 dependent steps
+   67  Lemma 7.2                not-formalized  not formalized; 9 dependent steps
+   64  Lemma 5.3                not-formalized  not formalized; 8 dependent steps
+   64  Lemma 5.4                not-formalized  not formalized; 8 dependent steps
+   64  Proposition 9.3 (Placewise choice) not-formalized  not formalized; 8 dependent steps
+   64  Lemma 7.3                not-formalized  not formalized; 8 dependent steps
+   61  Classical abc inequality (deduced after Proposition 4.1, unnumbered) not-formalized  not formalized; 1 dependent step; 1 step from the main theorem
+   61  Proposition 10.1 (Joint convexity) not-formalized  not formalized; 7 dependent steps
+   61  Lemma 5.1 (Equivariant polarization) not-formalized  not formalized; 7 dependent steps
+   61  Lemma 5.2                not-formalized  not formalized; 7 dependent steps
+   61  Proposition 11.2 (A single distinguished probe) not-formalized  not formalized; 7 dependent steps
+   61  Lemma 7.1 (Box expansion) not-formalized  not formalized; 7 dependent steps
+   61  Lemma 3.3 (Translation of a power) not-formalized  not formalized; 7 dependent steps
+   61  Lemma 3.4 (Projection of points of high index) not-formalized  not formalized; 7 dependent steps
+   58  Lemma 10.2 (Copying)     not-formalized  not formalized; 6 dependent steps
+   58  Proposition 9.4 (Approximation of the geometric tensor functional over residue fields) not-formalized  not formalized; 6 dependent steps
+   58  Proposition 3.1 (Auxiliary polynomial at a prescribed point) not-formalized  not formalized; 6 dependent steps
+   55  Lemma 12.1 (An upper bound for the decoding errors) not-formalized  not formalized; 5 dependent steps
+   55  Corollary 10.3 (Residue bounds) not-formalized  not formalized; 5 dependent steps

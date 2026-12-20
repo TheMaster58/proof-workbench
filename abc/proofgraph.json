@@ -1,0 +1,1914 @@
+{
+  "format": "pwb-proofgraph",
+  "version": 1,
+  "main": "cmp-classical",
+  "ranking_rules": "rank-v1",
+  "nodes": [
+    {
+      "id": "thm-abc",
+      "kind": "theorem",
+      "text": "Let $\\eps>0$ be real and put $N=1+\\lceil 1/\\eps\\rceil$. For all coprime positive integers $a,b,c$ with $a+b=c$, \\begin{equation} c\\le\\max\\big\\{\\tow_6(10^{15}N),\\,\\rad(abc)^{1+\\eps}\\big\\}. \\end{equation} In particular $c\\le K_\\eps\\rad(abc)^{1+\\eps}$ with $K_\\eps=\\tow_6(10^{15}N)$. For rational $\\eps>0$ the least possible $K_\\eps$ is computable.",
+      "uses": [
+        "wit-count"
+      ],
+      "lean": [],
+      "mathlib": [],
+      "content_hash": "0b4deb41526232e3ca30e521fda6f0f93f02ca09c46e69b75373893e123c17b9",
+      "status": "not-formalized",
+      "rank": {
+        "score": 46,
+        "reasons": [
+          "not formalized",
+          "2 dependent steps"
+        ]
+      },
+      "label": "Theorem A (Effective $abc$)"
+    },
+    {
+      "id": "thm-binary",
+      "kind": "theorem",
+      "text": "Fix integers $d\\ge1$, $r\\ge3$ and a real $\\eta>0$. For every number field $K$ of degree at most $d$, every squarefree binary form $F$ of degree $r$ over $K$, and every $P\\in\\PP^1(K)$ off its zero divisor, \\[ (r-2-\\eta)h(P)\\le \\NN_K(F,P)+C_{d,r,\\eta}\\bigl(1+h(F)+\\delta_K\\bigr). \\]",
+      "uses": [
+        "thm-obstruction",
+        "branch-aux",
+        "moving-selection"
+      ],
+      "lean": [],
+      "mathlib": [],
+      "content_hash": "dddccdb9ffbbaef8bd182ecc3189e84d8960cf6e1c9cf7a274e63c7c96bded07",
+      "status": "not-formalized",
+      "rank": {
+        "score": 43,
+        "reasons": [
+          "not formalized",
+          "1 dependent step"
+        ]
+      },
+      "label": "Theorem B (Moving binary forms)"
+    },
+    {
+      "id": "thm-curves",
+      "kind": "theorem",
+      "text": "For every $\\eta>0$ and every $P\\in C(K)\\setminus D$, \\[ \\left(\\frac{2g-2+\\#D}{N}-\\eta\\right)h(P) \\le \\NN_{D,K}(P)+O(\\mathcal H+\\delta_K). \\] The implied constant depends only on $\\eta$ and upper bounds on $[K:\\Q]$, $m$, $N$, $u$, $\\#D$ and the degrees of the defining forms.",
+      "uses": [
+        "curves-elimination",
+        "thm-binary"
+      ],
+      "lean": [],
+      "mathlib": [],
+      "content_hash": "e7053aec20f3dc3d82a4b38760199b4412a8c72b0c1efc237df3813e7b2d9321",
+      "status": "not-formalized",
+      "rank": {
+        "score": 40,
+        "reasons": [
+          "not formalized"
+        ]
+      },
+      "label": "Theorem C (Uniform heights on curves)"
+    },
+    {
+      "id": "thm-scales",
+      "kind": "theorem",
+      "text": "There is an effectively computable absolute constant $C$ such that the number of exceptional $j$ at level $\\eta$ is at most \\[ \\exp\\!\\bigl(\\exp\\!\\bigl(\\exp(C/\\eta)\\bigr)\\bigr). \\]",
+      "uses": [
+        "rational-finite",
+        "quant-choices"
+      ],
+      "lean": [],
+      "mathlib": [],
+      "content_hash": "586a50106e0ae61d5ab07a3284a49b5d8dea60acf1d28fe615be75bcad4ab1c9",
+      "status": "not-formalized",
+      "rank": {
+        "score": 40,
+        "reasons": [
+          "not formalized"
+        ]
+      },
+      "label": "Theorem D (Exceptional ranges)"
+    },
+    {
+      "id": "thm-obstruction",
+      "kind": "theorem",
+      "text": "Fix integers $s,b_0\\ge2$, $T_0\\ge1$ and constants $C_*\\ge1$, $\\rho>0$, $0<\\zeta\\le1$. For every sufficiently large integer $k$, and every pair of bounds $F\\in\\Z_{\\ge1}$ and $A_0\\ge1$, there exist an integer $N\\ge2$ and real numbers $H_{\\min}>0$, $\\Lambda>1$ for which the following data cannot exist simultaneously. \\begin{enumerate}[label=\\textup{(\\roman*)}] \\item \\emph{Small integer inputs.} There are a totally imaginary number field $K$, an integer $1\\le f\\le F$, real heights $H_i$ and integer vectors $z_i\\in\\Z^f$ for $1\\le i\\le N$, with \\[ H_1\\ge H_{\\min},\\qquad H_{i+1}\\ge\\Lambda H_i,\\qquad \\|z_i\\|_\\infty\\le\\exp(2H_i/k). \\] \\item \\emph{Integral matrices with a local saving.} For every sufficiently large multiple $T$ of $T_0$ there are matrices $S_{i,\\ell}\\in\\Mat_{r\\times d}(\\OO_K)$, $1\\le\\ell\\le b_0$, called \\emph{probes}. Their common dimensions may depend on $T$, with $d\\ge1$, $r/d\\le A_0$ and $r$ bounded by a polynomial in $T$ for the fixed list. Each matrix has rank $d$. For each $i$, the $b_0$ matrices are supported in disjoint row blocks and satisfy \\begin{equation} \\log\\max_{\\ell}\\|S_{i,\\ell}\\|_v\\le3TH_i\\quad(v\\mid\\infty), \\qquad \\sum_v n_v\\min_{\\ell}\\log\\|S_{i,\\ell}\\|_v\\le-\\zeta TH_i . \\end{equation} \\item \\emph{Polynomial certificates.} For these matrices and arbitrarily large primes $p$, there is an unramified degree-one place of $K$ over $p$ at which the following holds for every target $i_*$. There is a $d\\times r$ matrix $G$ of scalar polynomials on $W^f$ over $\\F_p$ of degree at most $C_*TP$ with \\begin{equation} \\begin{aligned} G(S_{i,1}-S_{i,\\ell})&\\equiv0 &&\\text{at }z_i\\quad (1\\le i\\le N,\\ 1\\le\\ell\\le b_0),\\\\ G S_{i_*,1}&\\equiv I_d &&\\text{at }z_{i_*}. \\end{aligned} \\end{equation} We reduce the entries of the probes to $\\F_p$ at the indicated place and map the integer coordinates of $z_i$ into $W_s(\\F_p)$ by the integer map. The congruences are of Witt jets through weight $\\rho TP$, where $P=p^{s-1}$. The matrix $G$ may depend on the target but must work at all labels. \\end{enumerate}",
+      "uses": [
+        "assembly-assemble",
+        "assembly-impossible"
+      ],
+      "lean": [],
+      "mathlib": [],
+      "content_hash": "083e59d37b51ca78de1be484cb4e11882ef0d743d119e318e42c7ad12c4766f1",
+      "status": "not-formalized",
+      "rank": {
+        "score": 49,
+        "reasons": [
+          "not formalized",
+          "3 dependent steps"
+        ]
+      },
+      "label": "Theorem 2.1 (Finite obstruction)"
+    },
+    {
+      "id": "interface-energy",
+      "kind": "lemma",
+      "text": "Replacing Witt variables by ring polynomials of ordinary degree at most $k\\ge1$ multiplies a degree bound by at most $k$ and preserves every upper bound on energy.",
+      "uses": [],
+      "lean": [],
+      "mathlib": [],
+      "content_hash": "b06500eab77b3a0486487df90be6c9e01b6a6b9ddc2cc1b66fc852d95034bd58",
+      "status": "not-formalized",
+      "rank": {
+        "score": 70,
+        "reasons": [
+          "not formalized",
+          "11 dependent steps"
+        ]
+      },
+      "label": "Lemma 2.2 (Substitution)"
+    },
+    {
+      "id": "wit-target",
+      "kind": "proposition",
+      "text": "Fix \\(0<\\epsilon<1/100\\) and a bound on the number of coordinate systems. For every sufficiently large integer \\(s\\ge2\\) and every integer \\(T_0\\ge s^6\\), put \\[ \\tau=\\rho=\\frac{\\epsilon}{400s}. \\] There are integers \\(Z_{\\rm bad}\\) and \\(p_0\\) depending only on these parameters. For any prime \\(p>p_0\\), choose a collection of coordinate systems within the given bound and a finite list of points of \\(W^2\\) at which \\(X_2\\) is a unit and the bases of \\(X_1/X_2\\) are pairwise distinct. One can exclude at most \\(Z_{\\rm bad}\\) points from this list so that each remaining point can serve as a target for every positive multiple \\(T\\) of \\(T_0\\). The excluded set may depend on \\(p\\), the systems and the list. For each such target and each such \\(T\\) there is a scalar polynomial \\(f_*(X_1,X_2)\\) of degree at most \\(D=TP\\), nonzero at the target, with the following properties in every chosen coordinate system. \\begin{enumerate}[label=\\textup{(\\roman*)}] \\item Every monomial has \\(X\\)-degree at least \\((1/2-\\epsilon)D\\). \\item Write \\(X=G^e Z'+\\Delta\\) with independent Witt variables \\(G,Z',\\Delta\\), for any integer \\(e\\ge1\\). Every coefficient through weight \\(\\rho D\\) in \\(\\Delta\\) is divisible in \\(G_0\\) to order at least \\[ \\left(\\frac{e-1}{2}-2\\epsilon e\\right)D . \\] \\end{enumerate} For at most three coordinate systems it suffices to take \\(s\\ge 2^{\\lceil10^6/\\epsilon\\rceil}\\).",
+      "uses": [
+        "wit-count",
+        "wit-zero",
+        "wit-stability",
+        "interface-energy"
+      ],
+      "lean": [],
+      "mathlib": [],
+      "content_hash": "034399622323a192f28a229a72231839244cb669c1d5dbe72f9f6cc73d0c922d",
+      "status": "not-formalized",
+      "rank": {
+        "score": 58,
+        "reasons": [
+          "not formalized",
+          "6 dependent steps"
+        ]
+      },
+      "label": "Proposition 3.1 (Auxiliary polynomial at a prescribed point)"
+    },
+    {
+      "id": "wit-count",
+      "kind": "lemma",
+      "text": "Fix \\(0<\\epsilon<1/100\\) and \\(\\xi>0\\). For every sufficiently large integer \\(s\\), every integer \\(T_0\\ge s^6\\) and every prime \\(p\\), there is a nonzero space \\(\\mathcal V\\) of slot polynomials in two Witt variables of degree at most \\(D_0=T_0P\\) with the following property. In any one coordinate system \\((X,Y)\\) one can impose both conditions below by at most \\(\\xi\\dim\\mathcal V\\) homogeneous linear equations on \\(\\mathcal V\\). \\begin{enumerate}[label=\\textup{(\\alph*)}] \\item Every monomial has \\(X\\)-degree at least \\((1/2-\\epsilon/4)D_0\\). \\item For each integer \\(e\\ge1\\), substitution of \\(G^e\\) for \\(X\\) gives divisibility in \\(G_0\\) to order at least \\(\\big((e-1)/2-\\epsilon e\\big)D_0\\). \\end{enumerate} The equations are coefficient extractions. For any \\(k_0\\)-algebra \\(B\\) the same count applies on \\(\\mathcal V\\otimes_{k_0} B\\) for systems in \\(\\GL_2(W_s(B))\\), with one equation in \\(B\\) for each coefficient.",
+      "uses": [
+        "interface-energy"
+      ],
+      "lean": [],
+      "mathlib": [],
+      "content_hash": "41afbe04f660010d8fb15e6b34e436e79f8923d7e97e4f713e621df837624dc8",
+      "status": "not-formalized",
+      "rank": {
+        "score": 70,
+        "reasons": [
+          "not formalized",
+          "10 dependent steps"
+        ]
+      },
+      "label": "Lemma 3.2 (Number of vanishing conditions)"
+    },
+    {
+      "id": "wit-stability",
+      "kind": "lemma",
+      "text": "Let \\(e\\ge1\\) be an integer with \\(p\\nmid e\\), and let \\(F(X,Y)\\) be a scalar polynomial over a \\(k_0\\)-algebra. Suppose \\(G_0^b\\) divides \\(F(G^e,Y)\\), for an integer \\(b\\ge0\\). In \\(F(G^e Z'+\\Delta,Y)\\) every coefficient of weight \\(r\\) in \\(\\Delta\\) has order at least \\(b-(e+s-1)r\\) in \\(G_0\\).",
+      "uses": [],
+      "lean": [],
+      "mathlib": [],
+      "content_hash": "b88a783ae5597d87d865da693d4167197357b16f9f1297abbb4dd22fd1baaacd",
+      "status": "not-formalized",
+      "rank": {
+        "score": 61,
+        "reasons": [
+          "not formalized",
+          "7 dependent steps"
+        ]
+      },
+      "label": "Lemma 3.3 (Translation of a power)"
+    },
+    {
+      "id": "wit-zero",
+      "kind": "lemma",
+      "text": "Fix positive integers \\(s,b\\) and positive reals \\(A,\\delta\\). For all sufficiently large \\(p\\), let \\(F\\ne0\\) be a scalar polynomial of degree at most \\(AP\\) on \\(W_s^b\\). The projections to the \\(b\\) base slots of points \\(z\\) with \\(\\operatorname{ind}_z F\\ge\\delta P\\) lie in the zero set of a nonzero polynomial of ordinary degree bounded in terms of \\(s,b,A,\\delta\\) alone. For \\(b=1\\), put \\(A_s=A,\\ \\delta_s=\\delta\\) and recursively set \\begin{equation} A_{j-1}=\\lceil4/\\delta_j\\rceil (1+\\lfloor A_j\\rfloor)A_j, \\qquad \\delta_{j-1}=1\\qquad (s\\ge j\\ge2). \\end{equation} The number of distinct bases is at most \\(\\lfloor A_1/\\delta_1\\rfloor\\).",
+      "uses": [],
+      "lean": [],
+      "mathlib": [],
+      "content_hash": "c41ad534697ff19a771716b9c1842a0205fa10506ca789f7a6687d978ea02bbc",
+      "status": "not-formalized",
+      "rank": {
+        "score": 61,
+        "reasons": [
+          "not formalized",
+          "7 dependent steps"
+        ]
+      },
+      "label": "Lemma 3.4 (Projection of points of high index)"
+    },
+    {
+      "id": "rational-finite",
+      "kind": "proposition",
+      "text": "With these choices there is no list of \\[ M=(k+1)^{3E}(N+Z_{\\rm bad}) \\] exceptional triples with $H_1\\ge H_{\\min}$ and $H_{i+1}\\ge\\Lambda H_i$ for $1\\le i<M$.",
+      "uses": [],
+      "lean": [],
+      "mathlib": [],
+      "content_hash": "9e54f62b1ff207307f6f6d318d0be11f68222a350fd1f9dacf9bd8fb9fd35a52",
+      "status": "not-formalized",
+      "rank": {
+        "score": 68,
+        "reasons": [
+          "not formalized",
+          "4 dependent steps",
+          "2 steps from the main theorem"
+        ]
+      },
+      "label": "Proposition 4.1"
+    },
+    {
+      "id": "rational-pairing",
+      "kind": "lemma",
+      "text": "Let $z_i\\in\\Z^f$, $D=TP$, $J_0=\\lfloor\\rho T\\rfloor$. Over $\\F_p$ suppose that the matrices $S_{i,\\ell}$ have columns indexed by $|J|\\le J_0$, vanish outside their respective row blocks $\\ell$, and within those blocks have entries \\[ S_{i,\\ell}[(\\ell,\\lambda,I),J] =[u^J]\\big(R_{i,\\ell,\\lambda}(u)(\\bar z_i+u)^I\\big), \\qquad |I|\\le L_{\\ell,\\lambda}. \\] Here $\\lambda$ runs over a finite set for each $\\ell$, and the $R_{i,\\ell,\\lambda}$ are ordinary jets through order $J_0$. Suppose there are polynomials $B_{\\ell,\\lambda}(Z,t)$ over $\\overline{\\F}_p$ of Witt degree at most $C' D$ in $Z$ and ordinary degree at most $L_{\\ell,\\lambda}-J_0$ in $t$ such that \\[ \\sum_\\lambda B_{\\ell,\\lambda}(Z,\\bar z_i+u)R_{i,\\ell,\\lambda}(u) \\] has a common value independent of $\\ell$ at each $i$ on the product jets through $(\\rho D,J_0)$. If the common value at $i_*$ has nonzero constant term, the matrices admit the certificate of Theorem~\\ref{thm:obstruction} for $i_*$ of Witt degree at most $(C'+\\rho)D$.",
+      "uses": [
+        "thm-obstruction"
+      ],
+      "lean": [],
+      "mathlib": [],
+      "content_hash": "90c386eaebdf0efa1a9f49d4ec9524c194f687012c879da424e43d9289e15373",
+      "status": "not-formalized",
+      "rank": {
+        "score": 40,
+        "reasons": [
+          "not formalized"
+        ]
+      },
+      "label": "Lemma 4.2 (Coefficient pairing)"
+    },
+    {
+      "id": "polar-lemma",
+      "kind": "lemma",
+      "text": "Let \\(s,f,n\\ge1\\) and \\(q\\ge2\\) be integers, and let \\(\\A\\) be an \\(n\\times f\\) sign matrix satisfying \\eqref{polar:moments}. Put \\[ c=10^{-4},\\qquad P=p^{s-1},\\qquad D=\\lfloor cnqP\\rfloor . \\] For all sufficiently large primes \\(p\\) there is an \\(\\F_p\\)-linear graded map \\(\\mathcal T\\) from scalar polynomials of weighted degree at most \\(D\\) on \\(W_s^f\\) to scalar polynomials on \\(W_s^n\\). Its values have degree at most \\(sqP\\) in each channel. It sends \\(1\\) to \\(1\\) and satisfies the polynomial identity \\begin{equation} (\\mathcal T h)(X+\\A Z) =\\mathcal T\\big(h(\\,\\cdot+Z)\\big)(X) \\end{equation} for formal \\(X\\in W_s^n\\) and \\(Z\\in W_s^f\\), where the right side applies \\(\\mathcal T\\) in the indicated argument. In particular \\((\\mathcal T h)(\\A Z)=h(Z)\\), and equality of jets through any weight at \\(z\\) implies equality of the corresponding jets of the images at \\(\\A z\\).",
+      "uses": [
+        "polar-linear",
+        "polar-dual"
+      ],
+      "lean": [],
+      "mathlib": [],
+      "content_hash": "fc878ed13c556ef9c349d5731368e05809e13a07c77777d9da23b5f47b800c95",
+      "status": "not-formalized",
+      "rank": {
+        "score": 61,
+        "reasons": [
+          "not formalized",
+          "7 dependent steps"
+        ]
+      },
+      "label": "Lemma 5.1 (Equivariant polarization)"
+    },
+    {
+      "id": "polar-signs",
+      "kind": "lemma",
+      "text": "Let \\(f\\ge1\\), and let \\(Q\\ge\\max(2,f)\\) be a power of two. For every positive multiple \\(n\\) of \\(Q^2\\) there is an \\(n\\times f\\) sign matrix satisfying \\eqref{polar:moments}. Choosing the least such \\(Q\\) gives \\(Q^2\\le4f^2\\).",
+      "uses": [],
+      "lean": [],
+      "mathlib": [],
+      "content_hash": "b450bb559a517e5a700d968862c16d5a63b631775f1a1476b59f0568336368e1",
+      "status": "not-formalized",
+      "rank": {
+        "score": 61,
+        "reasons": [
+          "not formalized",
+          "7 dependent steps"
+        ]
+      },
+      "label": "Lemma 5.2"
+    },
+    {
+      "id": "polar-dual",
+      "kind": "lemma",
+      "text": "If \\(B\\) is free over \\(R\\) through degree \\(D\\), then the map of Lemma~\\ref{polar:lemma} exists.",
+      "uses": [],
+      "lean": [],
+      "mathlib": [],
+      "content_hash": "08140acf4968110a04970be59a5f98cade772f0c562b4a481f0a9e0456ecada3",
+      "status": "not-formalized",
+      "rank": {
+        "score": 64,
+        "reasons": [
+          "not formalized",
+          "8 dependent steps"
+        ]
+      },
+      "label": "Lemma 5.3"
+    },
+    {
+      "id": "polar-linear",
+      "kind": "lemma",
+      "text": "Assume \\eqref{polar:moments} and let \\(I\\subseteq\\{1,\\dots,n\\}\\) have complement of size at most \\(cn\\), where \\(c=10^{-4}\\). For an integer \\(q\\ge2\\) put \\[ S=\\R[x_i\\mid i\\in I]/(x_i^q\\mid i\\in I), \\qquad E_j=\\sum_{i\\in I}a_{ij}x_i\\quad(1\\le j\\le f). \\] As a module over \\(\\R[t_1,\\dots,t_f]\\), with \\(t_j\\) acting by \\(E_j\\), the ring \\(S\\) is free through ordinary degree \\(\\lfloor cnq\\rfloor\\). The same assertion holds over \\(\\F_p\\) for all sufficiently large primes \\(p\\).",
+      "uses": [],
+      "lean": [],
+      "mathlib": [],
+      "content_hash": "c44bfca20831dae54d19203de281d282acd2d578b27bd10a0244950a19606aab",
+      "status": "not-formalized",
+      "rank": {
+        "score": 64,
+        "reasons": [
+          "not formalized",
+          "8 dependent steps"
+        ]
+      },
+      "label": "Lemma 5.4"
+    },
+    {
+      "id": "decoder-normal",
+      "kind": "lemma",
+      "text": "The matrices $H$ form a subgroup. Every $g\\in\\mathrm G(W_s(A))$ factors uniquely as $g=N(g)h$ with $N(g)\\in\\mathcal L(A)$ and $h\\in H$. The factorization is polynomial and homogeneous for the Carnot grading. When the entries above the diagonal of $g$ are treated as increments at the identity, each monomial of an output slot of index $j$ has small weight at least $p^j$. This lower bound also holds for conjugation of an increment by a fixed group element.",
+      "uses": [],
+      "lean": [],
+      "mathlib": [],
+      "content_hash": "91ef05ccffabdd4b4fb169cd8b3724160b284d55e3fe72e8ab2a3de493249286",
+      "status": "not-formalized",
+      "rank": {
+        "score": 70,
+        "reasons": [
+          "not formalized",
+          "11 dependent steps"
+        ]
+      },
+      "label": "Lemma 6.1 (Normal form)"
+    },
+    {
+      "id": "decoder-packets",
+      "kind": "lemma",
+      "text": "Full group increments give the same packet as normal form increments. The packet depends only on $N(g)$, and the dual action of a left translation by $g'$ carries $\\mathcal B_g(\\alpha)$ to $\\mathcal B_{g'g}(\\alpha)$. Each packet has dimension $b(\\alpha)$. The restriction of $\\pi$ to $\\mathcal B_g$ is an isomorphism for every $g$. Write $F_g:\\F_p^b\\to V$ for its inverse with image in $\\mathcal B_g$. Let $W_0=\\binom{s+2}{3}$. For $q$ sufficiently large in terms of $s$ and $0\\le t\\le1/4$, we have \\begin{equation} \\frac{\\dim V}{b}\\le C_{\\rm dim}:=(2L_0/a)^{W_0},\\qquad \\frac{b(a+t)}b\\le \\left(1+\\frac{t+W_0/q}{a}\\right)^{W_0}. \\end{equation} For fixed $q,s$, the dimension of $V$ grows at most polynomially in $p$.",
+      "uses": [
+        "decoder-normal"
+      ],
+      "lean": [],
+      "mathlib": [],
+      "content_hash": "cd879f774103810baaeb92a875bc05f74199e8df14522987fe0b33516a8d919c",
+      "status": "not-formalized",
+      "rank": {
+        "score": 70,
+        "reasons": [
+          "not formalized",
+          "10 dependent steps"
+        ]
+      },
+      "label": "Lemma 6.2 (Packet coordinates)"
+    },
+    {
+      "id": "decoder-robust",
+      "kind": "lemma",
+      "text": "Under the above hypotheses, for each target $i_*$ and each tuple $m$ there is a linear map \\[ \\mathcal D_m:V^{\\otimes n}\\otimes\\F_p^r\\longrightarrow (\\F_p^b)^{\\otimes n}\\otimes\\F_p^d \\] satisfying, for all $x\\in\\F_p^d$, \\begin{align*} \\mathcal D_m(v\\otimes(S_{i,1}-S_{i,\\ell})x)&=0 &&(v\\in\\mathcal G_{i,m},\\ \\text{all }i,\\ell),\\\\ \\mathcal D_m(v\\otimes S_{i_*,1}x)&=\\pi^{\\otimes n}(v)\\otimes x &&(v\\in\\mathcal G_{i_*,m}). \\end{align*}",
+      "uses": [],
+      "lean": [],
+      "mathlib": [],
+      "content_hash": "ceb776d69d57543f97c418b9cbf5cc2710e6e5a1c38da0ad49220837d834a0f2",
+      "status": "not-formalized",
+      "rank": {
+        "score": 55,
+        "reasons": [
+          "not formalized",
+          "5 dependent steps"
+        ]
+      },
+      "label": "Lemma 6.3 (Robust decoding)"
+    },
+    {
+      "id": "transport-expansion",
+      "kind": "lemma",
+      "text": "Put $r_0=1+1/(8s)$. Let $L_*$ be sufficiently large in terms of $s,a$, and $L^+=r_0^jL_*$ for any integer $j\\ge0$. For all sufficiently large integers $q$ depending on this path, there is a rational transport $R$ from $\\mu_{L_*}$ to $\\mu_{L^+}$ of size $D$ polynomially bounded in $q$ for the fixed path. It satisfies \\[ \\max\\{h_{\\rm row}(R),h_{\\rm row}(R^{-1})\\} \\le C_s e^{L_*/32}q L^+, \\qquad \\ell(R)\\le e^{-L_*/(64s)} \\] where the leakage estimate holds for every sufficiently large $p$ after fixing $R$. One may take $C_s=\\exp(O(s^2))$ and a threshold for $L_*$ polynomial in $s$ and $\\log(1/a)$, with effective constants.",
+      "uses": [
+        "transport-hermite"
+      ],
+      "lean": [],
+      "mathlib": [],
+      "content_hash": "e6bd82ea51e22a359bc9a0f30459fdef9745c0252621ef3cf3d35d73350ee1ec",
+      "status": "not-formalized",
+      "rank": {
+        "score": 61,
+        "reasons": [
+          "not formalized",
+          "7 dependent steps"
+        ]
+      },
+      "label": "Lemma 7.1 (Box expansion)"
+    },
+    {
+      "id": "transport-line",
+      "kind": "lemma",
+      "text": "For $t\\in\\F_p$ and $v_0\\in\\mathcal B_{g e(t)}$ there is a $V$-valued polynomial $w$ of degree at most $L_0q$ with $w(t)=v_0$ such that \\[ [u^h]w(x+u)\\in \\mathcal B_{g e(x)}\\bigl(a+(h+1)/q\\bigr) \\quad\\text{for }x\\in\\F_p,\\quad 0\\le h,\\quad (h+1)/q\\le1/4. \\]",
+      "uses": [
+        "decoder-normal",
+        "decoder-packets"
+      ],
+      "lean": [],
+      "mathlib": [],
+      "content_hash": "ce831baaa12f20dffd1883e6b55e3084509faab92714f35a987a43c08af3af7a",
+      "status": "not-formalized",
+      "rank": {
+        "score": 67,
+        "reasons": [
+          "not formalized",
+          "9 dependent steps"
+        ]
+      },
+      "label": "Lemma 7.2"
+    },
+    {
+      "id": "transport-hermite",
+      "kind": "lemma",
+      "text": "On any elementary line, use $R_t$ to transport the masks $g e(j)$ to $g e(t+j)$, with $\\nu$ copies at each node. For sufficiently large $p$ the leakage is bounded by \\begin{equation} \\frac{\\lceil L_0 q/\\nu\\rceil}{m} +2\\frac{b_\\sigma-b}{b} =O_{s,a}(\\sigma),\\qquad b_\\sigma=\\dim\\mathcal B_1(a+\\sigma). \\end{equation} An arbitrary block diagonal of such matrices with the same $m,\\nu$ and $|t|\\le T_*$, and also its inverse, have $h_{\\rm row}$ at most $10m\\nu\\log(2+m+T_*)$.",
+      "uses": [
+        "transport-line"
+      ],
+      "lean": [],
+      "mathlib": [],
+      "content_hash": "e7ea3585c1523c086063ecbcfe7dbcbb754f800c5112dc13a13d3ab8cc6206a0",
+      "status": "not-formalized",
+      "rank": {
+        "score": 64,
+        "reasons": [
+          "not formalized",
+          "8 dependent steps"
+        ]
+      },
+      "label": "Lemma 7.3"
+    },
+    {
+      "id": "assembly-data",
+      "kind": "definition",
+      "text": "All dimensions are positive. The labels are $1\\le i\\le N$ and the channels are $1\\le j\\le n$. We require the following data. \\smallskip \\noindent\\emph{Matrices in characteristic zero.} Over a totally imaginary number field $K$, take matrices $S_{i,\\ell}\\in\\Mat_{r\\times d}(\\OO_K)$, $1\\le\\ell\\le b_0$, of rank $d$, with disjoint row supports for distinct $\\ell$ at each $i$. Take $R_{ij}\\in\\GL_D(\\Q)$. Its columns and rows carry masks given by maps $m^-,m^+$ from $\\{1,\\ldots,D\\}$ to alphabets of sizes $m_-,m_+$, respectively. The maps are independent of $i,j$, and each has equal-sized fibres over all its symbols. Require \\begin{equation} \\log(r/d)\\le n,\\qquad \\log m_-\\le B,\\qquad \\log m_+\\le C_{\\rm mask}B . \\end{equation} For positive $h_i$ with $h_{i+1}\\ge\\Lambda h_i$, require \\begin{equation} \\begin{aligned} \\log\\max_\\ell\\|S_{i,\\ell}\\|_v &\\le 3h_i &&(v\\mid\\infty),\\\\ \\sum_v n_v\\min_\\ell\\log\\|S_{i,\\ell}\\|_v &\\le-\\zeta h_i, & \\sum_j h(R_{ij})&\\le \\tfrac14\\zeta h_i . \\end{aligned} \\end{equation} Here the matrix norms are maxima of entry norms, $n_v=[K_v:\\Q_{v_0}]/[K:\\Q]$ for $v$ above $v_0$, and $h(R)=\\sum_v n_v\\log^+\\|R\\|_v$. This last height equals the corresponding sum over $\\Q$ for a rational matrix. \\smallskip \\noindent\\emph{Sections in the residue field.} With these data fixed, require the following for arbitrarily large $p$ at unramified places of $K$ with residue field $\\F_p$. Use bars implicitly for reductions, excluding primes of bad denominators and rank drops. There is a space $V$ over $\\F_p$ of dimension $d_V$ polynomially bounded in $p$, a linear map $\\pi:V\\to\\F_p^b$ with $1\\le d_V/b\\le C_{\\rm dim}$, and linear sections \\[ F^-_\\alpha,\\ F^+_{ij,\\delta}:\\F_p^b\\longrightarrow V,\\qquad \\pi F^-_\\alpha=\\pi F^+_{ij,\\delta}=I_b \\] for every input symbol $\\alpha$, output symbol $\\delta$, label $i$ and channel $j$. Let $\\mathbf F^-$ be the block diagonal map with blocks $F^-_{m^-(x)}$ for the $D$ columns $x$, and form $\\mathbf F^+_{ij}$ likewise on the rows. For the discrepancy \\begin{equation} \\Delta_{ij}=(R_{ij}\\otimes I_V)\\mathbf F^- -\\mathbf F^+_{ij}(R_{ij}\\otimes I_b) \\end{equation} require a splitting $\\Delta_{ij}=E_{ij}+E'_{ij}$ such that \\begin{equation} \\codim_{\\F_p^{Db}}\\bigcap_{i=1}^{N}\\ker E_{ij} \\le e^{-\\lambda B}Db,\\qquad \\rk E'_{ij}\\le e^{-\\kappa B}Db. \\end{equation} \\smallskip \\noindent\\emph{Decoding.} For a tuple $m=(m_j)_{j=1}^n$ of output symbols let $\\mathcal G_{i,m}\\subset V^{\\otimes n}$ be spanned by pure tensors with $j$th factor in $\\im F^+_{ij,m_j}$ outside a set of at most $\\beta n$ indices, where it can be arbitrary. For each target $i_*$ and each $m$ require a linear map \\[ \\mathcal D_m: V^{\\otimes n}\\otimes\\F_p^r\\longrightarrow (\\F_p^b)^{\\otimes n}\\otimes\\F_p^d \\] satisfying, for all $i,\\ell$ and $x\\in\\F_p^d$, \\begin{equation} \\begin{aligned} \\mathcal D_m(v\\otimes(S_{i,1}-S_{i,\\ell})x)&=0 &&(v\\in\\mathcal G_{i,m}),\\\\ \\mathcal D_m(v\\otimes S_{i_*,1}x)&=\\pi^{\\otimes n}(v)\\otimes x &&(v\\in\\mathcal G_{i_*,m}). \\end{aligned} \\end{equation}",
+      "uses": [],
+      "lean": [],
+      "mathlib": [],
+      "content_hash": "c3e9728b747992509d293b8eb1163aca1672257260545d43ed9cbb4e8b8296a6",
+      "status": "not-formalized",
+      "rank": {
+        "score": 70,
+        "reasons": [
+          "not formalized",
+          "10 dependent steps"
+        ]
+      },
+      "label": "Definition 8.1 (Transport data)"
+    },
+    {
+      "id": "assembly-impossible",
+      "kind": "proposition",
+      "text": "For fixed $b_0,\\beta,\\lambda,\\zeta,C_{\\rm dim},C_{\\rm mask}$, all sufficiently large $B$ and every $n\\ge1$, the data in Definition~\\ref{assembly:data} are impossible if $h_1/(1+\\log(rD))$ is sufficiently large in terms of these constants and $B,n$.",
+      "uses": [
+        "assembly-data",
+        "stack-coupon",
+        "stack-bound",
+        "convex-residue",
+        "activation-error"
+      ],
+      "lean": [],
+      "mathlib": [],
+      "content_hash": "87d13ce724ebcdb6041816239e2db761a70d0e14b0b4e81017a227d9c303e006",
+      "status": "not-formalized",
+      "rank": {
+        "score": 52,
+        "reasons": [
+          "not formalized",
+          "4 dependent steps"
+        ]
+      },
+      "label": "Proposition 8.2 (Incompatibility of transport and saving)"
+    },
+    {
+      "id": "assembly-assemble",
+      "kind": "proposition",
+      "text": "Fix the initial constants of Theorem~\\ref{thm:obstruction}. There are choices of $\\beta,\\lambda,C_{\\rm dim},C_{\\rm mask}$ depending only on these constants with the following property. Take $B$ sufficiently large, then $k$ sufficiently large in terms of $B$. Given bounds $F$ for the tuple length and $A_0$ for the aspect ratio, let $Q$ be a power of two at least $\\max(2,F)$. Take $n\\ge\\log A_0$ a positive multiple of $Q^2$. Suppose the data \\textup{(i)}--\\textup{(iii)} of Theorem~\\ref{thm:obstruction} exist with $N,\\Lambda$ as in \\eqref{assembly:separation} and with $H_1$ sufficiently large in terms of the preceding choices. Then Definition~\\ref{assembly:data} holds with $h_i=TH_i$ and $h_1/(1+\\log(rD))$ arbitrarily large.",
+      "uses": [
+        "assembly-data",
+        "polar-lemma",
+        "transport-expansion",
+        "polar-signs",
+        "decoder-packets",
+        "decoder-robust"
+      ],
+      "lean": [],
+      "mathlib": [],
+      "content_hash": "f5cbf821ca1a6ad763681dea3ec9594030b25a52d8fce9960cf83701e3bdcc39",
+      "status": "not-formalized",
+      "rank": {
+        "score": 52,
+        "reasons": [
+          "not formalized",
+          "4 dependent steps"
+        ]
+      },
+      "label": "Proposition 8.3 (Assembly)"
+    },
+    {
+      "id": "prices-input",
+      "kind": "theorem",
+      "text": "For every totally imaginary number field $K$ there is a \\emph{geometric tensor functional} $H$ over $K$ with the following property. For every $\\theta>0$ there are probability distributions, one at each place $v$, on \\emph{tensor functionals} $P_v$ over $K_v$ such that the following hold. \\begin{enumerate}[label=\\textup{(\\roman*)}] \\item $H$ is invariant under multiplication by a nonzero scalar, additive on tensor products and nonincreasing under tensor restrictions. On a direct sum on $S$ it combines the values by $\\soft_{W(S)}$. \\item Every $P_v$ in the support is additive on tensor products, assigns value $\\theta\\log|a|_v$ to a scalar $a$ and is nonincreasing under tensor restrictions of operator norm at most one. Its direct sum rule on $S$ is $\\soft_{W(S)}$ at finite places and $\\soft_{W(S)+\\theta/2}$ at infinity. \\item For each nonzero placed tensor $X$ over $K$, \\begin{equation} P_v(X)\\le H(X)+\\theta\\log F_v(X), \\qquad \\sum_v n_v\\bigl(\\E P_v(X)-H(X)\\bigr)\\ge0 . \\end{equation} The first bound holds throughout the support and the sum converges. \\end{enumerate}",
+      "uses": [],
+      "lean": [],
+      "mathlib": [],
+      "content_hash": "be5aa06549c4a7a82943fc04a42efbad149884c69e78e3a42f607f8c34e2fe9e",
+      "status": "not-formalized",
+      "rank": {
+        "score": 40,
+        "reasons": [
+          "not formalized"
+        ]
+      },
+      "label": "Theorem 9.1 (Adelic comparison theorem for tensors)"
+    },
+    {
+      "id": "prices-height",
+      "kind": "lemma",
+      "text": "Let $X\\ne0$ be a placed tensor over $K$ and $\\Sigma$ a finite set of places containing the infinite places and all those where $X$ is nonintegral. Suppose $\\delta>0$ and $\\sum_{v\\in\\Sigma}n_v a_v<0$ for real numbers $a_v$. For all sufficiently large $m$ there are no simultaneous decompositions over $K$ satisfying, for each $v\\in\\Sigma$, \\[ X^{\\otimes m}=E_v+Z_v,\\qquad \\log F_v(E_v)\\le m a_v,\\qquad H(Z_v)\\le m\\big(H(X)-\\delta\\big). \\]",
+      "uses": [],
+      "lean": [],
+      "mathlib": [],
+      "content_hash": "f04bd250637d739cf6586617bc8b24c3ced14231501bd3ed0a47411890773643",
+      "status": "not-formalized",
+      "rank": {
+        "score": 67,
+        "reasons": [
+          "not formalized",
+          "9 dependent steps"
+        ]
+      },
+      "label": "Lemma 9.2 (Height estimate)"
+    },
+    {
+      "id": "prices-menu",
+      "kind": "proposition",
+      "text": "Let $X\\ne0$ be a tensor over $K$ on a set of points of width $w>0$. At each place choose $X=E_v+Y_v$, with $E_v\\ne0$, from a finite list of decompositions over $K$. Suppose that for some $\\sigma>0$ and $h>2\\log(2)/\\sigma$, \\begin{align*} \\sum_v n_v\\log F_v(E_v)&\\le-\\sigma h,\\\\ \\max\\left\\{\\sum_v n_v\\log^+ F_v(E_v),\\ \\sum_v n_v\\log^+ F_v(Y_v)\\right\\}&\\le 10 h . \\end{align*} Then, with $\\alpha=\\sigma/(2(\\sigma+20))$, \\begin{equation} H(X)\\le \\max_v H(Y_v)+w\\log\\frac{3}{2^\\alpha-1}. \\end{equation}",
+      "uses": [
+        "prices-height"
+      ],
+      "lean": [],
+      "mathlib": [],
+      "content_hash": "5985e12cfdf5d14e05424e7c581993525ad890de1c5050ee70cad0265d9fad9e",
+      "status": "not-formalized",
+      "rank": {
+        "score": 64,
+        "reasons": [
+          "not formalized",
+          "8 dependent steps"
+        ]
+      },
+      "label": "Proposition 9.3 (Placewise choice)"
+    },
+    {
+      "id": "prices-residue",
+      "kind": "proposition",
+      "text": "Fix $K$ as above and a finite list of nonzero placed tensors over $K$. Let $p$ tend to infinity along any sequence with chosen unramified places $v\\mid p$ of residue field $\\F_p$. Fix bounds $W_0,D_0>0$. For tensors over $\\F_p$ on sets of points of width at most $W_0$ with at most $p^{D_0}$ entries there are functions $H_p$, finite off zero and $-\\infty$ at zero, with the following properties, up to additive errors $o(1)$. \\begin{enumerate}[label=\\textup{(\\roman*)}] \\item For each listed tensor $X$ within the bounds, $H_p(\\overline X)=H(X)+o(1)$. \\item The values of $H_p$ add under products and tensor restrictions cannot increase the value. The direct sum rule on $S$ uses $\\soft_{W(S)}$ and the ordinary sum bound \\eqref{prices:soft} holds. A matrix of rank $r>0$ between $a,b$ has value $|ab|\\log r$. \\end{enumerate} These rules apply to any fixed finite number of operations with all formats and sets of points within the bounds. For any integral lift $\\widetilde U$ of $U\\ne0$ to the valuation ring of $K_v$, $H_p(U)=P_v(\\widetilde U)+o(1)$ for one common supported functional $P_v$ at each $p$. The errors in this lift comparison are uniform in $U$ and its lift.",
+      "uses": [],
+      "lean": [],
+      "mathlib": [],
+      "content_hash": "b5c0d9a4525886698a860e1e1e57e89547bc4e876b197d52a379aab0008ae243",
+      "status": "not-formalized",
+      "rank": {
+        "score": 58,
+        "reasons": [
+          "not formalized",
+          "6 dependent steps"
+        ]
+      },
+      "label": "Proposition 9.4 (Approximation of the geometric tensor functional over residue fields)"
+    },
+    {
+      "id": "convex-joint",
+      "kind": "proposition",
+      "text": "For every nonzero $X$, every $\\mathbf a,\\mathbf b\\in(\\R^2)^h$ and $0\\le\\alpha\\le1$, \\[ \\mathcal P_X\\big((1-\\alpha)\\mathbf a+\\alpha\\mathbf b\\big) \\le (1-\\alpha)\\mathcal P_X(\\mathbf a)+\\alpha\\mathcal P_X(\\mathbf b). \\]",
+      "uses": [],
+      "lean": [],
+      "mathlib": [],
+      "content_hash": "42473f6a4b18b5f8f205424e7498d04e762c663d808b938a6884416d29032cee",
+      "status": "not-formalized",
+      "rank": {
+        "score": 61,
+        "reasons": [
+          "not formalized",
+          "7 dependent steps"
+        ]
+      },
+      "label": "Proposition 10.1 (Joint convexity)"
+    },
+    {
+      "id": "convex-copy",
+      "kind": "lemma",
+      "text": "Suppose a tensor $X$ has distinguished legs at $a,b$ indexed by $1,\\ldots,M$, and is supported on equal values of these indices. Let $X'$ be obtained by appending a leg at $z$ equal to their common value. Then \\[ \\mathcal P(X')\\le\\mathcal P(X)+\\big(|az|+|zb|-|ab|\\big)\\log M . \\]",
+      "uses": [],
+      "lean": [],
+      "mathlib": [],
+      "content_hash": "2ebc9ad62f9b6c5eb227ffcff9753f09b803f6cc11868cc7498d2af58a558c68",
+      "status": "not-formalized",
+      "rank": {
+        "score": 58,
+        "reasons": [
+          "not formalized",
+          "6 dependent steps"
+        ]
+      },
+      "label": "Lemma 10.2 (Copying)"
+    },
+    {
+      "id": "convex-residue",
+      "kind": "corollary",
+      "text": "Choose the bounds in Proposition~\\ref{prices:residue} to include all placements and formats under consideration. Then Proposition~\\ref{convex:joint} and Lemma~\\ref{convex:copy} hold for $H_p$ up to an additive $o(1)$. In particular, let $X$ be a nonzero residue tensor placed at the corners of $[0,\\ell]\\times[0,t]$, where $\\ell,t>0$. Let $r_h$ be the rank of the matrix with the legs on the left as row indices and those on the right as column indices, and define $r_v$ using the bottom and top instead. Then \\begin{equation} H_p(X)\\le \\ell\\log r_h+t\\log r_v+o(1). \\end{equation}",
+      "uses": [
+        "prices-residue",
+        "convex-joint",
+        "convex-copy"
+      ],
+      "lean": [],
+      "mathlib": [],
+      "content_hash": "57375751c63874213d7bb0c9d4abf1a805f00878298aa2f2c7b5073bdc2fde30",
+      "status": "not-formalized",
+      "rank": {
+        "score": 55,
+        "reasons": [
+          "not formalized",
+          "5 dependent steps"
+        ]
+      },
+      "label": "Corollary 10.3 (Residue bounds)"
+    },
+    {
+      "id": "stack-bound",
+      "kind": "lemma",
+      "text": "For any nonempty stack $U$ at $M$ of the tensors $W_i\\otimes S$ above, \\[ P-5enB\\le H(U)\\le P+|MT|\\,n . \\] For each $i$ one also has $H(W_i)+|MT|\\log d\\ge P-5enB$.",
+      "uses": [
+        "convex-joint"
+      ],
+      "lean": [],
+      "mathlib": [],
+      "content_hash": "2a6e186aeda4cb91aa2b7c9477a30c3a8345ed7ec43b1a572eb48a79eb8b51c6",
+      "status": "not-formalized",
+      "rank": {
+        "score": 55,
+        "reasons": [
+          "not formalized",
+          "5 dependent steps"
+        ]
+      },
+      "label": "Lemma 11.1 (Uniform bounds for stacks)"
+    },
+    {
+      "id": "stack-coupon",
+      "kind": "proposition",
+      "text": "Suppose the characteristic-zero conditions of Definition~\\ref{assembly:data} hold. For $B$ sufficiently large and $h_1/(1+\\log(rD))$ sufficiently large given $B,n$, the choice \\eqref{stack:step} gives \\[ H(X_m)\\le mH_0+L_c,\\qquad 1\\le m\\le m_*=\\lceil\\exp(100nB)\\rceil , \\] where \\[ \\sigma_0=\\zeta/2,\\qquad \\alpha_0=\\frac{\\sigma_0}{2(\\sigma_0+20)},\\qquad L_c=1+w\\log\\frac{3}{2^{\\alpha_0}-1}. \\]",
+      "uses": [
+        "assembly-data",
+        "prices-menu"
+      ],
+      "lean": [],
+      "mathlib": [],
+      "content_hash": "2b1ca9853943717221db95ebe750a1e9793718235f297769702ca373a14b9023",
+      "status": "not-formalized",
+      "rank": {
+        "score": 61,
+        "reasons": [
+          "not formalized",
+          "7 dependent steps"
+        ]
+      },
+      "label": "Proposition 11.2 (A single distinguished probe)"
+    },
+    {
+      "id": "activation-error",
+      "kind": "lemma",
+      "text": "Under the assumptions of Definition~\\ref{assembly:data} and the geometric choices \\eqref{stack:geo} and \\eqref{stack:small}, suppose \\begin{equation} B\\ge1,\\qquad \\log 4<\\tfrac14\\beta\\lambda B,\\qquad G\\log C_{\\rm dim}+|MT|<19c_0B . \\end{equation} For the test just defined, \\[ \\max\\{H_p(\\operatorname{Act}(U)), H_p(\\operatorname{Act}(C)-C_{\\rm id})\\} \\le P_{\\rm id}-c_0nB+o(1). \\]",
+      "uses": [
+        "assembly-data"
+      ],
+      "lean": [],
+      "mathlib": [],
+      "content_hash": "fe27102f208c563aef808f4977b3c812e3a8b0614675aeec49b25895e680dd23",
+      "status": "not-formalized",
+      "rank": {
+        "score": 55,
+        "reasons": [
+          "not formalized",
+          "5 dependent steps"
+        ]
+      },
+      "label": "Lemma 12.1 (An upper bound for the decoding errors)"
+    },
+    {
+      "id": "moving-weights",
+      "kind": "lemma",
+      "text": "Let \\(L/K\\) be finite of degree \\(b\\). For a prime \\(\\mathfrak p\\) of \\(K\\), write \\(e_{\\mathfrak P},f_{\\mathfrak P}\\) for the ramification indices and residue degrees above it. Then \\[ \\sum_{\\mathfrak P\\mid\\mathfrak p}\\nu_L(\\mathfrak P) =\\nu_K(\\mathfrak p) \\left(1-\\frac1b\\sum_{\\mathfrak P\\mid\\mathfrak p} (e_{\\mathfrak P}-1)f_{\\mathfrak P}\\right). \\] The total loss on summing over any set of primes is at most \\(\\delta_L-\\delta_K\\). In particular, the primes of \\(K\\) ramified in \\(L\\) have total weight at most \\(b(\\delta_L-\\delta_K)\\).",
+      "uses": [],
+      "lean": [],
+      "mathlib": [],
+      "content_hash": "eeb61388111b76f58fff3233775e0ed27200166c3e5703cb59eb57e49eaaa24b",
+      "status": "not-formalized",
+      "rank": {
+        "score": 40,
+        "reasons": [
+          "not formalized"
+        ]
+      },
+      "label": "Lemma 14.1"
+    },
+    {
+      "id": "moving-splitting",
+      "kind": "lemma",
+      "text": "A field \\(K\\) of degree at most \\(d\\) has an integral primitive element of height \\(O_d(1+\\delta_K)\\). Let \\(L\\) be obtained by adjoining to \\(K\\) at most \\(m\\) numbers \\(\\xi_i\\) of degrees at most \\(D\\) over \\(K\\), optionally taking the Galois closure over \\(K\\). Then \\[ [L:\\Q]\\ll_{d,m,D}1,\\qquad \\delta_L\\ll_{d,m,D}1+\\delta_K+\\sum_i h(\\xi_i). \\]",
+      "uses": [],
+      "lean": [],
+      "mathlib": [],
+      "content_hash": "bdc90a1b683e76bea932c3d21c09dc13fa3f65ca3fae37307d46190206828379",
+      "status": "not-formalized",
+      "rank": {
+        "score": 40,
+        "reasons": [
+          "not formalized"
+        ]
+      },
+      "label": "Lemma 14.2"
+    },
+    {
+      "id": "moving-branch",
+      "kind": "proposition",
+      "text": "On a subsequence there are tuples \\(z=(z_1,\\ldots,z_{a_0})\\) of small rational integers and fixed polynomials \\(f_a\\in\\Z[z,Y]\\) of positive \\(Y\\)-degrees \\(d_a\\) with \\[ f_a(z,y_a)=0,\\qquad B(z)\\ne0, \\qquad B=\\prod_a\\bigl(\\operatorname{lc}_Y(f_a)\\,\\Disc_Y(f_a)\\bigr). \\] The algebra \\[ \\Z[z,1/B][y]\\big/\\bigl(f_a(z,y_a)\\bigr)_a \\] is finite \\'etale over \\(\\Z[z,1/B]\\), free of rank \\(b_{\\rm alg}=\\prod_a d_a\\) with basis \\(y^I\\), \\(0\\le I_a<d_a\\). Moreover, for each nonzero \\(Q\\in\\overline{\\Q}[U,z]\\) one has \\(Q(A_1/A_2,z)\\ne0\\) for all sufficiently large \\(H\\) on the subsequence.",
+      "uses": [],
+      "lean": [],
+      "mathlib": [],
+      "content_hash": "af54e35430b78599a27620029388bb00fcf476d2ca402df1a7d1601db3f5c0cf",
+      "status": "not-formalized",
+      "rank": {
+        "score": 55,
+        "reasons": [
+          "not formalized",
+          "5 dependent steps"
+        ]
+      },
+      "label": "Proposition 14.3"
+    },
+    {
+      "id": "moving-selection",
+      "kind": "lemma",
+      "text": "Fix the digit format on the subsequence above. For any integer \\(L\\ge0\\) put \\(q=\\binom{L+1+a_0}{1+a_0}\\). One may take a list of any finite length with arbitrary lower bounds on its first height and successive height ratios, so that any at most \\(q\\) evaluation rows on the monomials of total degree at most \\(L\\) in \\((A_1/A_2,z)\\) are linearly independent over \\(\\overline{\\Q}\\). Let the compositum of the selected fields and \\(\\Q(\\sqrt{-1})\\) be \\(K^\\circ\\). There are unramified degree-one places of \\(K^\\circ\\) of arbitrarily large residue characteristic \\(p\\) at which this independence persists over \\(\\overline{\\F}_p\\). We can require any fixed finite set of nonzero elements of \\(K^\\circ\\) to be units there. The independence persists on multiplying the first coordinate at all labels by any one nonzero scalar.",
+      "uses": [
+        "moving-branch"
+      ],
+      "lean": [],
+      "mathlib": [],
+      "content_hash": "b403707dff1782cb0ad2e66ba82434d4ca5b37a39fcabdeb22173884b66d295c",
+      "status": "not-formalized",
+      "rank": {
+        "score": 52,
+        "reasons": [
+          "not formalized",
+          "4 dependent steps"
+        ]
+      },
+      "label": "Lemma 14.4"
+    },
+    {
+      "id": "branch-lift",
+      "kind": "lemma",
+      "text": "There is a unique tuple \\(y\\) of Witt roots of \\(f_a(z,y_a)=0\\) over \\(\\mathcal B\\) with the indicated bases. Each slot \\(y_{a,h}\\) can be written with denominator \\(B(z_0)^{O(p^h)}\\) and weighted numerator degree \\(O(p^h)\\). Hence a scalar polynomial over \\(\\overline{\\F}_p\\) of weighted degree at most \\(L\\ge1\\) in the slots of \\(z,y\\) has, after this substitution, denominator exponent and numerator degree \\(O(L)\\). Under a Witt increment \\(z\\mapsto z+\\Xi\\), lift the same roots, that is, retain their values modulo the ideal of increments. The \\(h\\)-th slot of the Witt difference \\(y_a(z+\\Xi)-y_a(z)\\) has index at least \\(p^h\\) in \\(\\Xi\\).",
+      "uses": [],
+      "lean": [],
+      "mathlib": [],
+      "content_hash": "5e6b6688dbf652900b11bf76e29b68cd077d2b3c7fff73643e2ffe1fe08dad79",
+      "status": "not-formalized",
+      "rank": {
+        "score": 52,
+        "reasons": [
+          "not formalized",
+          "4 dependent steps"
+        ]
+      },
+      "label": "Lemma 15.1"
+    },
+    {
+      "id": "branch-aux",
+      "kind": "lemma",
+      "text": "For the fixed family of roots and \\(E,\\epsilon\\) of Section~\\ref{sec:moving} one can choose \\(s\\ge\\max(2,E)\\), integers \\(M,T_0\\ge1\\), and \\(\\tau=\\rho=\\epsilon/(400s)\\) as follows. For any fixed large digit parameter \\(k\\), fix any digit format occurring on an infinite subsequence in Section~\\ref{sec:moving}. Given a finite list length and lower bounds on the initial height and successive height ratios, one can select such a list of this format and degree-one places as in Lemma~\\ref{moving:selection} of arbitrarily large residue characteristic \\(p\\). At every such place, for each target in the list and every positive multiple \\(T\\) of \\(T_0\\), there is a polynomial \\[ f_*(X_1,X_2,z)\\quad\\text{over }\\overline{\\F}_p,\\qquad \\deg_{\\rm main} f_*\\le D=TP,\\qquad \\deg_z f_*\\le MD,\\qquad P=p^{s-1}, \\] nonzero at the target \\((A_1,A_2,z)\\). In every system \\((X,Y)\\) it satisfies both conclusions of Proposition~\\ref{wit:target} over \\(\\mathcal B\\) for \\(1\\le e\\le E\\).",
+      "uses": [
+        "moving-selection",
+        "wit-target",
+        "wit-count",
+        "branch-lift",
+        "wit-zero",
+        "wit-stability"
+      ],
+      "lean": [],
+      "mathlib": [],
+      "content_hash": "2e1bc4206f92d44cc6a69bb640da97a624845fec7dcd0cb825c8851135dbbeed",
+      "status": "not-formalized",
+      "rank": {
+        "score": 49,
+        "reasons": [
+          "not formalized",
+          "3 dependent steps"
+        ]
+      },
+      "label": "Lemma 15.2"
+    },
+    {
+      "id": "branch-taylor",
+      "kind": "lemma",
+      "text": "Let \\(h\\) be an ordinary increment of \\(t\\) and lift the roots to the parameters \\(t_{\\rm par}+h_{\\rm par}\\) with prescribed constant terms \\(\\widehat y\\). For each \\(l\\ge1\\), the order-\\(l\\) coefficients of a lifted root in the fixed basis have common denominator \\(B(t_{\\rm par})^{O(l)}\\) and numerator degrees \\(O(l)\\). At a label \\(i\\) with values \\(z_i,y_i\\), put \\[ D_i=\\prod_a \\partial_Y f_a(z_i,y_{a,i}). \\] For the branch with constant term \\(y_{a,i}\\), each order-\\(l\\) Taylor coefficient of the root itself becomes integral upon multiplication by \\(D_i^{2l-1}\\). Its absolute value at every infinite place before clearing is at most \\(\\exp\\big(O(l)(1+o(H_i))\\big)\\), uniformly in \\(l\\).",
+      "uses": [],
+      "lean": [],
+      "mathlib": [],
+      "content_hash": "4ba16ec4aba342305ac62eb98fdcbe6efcde282f6cd8cd73c35c2d0dbc86e9c2",
+      "status": "not-formalized",
+      "rank": {
+        "score": 43,
+        "reasons": [
+          "not formalized",
+          "1 dependent step"
+        ]
+      },
+      "label": "Lemma 15.3"
+    },
+    {
+      "id": "branch-result",
+      "kind": "proposition",
+      "text": "There are positive integers \\(C,C_1,C_2\\), fixed before \\(k\\), with the following property. Take a multiple \\(T\\ge f\\) of \\(T_0\\), a selected prime and a target. For each \\(j\\) there are polynomials \\(L_{j,I,J}(Z,z)\\) over \\(\\overline{\\F}_p\\) of weighted degree at most \\(C_1D\\) in the free Witt variables alone, indexed by \\begin{equation} 0\\le J_a<d_a,\\qquad |I|\\le \\lceil\\mu_j T\\rceil+C_2T-\\sum_e b'_e l_{je}-J_0 , \\end{equation} such that on the product jets at every label \\(i\\) \\begin{equation} \\sum_{I,J} L_{j,I,J}(Z,z)\\,h_j(t,\\widehat y)t^I\\widehat y^J =\\Psi_i(Z,z)\\, B(t_{\\rm par})^{CT}. \\end{equation} The Witt jet \\(\\Psi_i\\) is independent of \\(j\\) and has nonzero constant term at the target.",
+      "uses": [
+        "branch-aux",
+        "branch-lift",
+        "wit-target",
+        "interface-energy",
+        "branch-taylor"
+      ],
+      "lean": [],
+      "mathlib": [],
+      "content_hash": "e53895eee26fab6cf476ea66e9c3261ad07a575ee3eee4e16282e2bdaa148b27",
+      "status": "not-formalized",
+      "rank": {
+        "score": 40,
+        "reasons": [
+          "not formalized"
+        ]
+      },
+      "label": "Proposition 15.4"
+    },
+    {
+      "id": "curves-elimination",
+      "kind": "lemma",
+      "text": "Consider a system of polynomial equations over a number field with bounds on the number of variables, number of equations and degrees. Suppose the coefficients have heights at most \\(H\\ge1\\). \\begin{enumerate}[label=\\textup{(\\roman*)}] \\item If the system has no geometric solution, its ideal contains \\(1\\) with multipliers of bounded degrees and coefficient heights \\(O(H)\\). \\item If the geometric solution set is finite, its size and the degrees of its points over the ground field are bounded, and their heights are \\(O(H)\\). \\item In any number field containing the ground field and the coordinates of all the solutions in \\textup{(ii)}, every geometric solution after reduction is the reduction of a listed solution, outside a set of primes of total normalized weight \\(O(H)\\). \\end{enumerate} All constants depend only on the given bounds.",
+      "uses": [],
+      "lean": [],
+      "mathlib": [],
+      "content_hash": "a16d4862b008836bf4daec1f428cb0bd91b05d40a93306c8793b553498ffffdd",
+      "status": "not-formalized",
+      "rank": {
+        "score": 46,
+        "reasons": [
+          "not formalized",
+          "2 dependent steps"
+        ]
+      },
+      "label": "Lemma 17.1"
+    },
+    {
+      "id": "curves-subtract",
+      "kind": "lemma",
+      "text": "For every nonempty subset \\(V\\subseteq T\\), integer \\(b\\ge1\\) and point \\(P\\in C(M)\\setminus T\\), \\[ \\NN_{V,M}(P)\\le \\sum_{w\\text{ finite}}\\max_{Q\\in V}m_w(P,Q)\\,\\nu_M(w) \\le \\left(\\frac{\\#V}{N}+\\frac{N+1}{b}\\right)h(P)+O_b(\\mathcal H). \\]",
+      "uses": [
+        "curves-elimination"
+      ],
+      "lean": [],
+      "mathlib": [],
+      "content_hash": "f84514b61ec7a2f8e23c39b14144349fb9bcb950f8823016c9dc97db7feed32f",
+      "status": "not-formalized",
+      "rank": {
+        "score": 40,
+        "reasons": [
+          "not formalized"
+        ]
+      },
+      "label": "Lemma 17.2"
+    },
+    {
+      "id": "quant-choices",
+      "kind": "proposition",
+      "text": "For \\(0<\\eta<1\\) put \\[ s=2^{\\lceil10^9/\\eta\\rceil},\\qquad k=2^{s^{120}} . \\] In Proposition~\\ref{rational:finite} we may take \\[ H_{\\min}=k^2,\\qquad \\log M\\le k^{10},\\qquad \\log\\Lambda\\le k^{10}. \\] For rational \\(\\eta\\) one can use computable integer thresholds.",
+      "uses": [
+        "rational-finite",
+        "wit-target",
+        "wit-zero",
+        "polar-lemma",
+        "transport-expansion",
+        "stack-coupon",
+        "polar-signs"
+      ],
+      "lean": [],
+      "mathlib": [],
+      "content_hash": "0eba6ae9bfe364700c226eea849156ef425942bfe04b874dd6d78412eb8abd2a",
+      "status": "not-formalized",
+      "rank": {
+        "score": 43,
+        "reasons": [
+          "not formalized",
+          "1 dependent step"
+        ]
+      },
+      "label": "Proposition 18.1"
+    },
+    {
+      "id": "abc-classical",
+      "kind": "corollary",
+      "text": "For every $\\varepsilon > 0$ there is $K_\\varepsilon$ with $c < K_\\varepsilon \\operatorname{rad}(abc)^{1+\\varepsilon}$ for coprime positive $a + b = c$: an unbounded set of exceptional heights would give the list ruled out by Proposition 4.1, so the exceptional triples are finite and their ratios are absorbed in $K_\\varepsilon$.",
+      "uses": [
+        "rational-finite"
+      ],
+      "lean": [],
+      "mathlib": [],
+      "content_hash": "c927444067572269164ff037e1abf64f106442967a04a56a842d99f87a04364f",
+      "status": "not-formalized",
+      "rank": {
+        "score": 61,
+        "reasons": [
+          "not formalized",
+          "1 dependent step",
+          "1 step from the main theorem"
+        ]
+      },
+      "label": "Classical abc inequality (deduced after Proposition 4.1, unnumbered)"
+    },
+    {
+      "id": "lean-rational-probes-radical-pos",
+      "kind": "lemma",
+      "text": "Lean step with no counterpart in the paper's numbering. Lean statement: ∀ (n : ℕ), 0 < OAI.NumberTheory.ABC.radical n",
+      "uses": [],
+      "lean": [
+        {
+          "name": "OAI.NumberTheory.ABC.Rational.Probes.radical_pos",
+          "found": true,
+          "statement": "∀ (n : ℕ), 0 < OAI.NumberTheory.ABC.radical n",
+          "uses_sorry": false,
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "file": "OAI/NumberTheory/ABC/Rational/ProbesGrouping.lean",
+          "line_start": 69,
+          "line_end": 70
+        }
+      ],
+      "mathlib": [],
+      "content_hash": "e473a3e880d0df98d63eb45d256bb79bd503866dac62a348760720906b7491c6",
+      "status": "lean-checked",
+      "rank": {
+        "score": 6,
+        "reasons": [
+          "2 dependent steps"
+        ]
+      },
+      "label": "Lean: Rational.Probes.radical_pos"
+    },
+    {
+      "id": "lean-rational-reduction",
+      "kind": "lemma",
+      "text": "Lean step with no counterpart in the paper's numbering. Classical abc, from the finite obstruction. Lean statement: OAI.NumberTheory.ABC.FiniteObstruction → OAI.NumberTheory.ABC.Conjecture",
+      "uses": [
+        "lean-rational-probes-radical-pos"
+      ],
+      "lean": [
+        {
+          "name": "OAI.NumberTheory.ABC.Rational.reduction",
+          "found": true,
+          "statement": "OAI.NumberTheory.ABC.FiniteObstruction → OAI.NumberTheory.ABC.Conjecture",
+          "uses_sorry": false,
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "file": "OAI/NumberTheory/ABC/Rational/Reduction.lean",
+          "line_start": 28,
+          "line_end": 30
+        }
+      ],
+      "mathlib": [],
+      "content_hash": "e7c79aa6ed6cc275362f2e2f1643df98d7f0e0cf3c94333466808ad4bb450954",
+      "status": "lean-checked",
+      "rank": {
+        "score": 0,
+        "reasons": []
+      },
+      "label": "Lean: Rational.reduction"
+    },
+    {
+      "id": "lean-finite-obstruction",
+      "kind": "lemma",
+      "text": "Lean step with no counterpart in the paper's numbering. Finite obstruction (§2; for the precise version see `ABC.Obstruction`). Lean statement: OAI.NumberTheory.ABC.FiniteObstruction",
+      "uses": [],
+      "lean": [
+        {
+          "name": "OAI.NumberTheory.ABC.finite_obstruction",
+          "found": true,
+          "statement": "OAI.NumberTheory.ABC.FiniteObstruction",
+          "uses_sorry": false,
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "file": "OAI/NumberTheory/ABC/FiniteObstruction.lean",
+          "line_start": 15,
+          "line_end": 17
+        }
+      ],
+      "mathlib": [],
+      "content_hash": "96d4a1d1462f41735f0bf33c8428df45e1aa0182a88a87a54ce52aa49347206b",
+      "status": "lean-checked",
+      "rank": {
+        "score": 0,
+        "reasons": []
+      },
+      "label": "Lean: finite_obstruction"
+    },
+    {
+      "id": "lean-effective-line-nonvanishing",
+      "kind": "lemma",
+      "text": "Lean step with no counterpart in the paper's numbering. Lean statement: OAI.NumberTheory.ABC.Effective.Line.Nonvanishing",
+      "uses": [],
+      "lean": [
+        {
+          "name": "OAI.NumberTheory.ABC.Effective.Line.nonvanishing",
+          "found": true,
+          "statement": "OAI.NumberTheory.ABC.Effective.Line.Nonvanishing",
+          "uses_sorry": false,
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "file": "OAI/NumberTheory/ABC/Effective/Line/Nonvanishing.lean",
+          "line_start": 22,
+          "line_end": 26
+        }
+      ],
+      "mathlib": [],
+      "content_hash": "de07587c498f55f0c7f637d0bb145faf0bf0d7f1dd41f7d8f00bb57c859a156a",
+      "status": "lean-checked",
+      "rank": {
+        "score": 0,
+        "reasons": []
+      },
+      "label": "Lean: Effective.Line.nonvanishing"
+    },
+    {
+      "id": "lean-effective-rational-log-radical-bound-of-nonvanishing",
+      "kind": "lemma",
+      "text": "Lean step with no counterpart in the paper's numbering. B2 from the line nonvanishing and the one-target criterion. Lean statement: OAI.NumberTheory.ABC.Effective.Line.Nonvanishing → OAI.NumberTheory.ABC.Effective.Criterion → OAI.NumberTheory.ABC.Effective.LogRadicalBound",
+      "uses": [],
+      "lean": [
+        {
+          "name": "OAI.NumberTheory.ABC.Effective.Rational.log_radical_bound_of_nonvanishing",
+          "found": true,
+          "statement": "OAI.NumberTheory.ABC.Effective.Line.Nonvanishing →\n  OAI.NumberTheory.ABC.Effective.Criterion → OAI.NumberTheory.ABC.Effective.LogRadicalBound",
+          "uses_sorry": false,
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "file": "OAI/NumberTheory/ABC/Effective/Rational/Deduction.lean",
+          "line_start": 142,
+          "line_end": 147
+        }
+      ],
+      "mathlib": [],
+      "content_hash": "1b8387105a76c35f2a66a368bcc7b794f646c6e10cc5d5b2cfa1a8b1d359cb88",
+      "status": "lean-checked",
+      "rank": {
+        "score": 0,
+        "reasons": []
+      },
+      "label": "Lean: Effective.Rational.log_radical_bound_of_nonvanishing"
+    },
+    {
+      "id": "lean-effective-one-target",
+      "kind": "lemma",
+      "text": "Lean step with no counterpart in the paper's numbering. Simultaneous transport and the price obstruction rule out a single saving target. Lean statement: OAI.NumberTheory.ABC.Effective.Criterion",
+      "uses": [],
+      "lean": [
+        {
+          "name": "OAI.NumberTheory.ABC.Effective.one_target",
+          "found": true,
+          "statement": "OAI.NumberTheory.ABC.Effective.Criterion",
+          "uses_sorry": false,
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "file": "OAI/NumberTheory/ABC/Effective/OneTarget.lean",
+          "line_start": 10,
+          "line_end": 12
+        }
+      ],
+      "mathlib": [],
+      "content_hash": "a712a7ea108f99c18670b8b3784f5b550a2a97dcdca2dbf665911a0123ea52cb",
+      "status": "lean-checked",
+      "rank": {
+        "score": 0,
+        "reasons": []
+      },
+      "label": "Lean: Effective.one_target"
+    },
+    {
+      "id": "lean-effective-effectivebound-bound",
+      "kind": "lemma",
+      "text": "Lean step with no counterpart in the paper's numbering. Lean statement: OAI.NumberTheory.ABC.Effective.EffectiveBound → ∀ (δ : ℝ), 0 < δ → ∀ (a b c : ℕ), 0 < a → 0 < b → a + b = c → a.Coprime b → ↑c ≤ ↑(OAI.NumberTheory.ABC.Effective.cutoff δ) * ↑(OAI.NumberTheory.ABC.radical (a * b * c)) ^ (1 + δ)",
+      "uses": [],
+      "lean": [
+        {
+          "name": "OAI.NumberTheory.ABC.Effective.EffectiveBound.bound",
+          "found": true,
+          "statement": "OAI.NumberTheory.ABC.Effective.EffectiveBound →\n  ∀ (δ : ℝ),\n    0 < δ →\n      ∀ (a b c : ℕ),\n        0 < a →\n          0 < b →\n            a + b = c →\n              a.Coprime b →\n                ↑c ≤ ↑(OAI.NumberTheory.ABC.Effective.cutoff δ) * ↑(OAI.NumberTheory.ABC.radical (a * b * c)) ^ (1 + δ)",
+          "uses_sorry": false,
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "file": "OAI/NumberTheory/ABC/Effective/Statement.lean",
+          "line_start": 117,
+          "line_end": 117
+        }
+      ],
+      "mathlib": [],
+      "content_hash": "8dbbbc3c0553b51c7c8978e0c594b9403bfdcbb93b5732c4faa0c9c35a11f26d",
+      "status": "lean-checked",
+      "rank": {
+        "score": 0,
+        "reasons": []
+      },
+      "label": "Lean: Effective.EffectiveBound.bound"
+    },
+    {
+      "id": "lean-effective-effective-abc",
+      "kind": "lemma",
+      "text": "Lean step with no counterpart in the paper's numbering. Theorem A with its explicit inequality and optimal multiplier. For rational exponent increments the optimum and all triples attaining it are computable. Lean statement: OAI.NumberTheory.ABC.Effective.EffectiveBound",
+      "uses": [
+        "lean-rational-probes-radical-pos",
+        "cmp-effective"
+      ],
+      "lean": [
+        {
+          "name": "OAI.NumberTheory.ABC.Effective.effective_abc",
+          "found": true,
+          "statement": "OAI.NumberTheory.ABC.Effective.EffectiveBound",
+          "uses_sorry": false,
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "file": "OAI/NumberTheory/ABC/Effective/Main.lean",
+          "line_start": 31,
+          "line_end": 34
+        }
+      ],
+      "mathlib": [],
+      "content_hash": "279495c3eb35e98a61ddcc7d1246223878ff11517ea0eb7b68316f38e382bd6a",
+      "status": "lean-checked",
+      "rank": {
+        "score": 0,
+        "reasons": []
+      },
+      "label": "Lean: Effective.effective_abc"
+    },
+    {
+      "id": "lean-effective-effectivebound-strict",
+      "kind": "lemma",
+      "text": "Lean step with no counterpart in the paper's numbering. Lean statement: OAI.NumberTheory.ABC.Effective.EffectiveBound → ∀ (δ : ℝ), 0 < δ → ∀ (a b c : ℕ), OAI.NumberTheory.ABC.Effective.Admissible (a, b, c) → OAI.NumberTheory.ABC.Effective.cutoff δ ≤ c → OAI.NumberTheory.ABC.Effective.ratio δ (a, b, c) < OAI.NumberTheory.ABC.Effective.ratio δ (1, 1, 2)",
+      "uses": [],
+      "lean": [
+        {
+          "name": "OAI.NumberTheory.ABC.Effective.EffectiveBound.strict",
+          "found": true,
+          "statement": "OAI.NumberTheory.ABC.Effective.EffectiveBound →\n  ∀ (δ : ℝ),\n    0 < δ →\n      ∀ (a b c : ℕ),\n        OAI.NumberTheory.ABC.Effective.Admissible (a, b, c) →\n          OAI.NumberTheory.ABC.Effective.cutoff δ ≤ c →\n            OAI.NumberTheory.ABC.Effective.ratio δ (a, b, c) < OAI.NumberTheory.ABC.Effective.ratio δ (1, 1, 2)",
+          "uses_sorry": false,
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "file": "OAI/NumberTheory/ABC/Effective/Statement.lean",
+          "line_start": 121,
+          "line_end": 121
+        }
+      ],
+      "mathlib": [],
+      "content_hash": "2f440be8c40fdd1ab89e8943252dc721fe43642e8b3c8bbfa9a68f367c79ad69",
+      "status": "lean-checked",
+      "rank": {
+        "score": 0,
+        "reasons": []
+      },
+      "label": "Lean: Effective.EffectiveBound.strict"
+    },
+    {
+      "id": "lean-effective-effectivebound-optimal",
+      "kind": "lemma",
+      "text": "Lean step with no counterpart in the paper's numbering. Lean statement: OAI.NumberTheory.ABC.Effective.EffectiveBound → ∀ (δ : ℝ), 0 < δ → (OAI.NumberTheory.ABC.Effective.cut δ).Finite ∧ 0 < OAI.NumberTheory.ABC.Effective.optimum δ ∧ IsLeast (OAI.NumberTheory.ABC.Effective.multipliers δ) (OAI.NumberTheory.ABC.Effective.optimum δ) ∧ IsGreatest (OAI.NumberTheory.ABC.Effective.ratio δ '' OAI.NumberTheory.ABC.Effective.cut δ) (OAI.NumberTheory.ABC.Effective.optimum δ)",
+      "uses": [],
+      "lean": [
+        {
+          "name": "OAI.NumberTheory.ABC.Effective.EffectiveBound.optimal",
+          "found": true,
+          "statement": "OAI.NumberTheory.ABC.Effective.EffectiveBound →\n  ∀ (δ : ℝ),\n    0 < δ →\n      (OAI.NumberTheory.ABC.Effective.cut δ).Finite ∧\n        0 < OAI.NumberTheory.ABC.Effective.optimum δ ∧\n          IsLeast (OAI.NumberTheory.ABC.Effective.multipliers δ) (OAI.NumberTheory.ABC.Effective.optimum δ) ∧\n            IsGreatest (OAI.NumberTheory.ABC.Effective.ratio δ '' OAI.NumberTheory.ABC.Effective.cut δ)\n              (OAI.NumberTheory.ABC.Effective.optimum δ)",
+          "uses_sorry": false,
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "file": "OAI/NumberTheory/ABC/Effective/Statement.lean",
+          "line_start": 124,
+          "line_end": 124
+        }
+      ],
+      "mathlib": [],
+      "content_hash": "56d25fcc6050903a35b044956bbcc54af3ca393c48279678474d0c31ae1e7df1",
+      "status": "lean-checked",
+      "rank": {
+        "score": 0,
+        "reasons": []
+      },
+      "label": "Lean: Effective.EffectiveBound.optimal"
+    },
+    {
+      "id": "lean-effective-effectivebound-effective",
+      "kind": "lemma",
+      "text": "Lean step with no counterpart in the paper's numbering. Lean statement: OAI.NumberTheory.ABC.Effective.EffectiveBound → Primrec₂ OAI.NumberTheory.ABC.Effective.threshold ∧ Primrec₂ OAI.NumberTheory.ABC.Effective.winners ∧ Primrec₂ OAI.NumberTheory.ABC.Effective.maximumPower ∧ Primrec fun x => OAI.NumberTheory.ABC.Effective.dyadic x.1 x.2.1 x.2.2",
+      "uses": [],
+      "lean": [
+        {
+          "name": "OAI.NumberTheory.ABC.Effective.EffectiveBound.effective",
+          "found": true,
+          "statement": "OAI.NumberTheory.ABC.Effective.EffectiveBound →\n  Primrec₂ OAI.NumberTheory.ABC.Effective.threshold ∧\n    Primrec₂ OAI.NumberTheory.ABC.Effective.winners ∧\n      Primrec₂ OAI.NumberTheory.ABC.Effective.maximumPower ∧\n        Primrec fun x => OAI.NumberTheory.ABC.Effective.dyadic x.1 x.2.1 x.2.2",
+          "uses_sorry": false,
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "file": "OAI/NumberTheory/ABC/Effective/Statement.lean",
+          "line_start": 154,
+          "line_end": 154
+        }
+      ],
+      "mathlib": [],
+      "content_hash": "29d399e102ddc1c9170afa0e8445d25fa2e319db909aa8b72ac3f68d5aec3c29",
+      "status": "lean-checked",
+      "rank": {
+        "score": 0,
+        "reasons": []
+      },
+      "label": "Lean: Effective.EffectiveBound.effective"
+    },
+    {
+      "id": "lean-effective-effectivebound-enumeration",
+      "kind": "lemma",
+      "text": "Lean step with no counterpart in the paper's numbering. Lean statement: OAI.NumberTheory.ABC.Effective.EffectiveBound → ∀ (p q : ℕ), 0 < p → 0 < q → let δ := ↑p / ↑q; OAI.NumberTheory.ABC.Effective.winners p q ≠ [] ∧ ∀ (t : OAI.NumberTheory.ABC.Effective.RawTriple), t ∈ OAI.NumberTheory.ABC.Effective.winners p q ↔ OAI.NumberTheory.ABC.Effective.Admissible t ∧ OAI.NumberTheory.ABC.Effective.ratio δ t = OAI.NumberTheory.ABC.Effective.optimum δ",
+      "uses": [],
+      "lean": [
+        {
+          "name": "OAI.NumberTheory.ABC.Effective.EffectiveBound.enumeration",
+          "found": true,
+          "statement": "OAI.NumberTheory.ABC.Effective.EffectiveBound →\n  ∀ (p q : ℕ),\n    0 < p →\n      0 < q →\n        let δ := ↑p / ↑q;\n        OAI.NumberTheory.ABC.Effective.winners p q ≠ [] ∧\n          ∀ (t : OAI.NumberTheory.ABC.Effective.RawTriple),\n            t ∈ OAI.NumberTheory.ABC.Effective.winners p q ↔\n              OAI.NumberTheory.ABC.Effective.Admissible t ∧\n                OAI.NumberTheory.ABC.Effective.ratio δ t = OAI.NumberTheory.ABC.Effective.optimum δ",
+          "uses_sorry": false,
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "file": "OAI/NumberTheory/ABC/Effective/Statement.lean",
+          "line_start": 141,
+          "line_end": 141
+        }
+      ],
+      "mathlib": [],
+      "content_hash": "87cd59a47463bcb3a5082cad7f89ee4bfea1f09b52c9b748c639a95cf45fc420",
+      "status": "lean-checked",
+      "rank": {
+        "score": 0,
+        "reasons": []
+      },
+      "label": "Lean: Effective.EffectiveBound.enumeration"
+    },
+    {
+      "id": "lean-effective-effectivebound-threshold-eq",
+      "kind": "lemma",
+      "text": "Lean step with no counterpart in the paper's numbering. Lean statement: OAI.NumberTheory.ABC.Effective.EffectiveBound → ∀ (p q : ℕ), 0 < p → 0 < q → OAI.NumberTheory.ABC.Effective.threshold p q = OAI.NumberTheory.ABC.Effective.cutoff (↑p / ↑q)",
+      "uses": [],
+      "lean": [
+        {
+          "name": "OAI.NumberTheory.ABC.Effective.EffectiveBound.threshold_eq",
+          "found": true,
+          "statement": "OAI.NumberTheory.ABC.Effective.EffectiveBound →\n  ∀ (p q : ℕ),\n    0 < p → 0 < q → OAI.NumberTheory.ABC.Effective.threshold p q = OAI.NumberTheory.ABC.Effective.cutoff (↑p / ↑q)",
+          "uses_sorry": false,
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "file": "OAI/NumberTheory/ABC/Effective/Statement.lean",
+          "line_start": 133,
+          "line_end": 133
+        }
+      ],
+      "mathlib": [],
+      "content_hash": "8d95592448a02ae7d3356e02b7cbb56a5ea079fce1dd08f155644388d934c263",
+      "status": "lean-checked",
+      "rank": {
+        "score": 0,
+        "reasons": []
+      },
+      "label": "Lean: Effective.EffectiveBound.threshold_eq"
+    },
+    {
+      "id": "lean-effective-effectivebound-value",
+      "kind": "lemma",
+      "text": "Lean step with no counterpart in the paper's numbering. Lean statement: OAI.NumberTheory.ABC.Effective.EffectiveBound → ∀ (p q : ℕ), 0 < p → 0 < q → let δ := ↑p / ↑q; let v := OAI.NumberTheory.ABC.Effective.maximumPower p q; 0 < v.2 ∧ OAI.NumberTheory.ABC.Effective.optimum δ ^ q = ↑v.1 / ↑v.2 ∧ OAI.NumberTheory.ABC.Effective.optimum δ = (↑v.1 / ↑v.2) ^ (↑q)⁻¹ ∧ ∀ (n : ℕ), OAI.NumberTheory.ABC.Effective.dyadic q v n = ⌊OAI.NumberTheory.ABC.Effective.optimum δ * 2 ^ n⌋₊",
+      "uses": [],
+      "lean": [
+        {
+          "name": "OAI.NumberTheory.ABC.Effective.EffectiveBound.value",
+          "found": true,
+          "statement": "OAI.NumberTheory.ABC.Effective.EffectiveBound →\n  ∀ (p q : ℕ),\n    0 < p →\n      0 < q →\n        let δ := ↑p / ↑q;\n        let v := OAI.NumberTheory.ABC.Effective.maximumPower p q;\n        0 < v.2 ∧\n          OAI.NumberTheory.ABC.Effective.optimum δ ^ q = ↑v.1 / ↑v.2 ∧\n            OAI.NumberTheory.ABC.Effective.optimum δ = (↑v.1 / ↑v.2) ^ (↑q)⁻¹ ∧\n              ∀ (n : ℕ),\n                OAI.NumberTheory.ABC.Effective.dyadic q v n = ⌊OAI.NumberTheory.ABC.Effective.optimum δ * 2 ^ n⌋₊",
+          "uses_sorry": false,
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "file": "OAI/NumberTheory/ABC/Effective/Statement.lean",
+          "line_start": 146,
+          "line_end": 146
+        }
+      ],
+      "mathlib": [],
+      "content_hash": "cfe77f72e4c10808149f3f571c361d09073d36c1802678103c21cdf9be16c8dd",
+      "status": "lean-checked",
+      "rank": {
+        "score": 0,
+        "reasons": []
+      },
+      "label": "Lean: Effective.EffectiveBound.value"
+    },
+    {
+      "id": "cmp-classical",
+      "kind": "theorem",
+      "text": "For every $\\varepsilon > 0$, only finitely many coprime positive triples with $a + b = c$ have $c > \\operatorname{rad}(abc)^{1+\\varepsilon}$; equivalently $c < K_\\varepsilon \\operatorname{rad}(abc)^{1+\\varepsilon}$ for all of them, and finitely many have quality above $1 + \\varepsilon$. (ComparatorChallenges/ClassicalABC.lean, from Formal Conjectures.)",
+      "uses": [
+        "abc-classical"
+      ],
+      "lean": [
+        {
+          "name": "OAI.NumberTheory.ABC.abc",
+          "found": true,
+          "statement": "∀ (ε : ℝ),\n  0 < ε →\n    {(a, b, c) |\n        0 < a ∧\n          0 < b ∧\n            0 < c ∧\n              {a, b, c}.Pairwise Nat.Coprime ∧\n                a + b = c ∧ ↑(OAI.NumberTheory.ABC.radical (a * b * c)) ^ (1 + ε) < ↑c}.Finite",
+          "uses_sorry": false,
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "file": "OAI/NumberTheory/ABC/Main.lean",
+          "line_start": 59,
+          "line_end": 87
+        },
+        {
+          "name": "OAI.NumberTheory.ABC.abc.variants.lt_constant_mul",
+          "found": true,
+          "statement": "∀ (ε : ℝ),\n  0 < ε →\n    ∃ K,\n      ∀ (a b c : ℕ),\n        0 < a →\n          0 < b →\n            0 < c →\n              {a, b, c}.Pairwise Nat.Coprime →\n                a + b = c → ↑c < K * ↑(OAI.NumberTheory.ABC.radical (a * b * c)) ^ (1 + ε)",
+          "uses_sorry": false,
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "file": "OAI/NumberTheory/ABC/Main.lean",
+          "line_start": 42,
+          "line_end": 57
+        },
+        {
+          "name": "OAI.NumberTheory.ABC.abc.variants.quality",
+          "found": true,
+          "statement": "∀ (ε : ℝ),\n  0 < ε →\n    {(a, b, c) |\n        0 < a ∧\n          0 < b ∧\n            0 < c ∧ {a, b, c}.Pairwise Nat.Coprime ∧ a + b = c ∧ OAI.NumberTheory.ABC.quality a b c > 1 + ε}.Finite",
+          "uses_sorry": false,
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "file": "OAI/NumberTheory/ABC/Main.lean",
+          "line_start": 89,
+          "line_end": 107
+        }
+      ],
+      "mathlib": [],
+      "content_hash": "ad1e130735e2a4492ac7c2e75d8d24d071e9a924720be36999a939ee9108ce24",
+      "status": "lean-checked",
+      "rank": {
+        "score": 50,
+        "reasons": [
+          "paper and Lean dependencies differ",
+          "main theorem",
+          "long Lean proof (64 lines)"
+        ]
+      },
+      "label": "Classical abc (comparator target)"
+    },
+    {
+      "id": "cmp-effective",
+      "kind": "theorem",
+      "text": "An explicit threshold for the logarithm of the radical, the explicit inequality $c \\le \\mathrm{cutoff}(\\delta) \\operatorname{rad}(abc)^{1+\\delta}$, attainment of the least multiplier below the cutoff, and primitive recursive computation of the maximizing triples and of the optimum. (ComparatorChallenges/EffectiveABC.lean; compare Theorem A.)",
+      "uses": [
+        "thm-abc"
+      ],
+      "lean": [
+        {
+          "name": "OAI.NumberTheory.ABC.Effective.log_radical_bound",
+          "found": true,
+          "statement": "∀ (η : ℝ),\n  0 < η →\n    η < 1 / 2 →\n      ∀ (a b c : ℕ),\n        0 < a →\n          0 < b →\n            a + b = c →\n              a.Coprime b →\n                ↑(OAI.NumberTheory.ABC.Effective.heightThreshold η) ≤ Real.log ↑c →\n                  (1 - η) * Real.log ↑c < Real.log ↑(OAI.NumberTheory.ABC.radical (a * b * c))",
+          "uses_sorry": false,
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "file": "OAI/NumberTheory/ABC/Effective/Main.lean",
+          "line_start": 22,
+          "line_end": 29
+        },
+        {
+          "name": "OAI.NumberTheory.ABC.Effective.explicit_abc_bound",
+          "found": true,
+          "statement": "∀ (δ : ℝ),\n  0 < δ →\n    ∀ (a b c : ℕ),\n      0 < a →\n        0 < b →\n          a + b = c →\n            a.Coprime b →\n              ↑c ≤ ↑(OAI.NumberTheory.ABC.Effective.cutoff δ) * ↑(OAI.NumberTheory.ABC.radical (a * b * c)) ^ (1 + δ)",
+          "uses_sorry": false,
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "file": "OAI/NumberTheory/ABC/Effective/Main.lean",
+          "line_start": 55,
+          "line_end": 59
+        },
+        {
+          "name": "OAI.NumberTheory.ABC.Effective.strict_cutoff",
+          "found": true,
+          "statement": "∀ (δ : ℝ),\n  0 < δ →\n    ∀ (t : OAI.NumberTheory.ABC.Effective.RawTriple),\n      OAI.NumberTheory.ABC.Effective.Admissible t →\n        OAI.NumberTheory.ABC.Effective.cutoff δ ≤ t.2.2 →\n          OAI.NumberTheory.ABC.Effective.ratio δ t < OAI.NumberTheory.ABC.Effective.ratio δ (1, 1, 2)",
+          "uses_sorry": false,
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "file": "OAI/NumberTheory/ABC/Effective/Main.lean",
+          "line_start": 61,
+          "line_end": 65
+        },
+        {
+          "name": "OAI.NumberTheory.ABC.Effective.optimal_multiplier",
+          "found": true,
+          "statement": "∀ (δ : ℝ),\n  0 < δ →\n    (OAI.NumberTheory.ABC.Effective.cut δ).Finite ∧\n      0 < OAI.NumberTheory.ABC.Effective.optimum δ ∧\n        IsLeast (OAI.NumberTheory.ABC.Effective.multipliers δ) (OAI.NumberTheory.ABC.Effective.optimum δ) ∧\n          IsGreatest (OAI.NumberTheory.ABC.Effective.ratio δ '' OAI.NumberTheory.ABC.Effective.cut δ)\n            (OAI.NumberTheory.ABC.Effective.optimum δ)",
+          "uses_sorry": false,
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "file": "OAI/NumberTheory/ABC/Effective/Main.lean",
+          "line_start": 67,
+          "line_end": 71
+        },
+        {
+          "name": "OAI.NumberTheory.ABC.Effective.primrec_maximizers",
+          "found": true,
+          "statement": "∃ limit best,\n  Primrec₂ limit ∧\n    Primrec₂ best ∧\n      ∀ (p q : ℕ),\n        0 < p →\n          0 < q →\n            have δ := ↑p / ↑q;\n            limit p q = OAI.NumberTheory.ABC.Effective.cutoff δ ∧\n              best p q ≠ [] ∧\n                ∀ (t : OAI.NumberTheory.ABC.Effective.RawTriple),\n                  t ∈ best p q ↔\n                    OAI.NumberTheory.ABC.Effective.Admissible t ∧\n                      OAI.NumberTheory.ABC.Effective.ratio δ t = OAI.NumberTheory.ABC.Effective.optimum δ",
+          "uses_sorry": false,
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "file": "OAI/NumberTheory/ABC/Effective/Main.lean",
+          "line_start": 73,
+          "line_end": 82
+        },
+        {
+          "name": "OAI.NumberTheory.ABC.Effective.primrec_optimum",
+          "found": true,
+          "statement": "∃ power digits,\n  Primrec₂ power ∧\n    Primrec₂ digits ∧\n      ∀ (p q : ℕ),\n        0 < p →\n          0 < q →\n            have δ := ↑p / ↑q;\n            have v := power p q;\n            0 < v.2 ∧\n              OAI.NumberTheory.ABC.Effective.optimum δ ^ q = ↑v.1 / ↑v.2 ∧\n                OAI.NumberTheory.ABC.Effective.optimum δ = (↑v.1 / ↑v.2) ^ (↑q)⁻¹ ∧\n                  ∀ (n : ℕ), digits (p, q) n = ⌊OAI.NumberTheory.ABC.Effective.optimum δ * 2 ^ n⌋₊",
+          "uses_sorry": false,
+          "axioms": [
+            "Classical.choice",
+            "Quot.sound",
+            "propext"
+          ],
+          "file": "OAI/NumberTheory/ABC/Effective/Main.lean",
+          "line_start": 84,
+          "line_end": 98
+        }
+      ],
+      "mathlib": [],
+      "content_hash": "3cd79f49dcaded5135f847ff9c9329202b0855e3616007d4ee98d77be2cac6f5",
+      "status": "lean-checked",
+      "rank": {
+        "score": 28,
+        "reasons": [
+          "paper and Lean dependencies differ",
+          "1 dependent step"
+        ]
+      },
+      "label": "Effective abc (comparator target)"
+    }
+  ],
+  "findings": [
+    {
+      "check": "link",
+      "severity": "warning",
+      "message": "Step has no Lean code and cites no Mathlib result",
+      "node": "thm-abc"
+    },
+    {
+      "check": "link",
+      "severity": "warning",
+      "message": "Step has no Lean code and cites no Mathlib result",
+      "node": "thm-binary"
+    },
+    {
+      "check": "link",
+      "severity": "warning",
+      "message": "Step has no Lean code and cites no Mathlib result",
+      "node": "thm-curves"
+    },
+    {
+      "check": "link",
+      "severity": "warning",
+      "message": "Step has no Lean code and cites no Mathlib result",
+      "node": "thm-scales"
+    },
+    {
+      "check": "link",
+      "severity": "warning",
+      "message": "Step has no Lean code and cites no Mathlib result",
+      "node": "thm-obstruction"
+    },
+    {
+      "check": "link",
+      "severity": "warning",
+      "message": "Step has no Lean code and cites no Mathlib result",
+      "node": "interface-energy"
+    },
+    {
+      "check": "link",
+      "severity": "warning",
+      "message": "Step has no Lean code and cites no Mathlib result",
+      "node": "wit-target"
+    },
+    {
+      "check": "link",
+      "severity": "warning",
+      "message": "Step has no Lean code and cites no Mathlib result",
+      "node": "wit-count"
+    },
+    {
+      "check": "link",
+      "severity": "warning",
+      "message": "Step has no Lean code and cites no Mathlib result",
+      "node": "wit-stability"
+    },
+    {
+      "check": "link",
+      "severity": "warning",
+      "message": "Step has no Lean code and cites no Mathlib result",
+      "node": "wit-zero"
+    },
+    {
+      "check": "link",
+      "severity": "warning",
+      "message": "Step has no Lean code and cites no Mathlib result",
+      "node": "rational-finite"
+    },
+    {
+      "check": "link",
+      "severity": "warning",
+      "message": "Step has no Lean code and cites no Mathlib result",
+      "node": "rational-pairing"
+    },
+    {
+      "check": "link",
+      "severity": "warning",
+      "message": "Step has no Lean code and cites no Mathlib result",
+      "node": "polar-lemma"
+    },
+    {
+      "check": "link",
+      "severity": "warning",
+      "message": "Step has no Lean code and cites no Mathlib result",
+      "node": "polar-signs"
+    },
+    {
+      "check": "link",
+      "severity": "warning",
+      "message": "Step has no Lean code and cites no Mathlib result",
+      "node": "polar-dual"
+    },
+    {
+      "check": "link",
+      "severity": "warning",
+      "message": "Step has no Lean code and cites no Mathlib result",
+      "node": "polar-linear"
+    },
+    {
+      "check": "link",
+      "severity": "warning",
+      "message": "Step has no Lean code and cites no Mathlib result",
+      "node": "decoder-normal"
+    },
+    {
+      "check": "link",
+      "severity": "warning",
+      "message": "Step has no Lean code and cites no Mathlib result",
+      "node": "decoder-packets"
+    },
+    {
+      "check": "link",
+      "severity": "warning",
+      "message": "Step has no Lean code and cites no Mathlib result",
+      "node": "decoder-robust"
+    },
+    {
+      "check": "link",
+      "severity": "warning",
+      "message": "Step has no Lean code and cites no Mathlib result",
+      "node": "transport-expansion"
+    },
+    {
+      "check": "link",
+      "severity": "warning",
+      "message": "Step has no Lean code and cites no Mathlib result",
+      "node": "transport-line"
+    },
+    {
+      "check": "link",
+      "severity": "warning",
+      "message": "Step has no Lean code and cites no Mathlib result",
+      "node": "transport-hermite"
+    },
+    {
+      "check": "link",
+      "severity": "warning",
+      "message": "Step has no Lean code and cites no Mathlib result",
+      "node": "assembly-data"
+    },
+    {
+      "check": "link",
+      "severity": "warning",
+      "message": "Step has no Lean code and cites no Mathlib result",
+      "node": "assembly-impossible"
+    },
+    {
+      "check": "link",
+      "severity": "warning",
+      "message": "Step has no Lean code and cites no Mathlib result",
+      "node": "assembly-assemble"
+    },
+    {
+      "check": "link",
+      "severity": "warning",
+      "message": "Step has no Lean code and cites no Mathlib result",
+      "node": "prices-input"
+    },
+    {
+      "check": "link",
+      "severity": "warning",
+      "message": "Step has no Lean code and cites no Mathlib result",
+      "node": "prices-height"
+    },
+    {
+      "check": "link",
+      "severity": "warning",
+      "message": "Step has no Lean code and cites no Mathlib result",
+      "node": "prices-menu"
+    },
+    {
+      "check": "link",
+      "severity": "warning",
+      "message": "Step has no Lean code and cites no Mathlib result",
+      "node": "prices-residue"
+    },
+    {
+      "check": "link",
+      "severity": "warning",
+      "message": "Step has no Lean code and cites no Mathlib result",
+      "node": "convex-joint"
+    },
+    {
+      "check": "link",
+      "severity": "warning",
+      "message": "Step has no Lean code and cites no Mathlib result",
+      "node": "convex-copy"
+    },
+    {
+      "check": "link",
+      "severity": "warning",
+      "message": "Step has no Lean code and cites no Mathlib result",
+      "node": "convex-residue"
+    },
+    {
+      "check": "link",
+      "severity": "warning",
+      "message": "Step has no Lean code and cites no Mathlib result",
+      "node": "stack-bound"
+    },
+    {
+      "check": "link",
+      "severity": "warning",
+      "message": "Step has no Lean code and cites no Mathlib result",
+      "node": "stack-coupon"
+    },
+    {
+      "check": "link",
+      "severity": "warning",
+      "message": "Step has no Lean code and cites no Mathlib result",
+      "node": "activation-error"
+    },
+    {
+      "check": "link",
+      "severity": "warning",
+      "message": "Step has no Lean code and cites no Mathlib result",
+      "node": "moving-weights"
+    },
+    {
+      "check": "link",
+      "severity": "warning",
+      "message": "Step has no Lean code and cites no Mathlib result",
+      "node": "moving-splitting"
+    },
+    {
+      "check": "link",
+      "severity": "warning",
+      "message": "Step has no Lean code and cites no Mathlib result",
+      "node": "moving-branch"
+    },
+    {
+      "check": "link",
+      "severity": "warning",
+      "message": "Step has no Lean code and cites no Mathlib result",
+      "node": "moving-selection"
+    },
+    {
+      "check": "link",
+      "severity": "warning",
+      "message": "Step has no Lean code and cites no Mathlib result",
+      "node": "branch-lift"
+    },
+    {
+      "check": "link",
+      "severity": "warning",
+      "message": "Step has no Lean code and cites no Mathlib result",
+      "node": "branch-aux"
+    },
+    {
+      "check": "link",
+      "severity": "warning",
+      "message": "Step has no Lean code and cites no Mathlib result",
+      "node": "branch-taylor"
+    },
+    {
+      "check": "link",
+      "severity": "warning",
+      "message": "Step has no Lean code and cites no Mathlib result",
+      "node": "branch-result"
+    },
+    {
+      "check": "link",
+      "severity": "warning",
+      "message": "Step has no Lean code and cites no Mathlib result",
+      "node": "curves-elimination"
+    },
+    {
+      "check": "link",
+      "severity": "warning",
+      "message": "Step has no Lean code and cites no Mathlib result",
+      "node": "curves-subtract"
+    },
+    {
+      "check": "link",
+      "severity": "warning",
+      "message": "Step has no Lean code and cites no Mathlib result",
+      "node": "quant-choices"
+    },
+    {
+      "check": "link",
+      "severity": "warning",
+      "message": "Step has no Lean code and cites no Mathlib result",
+      "node": "abc-classical"
+    },
+    {
+      "check": "graph-diff",
+      "severity": "warning",
+      "message": "The Lean proof uses lean-finite-obstruction, lean-rational-probes-radical-pos, lean-rational-reduction, which the paper does not cite for this step",
+      "node": "cmp-classical",
+      "details": {
+        "lean_only": [
+          "lean-finite-obstruction",
+          "lean-rational-probes-radical-pos",
+          "lean-rational-reduction"
+        ]
+      }
+    },
+    {
+      "check": "graph-diff",
+      "severity": "warning",
+      "message": "The Lean proof uses lean-effective-effective-abc, lean-effective-effectivebound-bound, lean-effective-effectivebound-effective, lean-effective-effectivebound-enumeration, lean-effective-effectivebound-optimal, lean-effective-effectivebound-strict, lean-effective-effectivebound-threshold-eq, lean-effective-effectivebound-value, lean-effective-line-nonvanishing, lean-effective-one-target, lean-effective-rational-log-radical-bound-of-nonvanishing, which the paper does not cite for this step",
+      "node": "cmp-effective",
+      "details": {
+        "lean_only": [
+          "lean-effective-effective-abc",
+          "lean-effective-effectivebound-bound",
+          "lean-effective-effectivebound-effective",
+          "lean-effective-effectivebound-enumeration",
+          "lean-effective-effectivebound-optimal",
+          "lean-effective-effectivebound-strict",
+          "lean-effective-effectivebound-threshold-eq",
+          "lean-effective-effectivebound-value",
+          "lean-effective-line-nonvanishing",
+          "lean-effective-one-target",
+          "lean-effective-rational-log-radical-bound-of-nonvanishing"
+        ]
+      }
+    },
+    {
+      "check": "main-statement",
+      "severity": "warning",
+      "message": "The main statement relies on definitions written in this project: OAI.NumberTheory.ABC.abc.match_1, OAI.NumberTheory.ABC.quality, OAI.NumberTheory.ABC.radical. Check each against its standard meaning (definition-fidelity).",
+      "node": "cmp-classical",
+      "details": {
+        "definitions": [
+          "OAI.NumberTheory.ABC.abc.match_1",
+          "OAI.NumberTheory.ABC.quality",
+          "OAI.NumberTheory.ABC.radical"
+        ]
+      }
+    }
+  ],
+  "source": {
+    "lean_version": "4.34.1",
+    "repo": "openai/math",
+    "commit": "d8a83e95f2784780115951f4e26343f0de305676",
+    "mathlib_rev": "d13f23b723b8a846827a245b89c10fc7d3f11612",
+    "source_dir": "lean"
+  },
+  "paper": {
+    "title": "The abc conjecture",
+    "url": "https://github.com/openai/math/tree/main/preprints/The-abc-conjecture-December-11-2026",
+    "macros": {
+      "\\figref": "\\hyperlink{drawing.#1}{\\ref*{#1}}",
+      "\\themainthm": "\\Alph{mainthm}",
+      "\\Q": "\\mathbb Q",
+      "\\Z": "\\mathbb Z",
+      "\\R": "\\mathbb R",
+      "\\C": "\\mathbb C",
+      "\\N": "\\mathbb N",
+      "\\F": "\\mathbb F",
+      "\\PP": "\\mathbf P",
+      "\\OO": "\\mathcal O",
+      "\\A": "\\mathcal A",
+      "\\E": "\\mathbb E",
+      "\\eps": "\\varepsilon",
+      "\\la": "\\lambda",
+      "\\rk": "\\operatorname{rank}",
+      "\\rad": "\\operatorname{rad}",
+      "\\Disc": "\\operatorname{Disc}",
+      "\\ord": "\\operatorname{ord}",
+      "\\spn": "\\operatorname{span}",
+      "\\id": "\\operatorname{id}",
+      "\\im": "\\operatorname{im}",
+      "\\Sym": "\\operatorname{Sym}",
+      "\\Hom": "\\operatorname{Hom}",
+      "\\End": "\\operatorname{End}",
+      "\\tr": "\\operatorname{tr}",
+      "\\diag": "\\operatorname{diag}",
+      "\\codim": "\\operatorname{codim}",
+      "\\supp": "\\operatorname{supp}",
+      "\\GL": "\\operatorname{GL}",
+      "\\tow": "\\operatorname{tow}",
+      "\\Mat": "\\operatorname{Mat}",
+      "\\NN": "N^{(1)}",
+      "\\abs": "\\left|#1\\right|",
+      "\\norm": "\\left\\|#1\\right\\|",
+      "\\@settitle": "\\global\\topskip18pt\\relax\\article@title",
+      "\\@setauthors": "\n  \\begingroup\\centering\n  \\large\\authors\\par\n  \\vskip 4pt\\normalfont\\normalsize\\editiondate\\par\n  \\endgroup",
+      "\\paragraph": "\\@startsection{paragraph}{4}\n  \\z@{.5\\baselineskip \\@plus .25\\baselineskip \\@minus .15\\baselineskip}\n  {-.5em}{\\normalfont\\bfseries\\boldmath}"
+    }
+  }
+}

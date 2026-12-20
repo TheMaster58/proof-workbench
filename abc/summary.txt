@@ -1,0 +1,25 @@
+Project OAI.NumberTheory.ABC (Lean 4.34.1)
+  declarations: 3188  constructor 77, definition 857, inductive 67, opaque 1, recursor 67, theorem 2119
+  source lines in declarations: 17737
+  axioms used anywhere: Classical.choice, Quot.sound, propext
+  declarations relying on sorry: 0
+  declarations with non-standard axioms: 0
+Main result: OAI.NumberTheory.ABC.abc, OAI.NumberTheory.ABC.Effective.explicit_abc_bound
+  depends on 1567 project declarations (49% of the project; 1621 are not needed for it)
+  relies on sorry: 0; non-standard axioms: 0
+Longest declarations:
+      79  OAI.NumberTheory.ABC.Effective.Line.Division.specialization  (OAI.NumberTheory.ABC.Effective.Line.Division)
+      57  OAI.NumberTheory.ABC.Effective.Price.obstruction  (OAI.NumberTheory.ABC.Effective.Price.RepeatedTarget)
+      56  OAI.NumberTheory.ABC.Count.exists_budget  (OAI.NumberTheory.ABC.Count.Concentration)
+      55  OAI.NumberTheory.ABC.Cost.bonus_insert  (OAI.NumberTheory.ABC.Cost.Copy)
+      54  OAI.NumberTheory.ABC.Polar.slotOp_nonempty  (OAI.NumberTheory.ABC.Polar.RetractionSlot)
+      53  OAI.NumberTheory.ABC.Vanishing.target_of_aux_bad  (OAI.NumberTheory.ABC.Vanishing.Target)
+      51  OAI.NumberTheory.ABC.Cost.copy_filter_bound  (OAI.NumberTheory.ABC.Cost.Switch)
+      51  OAI.NumberTheory.ABC.Zero.wronskian_kill  (OAI.NumberTheory.ABC.Zero.Wronskian)
+      50  OAI.NumberTheory.ABC.Effective.Fold.Plan.realize  (OAI.NumberTheory.ABC.Effective.Fold.NetworkConstruction)
+      50  OAI.NumberTheory.ABC.Effective.Price.transfer  (OAI.NumberTheory.ABC.Effective.Price.Transfer)
+      49  OAI.NumberTheory.ABC.Cost.Restore.route_res  (OAI.NumberTheory.ABC.Cost.RestoreRoute)
+      49  OAI.NumberTheory.ABC.Split.factor_base  (OAI.NumberTheory.ABC.Split.Factor)
+      46  OAI.NumberTheory.ABC.Effective.Rational.replace_label  (OAI.NumberTheory.ABC.Effective.Rational.Replacement)
+      46  OAI.NumberTheory.ABC.Zero.wronskian_kernel  (OAI.NumberTheory.ABC.Zero.Wronskian)
+      45  OAI.NumberTheory.ABC.Effective.optimal_search_of_log_radical_bound  (OAI.NumberTheory.ABC.Effective.OptimalSearch)

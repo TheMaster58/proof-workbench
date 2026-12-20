@@ -15,14 +15,19 @@ from dataclasses import dataclass, field
 
 COUNTED = ["theorem", "proposition", "lemma", "corollary", "claim", "definition",
            "convention", "example", "remark", "notation"]  # share one counter per section
+# Headline results with a counter of their own, printed as letters (Theorem A, B, ...):
+# \newtheorem{mainthm}{Theorem} with \renewcommand{\themainthm}{\Alph{mainthm}}.
+LETTERED = ["mainthm"]
 KEPT = {"theorem": "theorem", "proposition": "proposition", "lemma": "lemma",
-        "corollary": "corollary", "claim": "lemma", "definition": "definition"}
+        "corollary": "corollary", "claim": "lemma", "definition": "definition",
+        "mainthm": "theorem"}
 LABEL_NAMES = {"theorem": "Theorem", "proposition": "Proposition", "lemma": "Lemma",
-               "corollary": "Corollary", "claim": "Claim", "definition": "Definition"}
+               "corollary": "Corollary", "claim": "Claim", "definition": "Definition",
+               "mainthm": "Theorem"}
 
 TOKEN = re.compile(
     r"\\section\*?\{"
-    r"|\\begin\{(" + "|".join(COUNTED) + r")\}"
+    r"|\\begin\{(" + "|".join(COUNTED + LETTERED) + r")\}"
     r"|\\begin\{proof\}"
 )
 REF = re.compile(r"\\(?:[cC]ref|ref|autoref|eqref)\{([^}]*)\}")
@@ -71,7 +76,7 @@ def parse(tex: str) -> list[Result]:
     tex = _strip_comments(tex)
     start = tex.find("\\begin{document}")
     tex = tex[start:] if start >= 0 else tex
-    section, counter = 0, 0
+    section, counter, lettered = 0, 0, 0
     results: list[Result] = []
     by_label: dict[str, Result] = {}
     last: Result | None = None
@@ -88,7 +93,12 @@ def parse(tex: str) -> list[Result]:
             continue
         if m.group(1):  # a counted environment
             env = m.group(1)
-            counter += 1
+            if env in LETTERED:
+                lettered += 1
+                number = chr(ord("A") + lettered - 1)
+            else:
+                counter += 1
+                number = f"{section}.{counter}"
             title, body_start = _optional_arg(tex, m.end())
             end = tex.find(f"\\end{{{env}}}", body_start)
             body = tex[body_start:end].strip()
@@ -97,7 +107,7 @@ def parse(tex: str) -> list[Result]:
             body = LABEL.sub("", body).strip()
             pos = end + len(env) + 6
             if env in KEPT:
-                r = Result(env, f"{section}.{counter}", title.strip(), label, body)
+                r = Result(env, number, title.strip(), label, body)
                 r.uses.extend(u for u in _refs(body) if u != label)
                 results.append(r)
                 if label:

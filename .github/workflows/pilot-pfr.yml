@@ -1,0 +1,132 @@
+name: pilot-pfr
+# Control run on a human-written proof: Marton's conjecture (PFR), teorth/pfr, whose
+# blueprint links each result to its Lean code by hand.
+# Start it from the Actions tab, or push to a branch named pilot/...
+on:
+  workflow_dispatch:
+    inputs:
+      pfr_ref:
+        description: teorth/pfr commit to check
+        default: f494b1178185ae80757f60a08276e1b2fbdbc66f
+  push:
+    branches: ["pilot/**"]
+    paths:
+      - pilots/pfr/**
+      - pilots/publish_results.sh
+      - .github/workflows/pilot-pfr.yml
+
+permissions:
+  contents: write   # to publish results to the pilot-results branch
+
+defaults:
+  run:
+    shell: bash -eo pipefail {0}
+
+jobs:
+  pfr:
+    runs-on: ubuntu-latest
+    timeout-minutes: 355
+    env:
+      PFR_REF: ${{ inputs.pfr_ref || 'f494b1178185ae80757f60a08276e1b2fbdbc66f' }}
+    steps:
+      - name: Check out proof-workbench
+        uses: actions/checkout@v4
+        with:
+          path: pwb
+
+      - name: Check out teorth/pfr
+        uses: actions/checkout@v4
+        with:
+          repository: teorth/pfr
+          ref: ${{ env.PFR_REF }}
+          path: pfr
+
+      - name: Free disk space for Mathlib
+        run: |
+          sudo rm -rf /usr/share/dotnet /usr/local/lib/android /opt/ghc /opt/hostedtoolcache/CodeQL
+          df -h /
+
+      - name: Install elan
+        run: |
+          curl -sSfL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+
+      - name: Restore build cache
+        uses: actions/cache/restore@v4
+        with:
+          path: pfr/.lake
+          key: pfr-lake-${{ env.PFR_REF }}-${{ github.run_id }}
+          restore-keys: pfr-lake-${{ env.PFR_REF }}-
+
+      - name: Download Mathlib build cache
+        working-directory: pfr
+        run: lake exe cache get
+
+      - name: Build PFR
+        working-directory: pfr
+        run: lake build PFR
+
+      - name: Save build cache
+        if: always()
+        uses: actions/cache/save@v4
+        with:
+          path: pfr/.lake
+          key: pfr-lake-${{ env.PFR_REF }}-${{ github.run_id }}
+
+      # PFR uses a newer Lean than openai/math, and .olean files only load under the Lean
+      # that wrote them, so build a copy of the exporter with PFR's toolchain.
+      - name: Build the exporter with PFR's Lean
+        run: |
+          cp -r pwb/exporter exporter-pfr
+          rm -rf exporter-pfr/.lake
+          cp pfr/lean-toolchain exporter-pfr/lean-toolchain
+          cd exporter-pfr && lake build
+
+      - name: Export declarations
+        working-directory: pfr
+        run: |
+          cp "$GITHUB_WORKSPACE/pwb/pilots/pfr/Export.lean" PwbExport.lean
+          lake env bash -c 'LEAN_PATH="$LEAN_PATH:$GITHUB_WORKSPACE/exporter-pfr/.lake/build/lib/lean" lean PwbExport.lean'
+          mkdir -p "$GITHUB_WORKSPACE/out"
+          mv pfr-export.json "$GITHUB_WORKSPACE/out/"
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install pwb
+        run: python -m pip install ./pwb/cli
+
+      - name: Whole-project summary
+        run: |
+          pwb summary --export out/pfr-export.json --main PFR_conjecture \
+            --top 15 --json out/summary.json | tee out/summary.txt
+
+      - name: Mapping from the blueprint
+        run: |
+          python pwb/pilots/pfr/blueprint_to_mapping.py pfr/blueprint/src out/pfr-export.json out/blueprint-report.json > out/mapping.yaml
+          pwb validate mapping out/mapping.yaml
+          cat out/blueprint-report.json
+
+      - name: Build the proof graph
+        run: |
+          MATHLIB_REV=$(python -c "import json; m=json.load(open('pfr/lake-manifest.json')); print(next(p['rev'] for p in m['packages'] if p['name'].lower()=='mathlib'))")
+          pwb build --export out/pfr-export.json --mapping out/mapping.yaml \
+            --source-root pfr --repo teorth/pfr --commit "$PFR_REF" \
+            --mathlib-rev "$MATHLIB_REV" -o out/proofgraph.json --fail-on never | tee out/findings.txt
+          pwb rank out/proofgraph.json --top 25 | tee -a out/findings.txt
+
+      - name: Upload results
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: pfr-pilot
+          path: out/
+
+      - name: Publish results to the pilot-results branch
+        if: always()
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          pwb/pilots/publish_results.sh pfr out \
+            "teorth/pfr commit: $PFR_REF" "workflow run: $GITHUB_RUN_ID" "proof-workbench commit: $GITHUB_SHA"

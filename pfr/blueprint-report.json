@@ -1,0 +1,38 @@
+{
+  "steps": 219,
+  "steps_with_lean_names": 213,
+  "statement_leanok": 219,
+  "proof_leanok": 189,
+  "proof_leanok_but_lean_uses_sorry": [],
+  "lean_names_outside_export": [
+    {
+      "step": "concave",
+      "name": "Real.strictConcaveOn_negMulLog"
+    },
+    {
+      "step": "condition-event-def",
+      "name": "ProbabilityTheory.cond"
+    },
+    {
+      "step": "independent-def",
+      "name": "ProbabilityTheory.IndepFun"
+    },
+    {
+      "step": "ruz-cov",
+      "name": "Finset.ruzsa_covering_add"
+    },
+    {
+      "step": "energy-def",
+      "name": "Finset.addEnergy'"
+    },
+    {
+      "step": "cs-bound",
+      "name": "Finset.card_sq_le_card_mul_addEnergy'"
+    },
+    {
+      "step": "bsg",
+      "name": "BSG_self"
+    }
+  ],
+  "uses_of_unknown_labels": []
+}

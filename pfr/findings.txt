@@ -1,0 +1,258 @@
+Wrote out/proofgraph.json
+WARNING graph-diff       [Conditional-Gibbs] The Lean proof uses kl-div, which the paper does not cite for this step
+WARNING graph-diff       [Gibbs-converse] The Lean proof uses kl-div, which the paper does not cite for this step
+WARNING graph-diff       [I1-I2-diff] The Lean proof uses cond-dist-alt, cond-dist-def, conditional-mutual-def, entropy-comm, entropy-def, independent-exist, relabeled-entropy, ruz-copy, ruz-indep, which the paper does not cite for this step
+WARNING graph-diff       [Zero-sum] The Lean proof uses eta-def-multi, which the paper does not cite for this step
+WARNING graph-diff       [add-entropy] The Lean proof uses entropy-def, information-def, which the paper does not cite for this step
+WARNING graph-diff       [alt-submodularity] The Lean proof uses conditional-entropy-def, entropy-def, which the paper does not cite for this step
+WARNING graph-diff       [alternative-mutual] The Lean proof uses conditional-entropy-def, entropy-def, which the paper does not cite for this step
+WARNING graph-diff       [app-ent-pfr] The paper says this step uses ruzsa-nonneg, but its Lean proof does not
+WARNING graph-diff       [app-ent-pfr] The Lean proof uses entropy-def, ruzsa-symm, uniform-def, uniform-entropy, which the paper does not cite for this step
+WARNING graph-diff       [approx-hom-pfr] The paper says this step uses bsg, but its Lean proof does not
+WARNING graph-diff       [averaged-construct-good] The Lean proof uses conditional-mutual-def, entropy-def, information-def, tau-min-def, which the paper does not cite for this step
+WARNING graph-diff       [chain-rule] The Lean proof uses entropy-comm, entropy-def, which the paper does not cite for this step
+WARNING link             [ckl-div] Step has no Lean code and cites no Mathlib result
+WARNING graph-diff       [compare-sums] The paper says this step uses klm-1, kv, sumset-lower, but its Lean proof does not
+WARNING graph-diff       [compare-sums] The Lean proof uses entropy-def, which the paper does not cite for this step
+WARNING graph-diff       [cond-dist-alt] The paper says this step uses copy-ent, ruz-copy, ruz-indep, but its Lean proof does not
+WARNING graph-diff       [cond-dist-alt] The Lean proof uses entropy-def, which the paper does not cite for this step
+WARNING graph-diff       [cond-dist-def] The paper says this step uses ruz-dist-def, but its Lean proof does not
+WARNING graph-diff       [cond-dist-fact] The Lean proof uses alternative-mutual, conditional-entropy-def, copy-ent, entropy-def, ruz-copy, ruz-indep, vanish-entropy, which the paper does not cite for this step
+WARNING graph-diff       [cond-distance-lower] The Lean proof uses entropy-def, which the paper does not cite for this step
+WARNING graph-diff       [cond-multidist-alt] The Lean proof uses copy-ent, entropy-def, multidist-copy, multidist-indep, which the paper does not cite for this step
+WARNING graph-diff       [cond-multidist-lower] The paper says this step uses cond-multidist-alt, but its Lean proof does not
+WARNING graph-diff       [cond-multidist-lower] The Lean proof uses entropy-def, eta-def-multi, multidist-def, tau-min-multi, which the paper does not cite for this step
+WARNING graph-diff       [cond-multidist-lower-II] The Lean proof uses cond-multidist-def, entropy-def, eta-def-multi, multidist-def, tau-def-multi, tau-min-multi, which the paper does not cite for this step
+WARNING graph-diff       [cond-multidist-nonneg] The Lean proof uses multidist-def, which the paper does not cite for this step
+WARNING graph-diff       [cond-reduce] The paper says this step uses alternative-mutual, but its Lean proof does not
+WARNING graph-diff       [cond-reduce] The Lean proof uses chain-rule, conditional-entropy-def, entropy-def, information-def, which the paper does not cite for this step
+WARNING graph-diff       [cond-trial-ent] The Lean proof uses chain-rule, conditional-entropy-def, conditional-independent-def, conditional-mutual-def, entropy-comm, entropy-def, which the paper does not cite for this step
+WARNING graph-diff       [conditional-chain-rule] The paper says this step uses chain-rule, but its Lean proof does not
+WARNING graph-diff       [conditional-chain-rule] The Lean proof uses conditional-entropy-def, entropy-def, relabeled-entropy-cond, which the paper does not cite for this step
+WARNING graph-diff       [conditional-mutual-alt] The Lean proof uses conditional-chain-rule, conditional-entropy-def, entropy-def, which the paper does not cite for this step
+WARNING graph-diff       [conditional-mutual-def] The paper says this step uses information-def, but its Lean proof does not
+WARNING graph-diff       [conditional-mutual-def] The Lean proof uses entropy-def, which the paper does not cite for this step
+WARNING graph-diff       [conditional-nonneg] The paper says this step uses submodularity, but its Lean proof does not
+WARNING graph-diff       [conditional-nonneg] The Lean proof uses entropy-def, mutual-nonneg, which the paper does not cite for this step
+WARNING graph-diff       [conditional-vanish] The Lean proof uses conditional-mutual-def, entropy-def, information-def, mutual-nonneg, which the paper does not cite for this step
+WARNING graph-diff       [construct-good] The Lean proof uses entropy-comm, entropy-def, information-def, tau-min-def, which the paper does not cite for this step
+WARNING graph-diff       [construct-good-improv] The Lean proof uses alternative-mutual, entropy-def, information-def, tau-min-def, which the paper does not cite for this step
+WARNING graph-diff       [construct-good-prelim] The Lean proof uses entropy-comm, entropy-def, information-def, relabeled-entropy, tau-min-def, which the paper does not cite for this step
+WARNING graph-diff       [construct-good-prelim-improv] The Lean proof uses entropy-comm, entropy-def, information-def, relabeled-entropy, tau-min-def, which the paper does not cite for this step
+WARNING graph-diff       [cor-fibre] The paper says this step uses relabeled-entropy-cond, but its Lean proof does not
+WARNING graph-diff       [cor-fibre] The Lean proof uses cond-dist-alt, cond-dist-def, conditional-entropy-def, conditional-mutual-alt, conditional-mutual-def, entropy-comm, entropy-def, relabeled-entropy, ruz-indep, which the paper does not cite for this step
+WARNING graph-diff       [cor-multid] The Lean proof uses chain-rule, cond-multidist-alt, cond-multidist-def, conditional-entropy-def, conditional-mutual-alt, conditional-mutual-def, entropy-comm, entropy-def, multidist-def, multidist-indep, relabeled-entropy, relabeled-entropy-cond, which the paper does not cite for this step
+WARNING graph-diff       [data-process] The Lean proof uses information-def, which the paper does not cite for this step
+WARNING graph-diff       [data-process-single] The Lean proof uses conditional-entropy-def, entropy-def, which the paper does not cite for this step
+WARNING graph-diff       [data-process-unc] The paper says this step uses entropy-comm, but its Lean proof does not
+WARNING graph-diff       [data-process-unc] The Lean proof uses alternative-mutual, information-def, which the paper does not cite for this step
+WARNING graph-diff       [data-process-unc-one] The paper says this step uses relabeled-entropy, but its Lean proof does not
+WARNING graph-diff       [data-process-unc-one] The Lean proof uses conditional-entropy-def, entropy-def, information-def, which the paper does not cite for this step
+WARNING graph-diff       [de-prop] The Lean proof uses conditional-mutual-def, entropy-def, independent-exist, information-def, ruz-copy, ruzsa-nonneg, tau-copy, tau-def, tau-min-def, which the paper does not cite for this step
+WARNING graph-diff       [de-prop-improv] The Lean proof uses conditional-entropy-def, conditional-mutual-def, entropy-def, first-estimate, independent-exist, ruz-copy, ruzsa-nonneg, second-estimate-aux, tau-copy, tau-def, tau-min-def, which the paper does not cite for this step
+WARNING graph-diff       [de-prop-lim-improv] The paper says this step uses tau-min, but its Lean proof does not
+WARNING graph-diff       [de-prop-lim-improv] The Lean proof uses entropy-def, ruz-copy, tau-copy, tau-def, tau-min-def, which the paper does not cite for this step
+WARNING graph-diff       [dist-diff-bound] The paper says this step uses relabeled-entropy-cond, second-estimate-aux, but its Lean proof does not
+WARNING graph-diff       [dist-diff-bound] The Lean proof uses chain-rule, cond-dist-def, conditional-entropy-def, copy-ent, entropy-def, relabeled-entropy, ruz-copy, ruzsa-symm, which the paper does not cite for this step
+WARNING graph-diff       [dist-projection] The Lean proof uses alternative-mutual, conditional-entropy-def, copy-ent, entropy-def, information-def, relabeled-entropy, ruz-copy, ruz-indep, uniform-def, uniform-entropy, vanish-entropy, which the paper does not cite for this step
+WARNING graph-diff       [dist-sums] The Lean proof uses copy-ent, entropy-def, ruz-copy, tau-min-def, which the paper does not cite for this step
+WARNING graph-diff       [dist-zero] The paper says this step uses ruz-dist-def, but its Lean proof does not
+WARNING graph-diff       [dist-zero] The Lean proof uses entropy-def, which the paper does not cite for this step
+WARNING graph-diff       [distance-lower] The paper says this step uses tau-min, but its Lean proof does not
+WARNING graph-diff       [distance-lower] The Lean proof uses entropy-def, tau-copy, which the paper does not cite for this step
+WARNING graph-diff       [ent-w] The Lean proof uses copy-ent, entropy-def, eta-def-multi, multidist-copy, multidist-indep, neg-ent, ruz-copy, ruz-indep, which the paper does not cite for this step
+WARNING graph-diff       [ent-z2] The Lean proof uses copy-ent, entropy-def, eta-def-multi, multidist-copy, multidist-def, multidist-indep, multidist-ruzsa-IV, ruz-copy, ruzsa-nonneg, which the paper does not cite for this step
+WARNING graph-diff       [entropic-bsg] The paper says this step uses add-entropy, but its Lean proof does not
+WARNING graph-diff       [entropic-bsg] The Lean proof uses chain-rule, cond-reduce, conditional-independent-def, entropy-comm, entropy-def, information-def, subadditive, which the paper does not cite for this step
+WARNING graph-diff       [entropy-comm] The Lean proof uses entropy-def, which the paper does not cite for this step
+WARNING graph-diff       [entropy-pfr] The Lean proof uses entropy-def, ruzsa-symm, tau-copy, tau-def, tau-min-def, uniform-def, which the paper does not cite for this step
+WARNING graph-diff       [entropy-pfr-improv] The Lean proof uses entropy-def, ruzsa-symm, tau-copy, tau-def, tau-min-def, uniform-def, which the paper does not cite for this step
+WARNING link             [eta-def] Step has no Lean code and cites no Mathlib result
+WARNING link             [eta-def-new] Step has no Lean code and cites no Mathlib result
+WARNING graph-diff       [fibring-ident] The paper says this step uses submodularity, but its Lean proof does not
+WARNING graph-diff       [fibring-ident] The Lean proof uses cond-dist-def, conditional-entropy-def, conditional-mutual-def, conditional-nonneg, entropy-def, relabeled-entropy-cond, ruz-indep, which the paper does not cite for this step
+WARNING graph-diff       [fibring-ineq] The paper says this step uses ruzsa-nonneg, but its Lean proof does not
+WARNING graph-diff       [fibring-ineq] The Lean proof uses cond-dist-def, entropy-def, which the paper does not cite for this step
+WARNING graph-diff       [first-cond] The Lean proof uses cond-dist-def, entropy-def, tau-min-def, which the paper does not cite for this step
+WARNING graph-diff       [first-dist-sum] The Lean proof uses entropy-def, tau-min-def, which the paper does not cite for this step
+WARNING graph-diff       [first-estimate] The Lean proof uses cond-dist-def, conditional-mutual-def, entropy-def, tau-min-def, which the paper does not cite for this step
+WARNING graph-diff       [first-fibre] The Lean proof uses cond-dist-def, conditional-mutual-def, entropy-def, ruz-copy, ruzsa-symm, which the paper does not cite for this step
+WARNING graph-diff       [first-upper] The Lean proof uses copy-ent, entropy-def, ruz-copy, ruzsa-symm, which the paper does not cite for this step
+WARNING graph-diff       [first-useful] The Lean proof uses add-entropy, copy-ent, entropy-def, information-def, neg-ent, which the paper does not cite for this step
+WARNING graph-diff       [foursum-bound] The Lean proof uses cond-dist-def, conditional-mutual-def, entropy-def, ruz-copy, tau-min-def, which the paper does not cite for this step
+WARNING graph-diff       [gen-ineq] The Lean proof uses chain-rule, cond-dist-alt, cond-dist-def, conditional-entropy-def, conditional-mutual-def, copy-ent, entropy-comm, entropy-def, information-def, relabeled-entropy, relabeled-entropy-cond, ruz-copy, ruzsa-symm, which the paper does not cite for this step
+WARNING graph-diff       [goursat] The paper says this step uses hb-thm, but its Lean proof does not
+WARNING graph-diff       [jensen-bound] The paper says this step uses concave, but its Lean proof does not
+WARNING graph-diff       [k-vanish] The Lean proof uses conditional-mutual-def, entropy-def, information-def, multidist-def, tau-min-multi, which the paper does not cite for this step
+WARNING graph-diff       [key] The paper says this step uses first-useful, klm-3, ruzsa-triangle, sumset-lower, but its Lean proof does not
+WARNING graph-diff       [key] The Lean proof uses alternative-mutual, cond-dist-alt, cond-dist-fact, cond-multidist-def, conditional-entropy-def, conditional-mutual-def, copy-ent, entropy-def, eta-def-multi, independent-exist, information-def, kv, multidist-copy, multidist-def, multidist-indep, multidist-lower, neg-ent, ruz-copy, ruz-indep, shear-ent, tau-def-multi, tau-min-multi, vanish-entropy, which the paper does not cite for this step
+WARNING graph-diff       [kl-cond] The Lean proof uses conditional-entropy-def, entropy-def, kl-div, which the paper does not cite for this step
+WARNING graph-diff       [kl-sums] The Lean proof uses kl-div, which the paper does not cite for this step
+WARNING graph-diff       [klm-1] The Lean proof uses entropy-def, which the paper does not cite for this step
+WARNING graph-diff       [klm-2] The paper says this step uses neg-ent, but its Lean proof does not
+WARNING graph-diff       [klm-2] The Lean proof uses entropy-def, ruzsa-nonneg, which the paper does not cite for this step
+WARNING graph-diff       [klm-3] The Lean proof uses entropy-def, neg-ent, which the paper does not cite for this step
+WARNING graph-diff       [kv] The Lean proof uses entropy-def, which the paper does not cite for this step
+WARNING graph-diff       [lem:100pc] The Lean proof uses entropy-def, ruzsa-symm, uniform-def, which the paper does not cite for this step
+WARNING graph-diff       [lem:100pc-self] The paper says this step uses sym-group, but its Lean proof does not
+WARNING graph-diff       [lem:100pc-self] The Lean proof uses entropy-def, independent-exist, relabeled-entropy, ruz-copy, ruz-indep, sym-group-def, uniform-def, which the paper does not cite for this step
+WARNING graph-diff       [lem:get-better] The paper says this step uses first-useful, but its Lean proof does not
+WARNING graph-diff       [lem:get-better] The Lean proof uses cond-dist-fact, entropy-comm, entropy-def, information-def, mutual-nonneg, neg-ent, ruzsa-symm, ruzsa-triangle, which the paper does not cite for this step
+WARNING graph-diff       [main-entropy] The paper says this step uses tau-def, but its Lean proof does not
+WARNING graph-diff       [main-entropy] The Lean proof uses entropy-def, independent-exist, multidist-def, ruzsa-symm, tau-min-multi, uniform-def, which the paper does not cite for this step
+WARNING link             [more-random] Step has no Lean code and cites no Mathlib result
+WARNING graph-diff       [multi-zero] The paper says this step uses multidist-ruzsa-I, but its Lean proof does not
+WARNING graph-diff       [multi-zero] The Lean proof uses entropy-def, multidist-ruzsa-II, uniform-def, which the paper does not cite for this step
+WARNING graph-diff       [multidist-chain-rule] The Lean proof uses cond-multidist-alt, cond-multidist-def, conditional-entropy-def, conditional-mutual-def, entropy-def, multidist-indep, which the paper does not cite for this step
+WARNING graph-diff       [multidist-chain-rule-cond] The Lean proof uses cond-multidist-def, conditional-mutual-def, information-def, multidist-copy, multidist-def, which the paper does not cite for this step
+WARNING graph-diff       [multidist-chain-rule-iter] The Lean proof uses cond-multidist-def, cond-multidist-nonneg, conditional-entropy-def, conditional-mutual-alt, conditional-mutual-def, multidist-def, relabeled-entropy-cond, which the paper does not cite for this step
+WARNING graph-diff       [multidist-copy] The Lean proof uses copy-ent, entropy-def, which the paper does not cite for this step
+WARNING graph-diff       [multidist-def] The Lean proof uses entropy-def, which the paper does not cite for this step
+WARNING graph-diff       [multidist-indep] The Lean proof uses entropy-def, which the paper does not cite for this step
+WARNING graph-diff       [multidist-lower] The Lean proof uses entropy-def, eta-def-multi, multidist-def, ruzsa-symm, tau-def-multi, which the paper does not cite for this step
+WARNING graph-diff       [multidist-nonneg] The Lean proof uses entropy-def, independent-exist, multidist-copy, multidist-indep, which the paper does not cite for this step
+WARNING graph-diff       [multidist-perm] The Lean proof uses copy-ent, entropy-def, which the paper does not cite for this step
+WARNING graph-diff       [multidist-ruzsa-I] The Lean proof uses entropy-def, independent-exist, neg-ent, which the paper does not cite for this step
+WARNING graph-diff       [multidist-ruzsa-II] The Lean proof uses entropy-def, ruzsa-symm, which the paper does not cite for this step
+WARNING graph-diff       [multidist-ruzsa-III] The Lean proof uses copy-ent, entropy-def, independent-exist, which the paper does not cite for this step
+WARNING graph-diff       [multidist-ruzsa-IV] The Lean proof uses copy-ent, entropy-def, neg-ent, ruz-copy, which the paper does not cite for this step
+WARNING graph-diff       [mutual-nonneg] The paper says this step uses alternative-mutual, but its Lean proof does not
+WARNING graph-diff       [mutual-nonneg] The Lean proof uses entropy-def, information-def, which the paper does not cite for this step
+WARNING graph-diff       [mutual-w-z2] The Lean proof uses conditional-entropy-def, copy-ent, entropy-def, eta-def-multi, information-def, multidist-copy, multidist-def, multidist-indep, relabeled-entropy, submodularity, vanish-entropy, which the paper does not cite for this step
+WARNING graph-diff       [neg-ent] The Lean proof uses entropy-def, which the paper does not cite for this step
+WARNING graph-diff       [pfr-9] The paper says this step uses ruz-cov, but its Lean proof does not
+WARNING graph-diff       [pfr-9-aux] The Lean proof uses Gibbs, entropy-def, independent-exist, jensen-bound, kl-div, rho-def, rhominus-def, rhoplus-def, ruz-copy, ruz-indep, unif-exist, uniform-def, uniform-entropy, which the paper does not cite for this step
+WARNING graph-diff       [pfr-9-aux'] The paper says this step uses ruz-cov, but its Lean proof does not
+WARNING link             [pfr-cor] Declaration 'PFR_conjecture' is linked from two steps ('pfr' and 'pfr-cor')
+WARNING graph-diff       [pfr-cor] The paper says this step uses pfr, but its Lean proof does not
+WARNING graph-diff       [pfr-cor] The Lean proof uses pfr_aux, which the paper does not cite for this step
+WARNING graph-diff       [pfr-projection] The Lean proof uses entropy-def, ruzsa-nonneg, which the paper does not cite for this step
+WARNING graph-diff       [pfr-projection'] The Lean proof uses data-process-single, entropy-def, relabeled-entropy, which the paper does not cite for this step
+WARNING graph-diff       [pfr-rho] The Lean proof uses copy-ent, entropy-def, kl-div, kl-div-copy, rho-cts, rho-def, rhominus-def, rhoplus-def, ruz-copy, ruzsa-nonneg, ruzsa-symm, ruzsa-triangle, sym-group-def, uniform-def, which the paper does not cite for this step
+WARNING graph-diff       [pfr_aux] The paper says this step uses ruz-cov, ruz-dist-def, uniform-entropy-II, but its Lean proof does not
+WARNING graph-diff       [pfr_aux] The Lean proof uses entropy-def, independent-exist, ruz-copy, ruz-indep, uniform-def, uniform-entropy, which the paper does not cite for this step
+WARNING graph-diff       [pfr_aux-improv] The paper says this step uses ruz-cov, ruz-dist-def, uniform-entropy-II, but its Lean proof does not
+WARNING graph-diff       [pfr_aux-improv] The Lean proof uses entropy-def, independent-exist, ruz-copy, ruz-indep, uniform-def, uniform-entropy, which the paper does not cite for this step
+WARNING graph-diff       [pfr_aux_torsion] The paper says this step uses ruz-cov, ruz-dist-def, uniform-entropy-II, but its Lean proof does not
+WARNING graph-diff       [pfr_aux_torsion] The Lean proof uses entropy-def, independent-exist, ruz-copy, ruz-indep, ruzsa-symm, ruzsa-triangle, uniform-def, uniform-entropy, which the paper does not cite for this step
+WARNING graph-diff       [phi-first-estimate] The Lean proof uses cond-dist-def, conditional-mutual-def, copy-ent, entropy-def, kl-div, kl-div-copy, rho-cond-def, rho-cond-sym, rho-def, rho-sums-sym, rhominus-def, rhoplus-def, ruz-copy, ruzsa-symm, which the paper does not cite for this step
+WARNING graph-diff       [phi-min-def] The Lean proof uses entropy-def, rho-def, which the paper does not cite for this step
+WARNING graph-diff       [phi-min-exist] The Lean proof uses copy-ent, entropy-def, kl-div, kl-div-copy, phi-min-def, rho-def, rhominus-def, rhoplus-def, ruz-copy, which the paper does not cite for this step
+WARNING graph-diff       [phi-minimizer-zero-distance] The paper says this step uses rho-BSG-triplet-symmetrized, but its Lean proof does not
+WARNING graph-diff       [phi-minimizer-zero-distance] The Lean proof uses conditional-entropy-def, conditional-mutual-def, copy-ent, entropy-comm, entropy-def, independent-exist, information-def, kl-div, kl-div-copy, phi-min-def, rho-BSG-triplet, rho-cond-def, rho-def, rhominus-def, rhoplus-def, ruz-copy, ruzsa-nonneg, ruzsa-symm, symm-lemma, which the paper does not cite for this step
+WARNING graph-diff       [phi-second-estimate] The Lean proof uses cond-dist-def, conditional-mutual-def, copy-ent, entropy-def, kl-div, kl-div-copy, rho-cond-def, rho-cond-sym, rho-def, rho-sums-sym, rhominus-def, rhoplus-def, ruz-copy, ruzsa-symm, which the paper does not cite for this step
+WARNING graph-diff       [prop:52] The Lean proof uses conditional-mutual-def, entropy-comm, entropy-def, eta-def-multi, multidist-copy, multidist-def, ruz-copy, tau-def-multi, tau-min-multi, which the paper does not cite for this step
+WARNING graph-diff       [relabeled-entropy] The Lean proof uses data-process-single, which the paper does not cite for this step
+WARNING graph-diff       [relabeled-entropy-cond] The Lean proof uses chain-rule, entropy-def, which the paper does not cite for this step
+WARNING graph-diff       [rho-BSG-triplet] The Lean proof uses copy-ent, entropy-def, information-def, kl-div, kl-div-copy, rho-cond-def, rho-def, rhominus-def, rhoplus-def, ruz-copy, which the paper does not cite for this step
+WARNING graph-diff       [rho-BSG-triplet-symmetrized] The Lean proof uses entropy-def, information-def, phi-min-def, rho-cond-def, rho-def, which the paper does not cite for this step
+WARNING graph-diff       [rho-cond] The Lean proof uses Gibbs, conditional-entropy-def, entropy-def, kl-div, rho-cond-def, rho-def, rhominus-def, rhoplus-def, which the paper does not cite for this step
+WARNING graph-diff       [rho-cond-def] The Lean proof uses rho-def, which the paper does not cite for this step
+WARNING graph-diff       [rho-cond-invariant] The Lean proof uses rho-def, which the paper does not cite for this step
+WARNING graph-diff       [rho-cond-relabeled] The Lean proof uses rho-def, which the paper does not cite for this step
+WARNING graph-diff       [rho-cond-sym] The Lean proof uses add-entropy, chain-rule, conditional-entropy-def, copy-ent, entropy-def, kl-div, kl-div-copy, relabeled-entropy, rho-cond-def, rho-def, rhominus-def, rhoplus-def, ruz-indep, which the paper does not cite for this step
+WARNING graph-diff       [rho-cts] The Lean proof uses entropy-def, rhominus-def, rhoplus-def, which the paper does not cite for this step
+WARNING graph-diff       [rho-def] The Lean proof uses rhominus-def, which the paper does not cite for this step
+WARNING graph-diff       [rho-increase] The Lean proof uses cond-dist-def, conditional-entropy-def, conditional-mutual-alt, conditional-mutual-def, copy-ent, entropy-comm, entropy-def, kl-div, kl-div-copy, relabeled-entropy, rho-cond-def, rho-def, rhominus-def, rhoplus-def, ruz-copy, which the paper does not cite for this step
+WARNING graph-diff       [rho-increase-symmetrized] The Lean proof uses entropy-def, rho-cond-def, rho-def, ruzsa-symm, which the paper does not cite for this step
+WARNING link             [rho-init] Step has no Lean code and cites no Mathlib result
+WARNING graph-diff       [rho-invariant] The paper says this step uses kl-div-inj, but its Lean proof does not
+WARNING graph-diff       [rho-subgroup] The Lean proof uses Gibbs, entropy-def, kl-div, rhominus-def, rhoplus-def, uniform-def, uniform-entropy, which the paper does not cite for this step
+WARNING graph-diff       [rho-sums] The Lean proof uses Gibbs, entropy-def, independent-exist, kl-div, kl-div-copy, rho-def, rhominus-def, rhoplus-def, uniform-def, which the paper does not cite for this step
+WARNING graph-diff       [rho-sums-sym] The Lean proof uses entropy-def, rho-def, ruz-indep, which the paper does not cite for this step
+WARNING graph-diff       [rhominus-def] The Lean proof uses kl-div, which the paper does not cite for this step
+WARNING link             [rhominus-nonneg] Step has no Lean code and cites no Mathlib result
+WARNING graph-diff       [rhominus-subgroup] The paper says this step uses log-sum, but its Lean proof does not
+WARNING graph-diff       [rhominus-subgroup] The Lean proof uses uniform-def, which the paper does not cite for this step
+WARNING graph-diff       [rhoplus-def] The Lean proof uses entropy-def, which the paper does not cite for this step
+WARNING graph-diff       [rhoplus-subgroup] The Lean proof uses entropy-def, rhominus-def, uniform-def, uniform-entropy, which the paper does not cite for this step
+WARNING graph-diff       [ruz-copy] The paper says this step uses ruz-dist-def, but its Lean proof does not
+WARNING graph-diff       [ruz-copy] The Lean proof uses entropy-def, which the paper does not cite for this step
+WARNING graph-diff       [ruz-dist-def] The paper says this step uses independent-exist, but its Lean proof does not
+WARNING graph-diff       [ruz-indep] The paper says this step uses copy-ent, relabeled-entropy, but its Lean proof does not
+WARNING graph-diff       [ruz-indep] The Lean proof uses entropy-def, which the paper does not cite for this step
+WARNING graph-diff       [ruzsa-diff] The paper says this step uses neg-ent, ruz-dist-def, but its Lean proof does not
+WARNING graph-diff       [ruzsa-diff] The Lean proof uses copy-ent, entropy-def, independent-exist, ruz-copy, ruz-indep, which the paper does not cite for this step
+WARNING graph-diff       [ruzsa-growth] The paper says this step uses neg-ent, ruz-dist-def, but its Lean proof does not
+WARNING graph-diff       [ruzsa-growth] The Lean proof uses entropy-def, ruz-indep, which the paper does not cite for this step
+WARNING graph-diff       [ruzsa-nonneg] The Lean proof uses entropy-def, which the paper does not cite for this step
+WARNING graph-diff       [ruzsa-symm] The Lean proof uses entropy-def, which the paper does not cite for this step
+WARNING graph-diff       [ruzsa-triangle] The Lean proof uses entropy-def, which the paper does not cite for this step
+WARNING graph-diff       [ruzsa-triangle-improved] The paper says this step uses subadditive, but its Lean proof does not
+WARNING graph-diff       [ruzsa-triangle-improved] The Lean proof uses data-process-single, entropy-comm, entropy-def, mutual-nonneg, neg-ent, which the paper does not cite for this step
+WARNING graph-diff       [second-estimate] The paper says this step uses distance-lower, but its Lean proof does not
+WARNING graph-diff       [second-estimate] The Lean proof uses cond-dist-def, cond-distance-lower, conditional-mutual-def, copy-ent, dist-sums, entropy-def, ruz-copy, ruzsa-symm, tau-min-def, which the paper does not cite for this step
+WARNING graph-diff       [second-estimate-aux] The Lean proof uses conditional-mutual-def, copy-ent, entropy-def, ruz-copy, tau-min-def, which the paper does not cite for this step
+WARNING graph-diff       [second-useful] The Lean proof uses entropy-def, which the paper does not cite for this step
+WARNING graph-diff       [shear-ent] The paper says this step uses chain-rule, relabeled-entropy-cond, but its Lean proof does not
+WARNING graph-diff       [shear-ent] The Lean proof uses conditional-entropy-def, entropy-def, relabeled-entropy, which the paper does not cite for this step
+WARNING graph-diff       [sign-flip] The Lean proof uses cond-trial-ent, conditional-independent-def, copy-ent, entropy-def, which the paper does not cite for this step
+WARNING graph-diff       [single-fibres] The Lean proof uses cond-dist-def, entropy-def, uniform-def, which the paper does not cite for this step
+WARNING graph-diff       [subadditive] The paper says this step uses alternative-mutual, but its Lean proof does not
+WARNING graph-diff       [subadditive] The Lean proof uses entropy-def, which the paper does not cite for this step
+WARNING graph-diff       [submodularity] The paper says this step uses cond-reduce, but its Lean proof does not
+WARNING graph-diff       [submodularity] The Lean proof uses chain-rule, conditional-entropy-def, entropy-def, relabeled-entropy, which the paper does not cite for this step
+WARNING graph-diff       [sum-dilate-I] The Lean proof uses copy-ent, entropy-def, which the paper does not cite for this step
+WARNING graph-diff       [sum-dilate-II] The Lean proof uses copy-ent, entropy-def, independent-exist, neg-ent, ruz-copy, ruzsa-triangle-improved, which the paper does not cite for this step
+WARNING graph-diff       [sumset-lower] The Lean proof uses entropy-def, information-def, which the paper does not cite for this step
+WARNING graph-diff       [sumset-lower-gen] The paper says this step uses neg-ent, but its Lean proof does not
+WARNING graph-diff       [sumset-lower-gen] The Lean proof uses conditional-entropy-def, entropy-def, information-def, which the paper does not cite for this step
+WARNING graph-diff       [sumset-lower-gen-cond] The paper says this step uses sumset-lower-gen, but its Lean proof does not
+WARNING graph-diff       [sumset-lower-gen-cond] The Lean proof uses conditional-entropy-def, entropy-comm, entropy-def, which the paper does not cite for this step
+WARNING link             [sym-group] Declaration 'symmGroup' is linked from two steps ('sym-group-def' and 'sym-group')
+WARNING graph-diff       [sym-group] The paper says this step uses sym-group-def, but its Lean proof does not
+WARNING graph-diff       [sym-zero] The Lean proof uses entropy-def, which the paper does not cite for this step
+WARNING graph-diff       [symm-lemma] The Lean proof uses conditional-entropy-def, conditional-mutual-def, entropy-def, which the paper does not cite for this step
+WARNING graph-diff       [tau-copy] The paper says this step uses copy-ent, but its Lean proof does not
+WARNING graph-diff       [tau-copy] The Lean proof uses entropy-def, ruz-copy, which the paper does not cite for this step
+WARNING graph-diff       [tau-def] The paper says this step uses ruz-dist-def, but its Lean proof does not
+WARNING graph-diff       [tau-def] The Lean proof uses entropy-def, which the paper does not cite for this step
+WARNING graph-diff       [tau-def-multi] The Lean proof uses entropy-def, which the paper does not cite for this step
+WARNING graph-diff       [tau-min] The Lean proof uses entropy-def, tau-def, which the paper does not cite for this step
+WARNING graph-diff       [tau-min-exist-multi] The Lean proof uses entropy-def, eta-def-multi, multidist-copy, multidist-def, ruz-copy, ruzsa-symm, tau-min-multi, which the paper does not cite for this step
+WARNING graph-diff       [tau-min-multi] The Lean proof uses eta-def-multi, which the paper does not cite for this step
+WARNING graph-diff       [tau-ref] The Lean proof uses entropy-def, eta-def-multi, multidist-def, ruzsa-nonneg, tau-def-multi, which the paper does not cite for this step
+WARNING graph-diff       [torsion-dist-shrinking] The Lean proof uses entropy-def, which the paper does not cite for this step
+WARNING graph-diff       [torsion-free-doubling] The Lean proof uses add-entropy, copy-ent, entropy-def, independent-exist, relabeled-entropy, ruz-copy, ruz-indep, ruzsa-symm, subadditive, which the paper does not cite for this step
+WARNING graph-diff       [total-dist] The Lean proof uses cond-dist-alt, cond-dist-def, conditional-entropy-def, conditional-mutual-def, copy-ent, entropy-def, relabeled-entropy, ruz-copy, tau-min-def, which the paper does not cite for this step
+WARNING graph-diff       [uniform-entropy] The paper says this step uses concave, but its Lean proof does not
+WARNING graph-diff       [uniform-entropy] The Lean proof uses uniform-def, which the paper does not cite for this step
+WARNING link             [uniform-entropy-II] Declaration 'ProbabilityTheory.IsUniform.entropy_eq' is linked from two steps ('uniform-entropy' and 'uniform-entropy-II')
+WARNING link             [uvw-s] Declaration 'I₃_eq' is linked from two steps ('symm-lemma' and 'uvw-s')
+WARNING graph-diff       [uvw-s] The paper says this step uses symm-lemma, but its Lean proof does not
+WARNING graph-diff       [uvw-s] The Lean proof uses chain-rule, conditional-entropy-def, conditional-mutual-alt, copy-ent, entropy-comm, entropy-def, tau-min-def, which the paper does not cite for this step
+WARNING graph-diff       [vanish-entropy] The Lean proof uses entropy-def, which the paper does not cite for this step
+WARNING graph-diff       [weak-pfr-asymm] The Lean proof uses bound-conc, copy-ent, data-process-single, entropy-def, independent-exist, relabeled-entropy, ruz-copy, ruz-dist-def, ruz-indep, ruzsa-nonneg, ruzsa-symm, subadditive, unif-exist, uniform-def, which the paper does not cite for this step
+WARNING graph-diff       [weak-pfr-int-sumset] The Lean proof uses dimension-def, which the paper does not cite for this step
+WARNING graph-diff       [xi-z2-w-dist] The Lean proof uses alternative-mutual, copy-ent, entropy-def, eta-def-multi, information-def, multidist-def, multidist-nonneg, ruz-copy, which the paper does not cite for this step
+WARNING graph-diff       [zero-large] The paper says this step uses relabeled-entropy-cond, but its Lean proof does not
+WARNING graph-diff       [zero-large] The Lean proof uses conditional-entropy-def, copy-ent, entropy-def, information-def, shear-ent, which the paper does not cite for this step
+
+0 error(s), 228 warning(s), 219 step(s)
+Attention ranking (rank-v1), highest first:
+
+   82  Definition 6.1           not-formalized  not formalized; 41 dependent steps; 4 steps from the main theorem
+   72  Lemma 6.18 (Bound on conditional mutual informations) lean-checked    paper and Lean dependencies differ; 17 dependent steps; 4 steps from the main theorem; long Lean proof (58 lines)
+   71  Lemma 2.3 (Jensen bound) lean-checked    paper and Lean dependencies differ; 15 dependent steps; 2 steps from the main theorem
+   71  Definition 3.8 (Ruzsa distance) lean-checked    paper and Lean dependencies differ; 105 dependent steps; 2 steps from the main theorem
+   71  Lemma 3.13 (Distance controls entropy difference) lean-checked    paper and Lean dependencies differ; 25 dependent steps; 2 steps from the main theorem
+   70  Definition 13.8 (Conditional Kullback--Leibler divergence) not-formalized  not formalized; 16 dependent steps
+   70  Lemma 3.20 (Alternate form of distance) lean-checked    paper and Lean dependencies differ; 59 dependent steps; 7 steps from the main theorem; long Lean proof (215 lines)
+   70  Lemma 3.23 (Balog-Szemer\'edi-Gowers) lean-checked    paper and Lean dependencies differ; 37 dependent steps; 6 steps from the main theorem; long Lean proof (123 lines)
+   70  Lemma 6.13 (Entropy bound on quadruple sum) lean-checked    paper and Lean dependencies differ; 22 dependent steps; 5 steps from the main theorem; long Lean proof (60 lines)
+   70  Definition 12.38 (Additional random variables) not-formalized  not formalized; 10 dependent steps
+   70  Lemma 4.3 (Zero Ruzsa distance implies large symmetry group) lean-checked    paper and Lean dependencies differ; 28 dependent steps; 6 steps from the main theorem; long Lean proof (51 lines)
+   69  Corollary 4.6 (General 100\% inverse theorem) lean-checked    paper and Lean dependencies differ; 18 dependent steps; 3 steps from the main theorem
+   69  Lemma 3.1 (Negation preserves entropy) lean-checked    paper and Lean dependencies differ; 49 dependent steps; 3 steps from the main theorem
+   69  Lemma 3.18 (Ruzsa triangle inequality) lean-checked    paper and Lean dependencies differ; 29 dependent steps; 3 steps from the main theorem
+   69  Corollary 3.5 (Independent lower bound on sumset) lean-checked    paper and Lean dependencies differ; 41 dependent steps; 3 steps from the main theorem
+   69  Proposition 6.5 ($\tau$ has minimum) lean-checked    paper and Lean dependencies differ; 34 dependent steps; 3 steps from the main theorem
+   67  Lemma 4.5 (Symmetric 100\% inverse theorem) lean-checked    paper and Lean dependencies differ; 19 dependent steps; 4 steps from the main theorem
+   67  Lemma 2.2 (Entropy and relabeling) lean-checked    paper and Lean dependencies differ; 123 dependent steps; 4 steps from the main theorem
+   67  Lemma 3.10 (Copy preserves Ruzsa distance) lean-checked    paper and Lean dependencies differ; 77 dependent steps; 4 steps from the main theorem
+   67  Lemma 3.11 (Ruzsa distance in independent case) lean-checked    paper and Lean dependencies differ; 88 dependent steps; 4 steps from the main theorem
+   67  Lemma 3.15 (Distance nonnegative) lean-checked    paper and Lean dependencies differ; 21 dependent steps; 4 steps from the main theorem
+   67  Lemma 3.17 (Improved Ruzsa triangle inequality) lean-checked    paper and Lean dependencies differ; 33 dependent steps; 4 steps from the main theorem
+   67  Lemma 3.3 (Lower bound of sumset) lean-checked    paper and Lean dependencies differ; 43 dependent steps; 4 steps from the main theorem
+   67  Lemma 6.3 ($\tau$ depends only on distribution) lean-checked    paper and Lean dependencies differ; 35 dependent steps; 4 steps from the main theorem
+   67  Lemma 2.23 (Vanishing of mutual information) lean-checked    paper and Lean dependencies differ; 100 dependent steps; 4 steps from the main theorem

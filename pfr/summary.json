@@ -1,0 +1,109 @@
+{
+  "root_module": "PFR",
+  "lean_version": "4.37.0-rc2",
+  "declarations": 1307,
+  "by_kind": {
+    "constructor": 12,
+    "definition": 192,
+    "inductive": 10,
+    "opaque": 2,
+    "recursor": 10,
+    "theorem": 1081
+  },
+  "source_lines": 17369,
+  "axioms_used": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+  ],
+  "uses_sorry": [],
+  "unusual_axioms": {},
+  "longest": [
+    {
+      "name": "mutual_information_le",
+      "lines": 209,
+      "file": "PFR.BoundingMutual"
+    },
+    {
+      "name": "ProbabilityTheory.measureMutualInfo_nonneg_aux",
+      "lines": 195,
+      "file": "PFR.ForMathlib.Entropy.Measure"
+    },
+    {
+      "name": "rdist_of_neg_le",
+      "lines": 177,
+      "file": "PFR.MoreRuzsaDist"
+    },
+    {
+      "name": "weak_PFR_asymm_prelim",
+      "lines": 158,
+      "file": "PFR.WeakPFR"
+    },
+    {
+      "name": "single_fibres",
+      "lines": 152,
+      "file": "PFR.WeakPFR"
+    },
+    {
+      "name": "cor_multiDist_chainRule",
+      "lines": 151,
+      "file": "PFR.MoreRuzsaDist"
+    },
+    {
+      "name": "cond_multiDist_chainRule",
+      "lines": 148,
+      "file": "PFR.MoreRuzsaDist"
+    },
+    {
+      "name": "approx_hom_pfr",
+      "lines": 147,
+      "file": "PFR.ApproxHomPFR"
+    },
+    {
+      "name": "ProbabilityTheory.condIndep_copies",
+      "lines": 144,
+      "file": "PFR.ForMathlib.ConditionalIndependence"
+    },
+    {
+      "name": "ent_bsg",
+      "lines": 123,
+      "file": "PFR.ForMathlib.Entropy.RuzsaDist"
+    },
+    {
+      "name": "gen_ineq_aux2",
+      "lines": 118,
+      "file": "PFR.ImprovedPFR"
+    },
+    {
+      "name": "torsion_free_doubling",
+      "lines": 118,
+      "file": "PFR.WeakPFR"
+    },
+    {
+      "name": "torsion_PFR_conjecture_aux",
+      "lines": 115,
+      "file": "PFR.TorsionEndgame"
+    },
+    {
+      "name": "weak_PFR_asymm",
+      "lines": 113,
+      "file": "PFR.WeakPFR"
+    },
+    {
+      "name": "PFR_conjecture_aux",
+      "lines": 106,
+      "file": "PFR.Main"
+    }
+  ],
+  "main": {
+    "names": [
+      "PFR_conjecture"
+    ],
+    "missing": [],
+    "depends_on": 412,
+    "share_of_project": 0.315,
+    "not_needed": 895,
+    "uses_sorry": [],
+    "unusual_axioms": {}
+  }
+}

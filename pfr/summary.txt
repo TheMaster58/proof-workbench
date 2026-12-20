@@ -1,0 +1,25 @@
+Project PFR (Lean 4.37.0-rc2)
+  declarations: 1307  constructor 12, definition 192, inductive 10, opaque 2, recursor 10, theorem 1081
+  source lines in declarations: 17369
+  axioms used anywhere: Classical.choice, Quot.sound, propext
+  declarations relying on sorry: 0
+  declarations with non-standard axioms: 0
+Main result: PFR_conjecture
+  depends on 412 project declarations (32% of the project; 895 are not needed for it)
+  relies on sorry: 0; non-standard axioms: 0
+Longest declarations:
+     209  mutual_information_le  (PFR.BoundingMutual)
+     195  ProbabilityTheory.measureMutualInfo_nonneg_aux  (PFR.ForMathlib.Entropy.Measure)
+     177  rdist_of_neg_le  (PFR.MoreRuzsaDist)
+     158  weak_PFR_asymm_prelim  (PFR.WeakPFR)
+     152  single_fibres  (PFR.WeakPFR)
+     151  cor_multiDist_chainRule  (PFR.MoreRuzsaDist)
+     148  cond_multiDist_chainRule  (PFR.MoreRuzsaDist)
+     147  approx_hom_pfr  (PFR.ApproxHomPFR)
+     144  ProbabilityTheory.condIndep_copies  (PFR.ForMathlib.ConditionalIndependence)
+     123  ent_bsg  (PFR.ForMathlib.Entropy.RuzsaDist)
+     118  gen_ineq_aux2  (PFR.ImprovedPFR)
+     118  torsion_free_doubling  (PFR.WeakPFR)
+     115  torsion_PFR_conjecture_aux  (PFR.TorsionEndgame)
+     113  weak_PFR_asymm  (PFR.WeakPFR)
+     106  PFR_conjecture_aux  (PFR.Main)

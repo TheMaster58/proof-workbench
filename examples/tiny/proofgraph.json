@@ -2,7 +2,7 @@
   "format": "pwb-proofgraph",
   "version": 1,
   "main": "thm-main",
-  "ranking_rules": "rank-v1",
+  "ranking_rules": "rank-v2",
   "nodes": [
     {
       "id": "lem-factor",

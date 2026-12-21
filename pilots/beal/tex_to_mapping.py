@@ -2,6 +2,13 @@
 
 This is a starting point for the human tree-building task, not a finished mapping:
 it only sees what the source states explicitly (environments, labels, \\ref in proofs).
+It also records two things a person has to follow up:
+
+- \\cite in a proof: the proof rests on a result in another paper or release. These
+  become external uses (`external` and `external_uses` in the mapping).
+- a result with no proof environment of its own: its proof is in the running text, or
+  omitted, so the refs the parser found may not be all it uses. These get the flag
+  `no-proof-environment`, which pwb reports as a tree-building task.
 Lean links are added separately, by hand, and must be confirmed by a reviewer.
 
 Usage: python tex_to_mapping.py main.tex > draft.yaml
@@ -31,6 +38,9 @@ TOKEN = re.compile(
     r"|\\begin\{proof\}"
 )
 REF = re.compile(r"\\(?:[cC]ref|ref|autoref|eqref)\{([^}]*)\}")
+CITE = re.compile(r"\\cite[tp]?\*?(?:\[([^\]]*)\])?\{([^}]*)\}")
+# Results that are expected to have a proof (definitions are not).
+NEEDS_PROOF = {"theorem", "proposition", "lemma", "corollary", "claim", "mainthm"}
 LABEL = re.compile(r"\\label\{([^}]*)\}")
 
 
@@ -42,6 +52,8 @@ class Result:
     label: str | None
     body: str
     uses: list[str] = field(default_factory=list)
+    cites: list[tuple[str, str]] = field(default_factory=list)  # (bib key, locator) cited in its proof
+    has_proof: bool = False  # a proof environment belongs to it
 
 
 def _strip_comments(tex: str) -> str:
@@ -69,6 +81,18 @@ def _refs(text: str) -> list[str]:
             label = label.strip()
             if label and label not in out:
                 out.append(label)
+    return out
+
+
+def _cites(text: str) -> list[tuple[str, str]]:
+    """(key, locator) for each \\cite[locator]{key1,key2} in text, in order, without repeats."""
+    out: list[tuple[str, str]] = []
+    for locator, keys in CITE.findall(text):
+        loc = " ".join(locator.replace("~", " ").replace("--", "–").split())
+        for key in keys.split(","):
+            key = key.strip()
+            if key and (key, loc) not in out:
+                out.append((key, loc))
     return out
 
 
@@ -118,13 +142,23 @@ def parse(tex: str) -> list[Result]:
         arg, body_start = _optional_arg(tex, m.end())
         end = tex.find("\\end{proof}", body_start)
         target = last
+        named = False
         for ref in _refs(arg):
             if ref in by_label:
                 target = by_label[ref]
+                named = True
         if target is not None:
-            for ref in _refs(tex[body_start:end]):
+            proof = tex[body_start:end]
+            for ref in _refs(proof):
                 if ref != target.label and ref not in target.uses:
                     target.uses.append(ref)
+            for cite in _cites(proof):
+                if cite not in target.cites:
+                    target.cites.append(cite)
+            # A titled proof that names no result ("Deduction of ...") is an argument of its
+            # own, not the proof of the result before it.
+            if named or not arg.strip():
+                target.has_proof = True
         pos = end + len("\\end{proof}")
     return results
 
@@ -173,6 +207,68 @@ def extract_macros(tex: str) -> dict[str, str]:
         else:
             macros[name[0]] = body[0]
     return macros
+
+
+def needs_proof_review(r: Result) -> bool:
+    """A result that should have a proof but has no proof environment of its own."""
+    return r.env in NEEDS_PROOF and not r.has_proof
+
+
+BIBITEM = re.compile(r"\\bibitem(?:\[[^\]]*\])?\{([^}]*)\}")
+EMPH = re.compile(r"\\(?:emph|textit)\{")
+HREF = re.compile(r"\\href\{([^}]*)\}")
+
+
+def parse_bibliography(tex: str) -> dict[str, dict[str, str]]:
+    """Bibliography entries: key -> {"title", "url"} where the entry has them.
+
+    The title is the first \\emph{...} of the entry, the url its first \\href. Entries
+    without an \\emph title keep their key as the title.
+    """
+    tex = _strip_comments(tex)
+    out: dict[str, dict[str, str]] = {}
+    items = list(BIBITEM.finditer(tex))
+    for i, m in enumerate(items):
+        end = items[i + 1].start() if i + 1 < len(items) else tex.find("\\end{thebibliography}", m.end())
+        entry = tex[m.end() : end if end >= 0 else len(tex)]
+        info: dict[str, str] = {}
+        em = EMPH.search(entry)
+        if em:
+            title = _braced(entry, em.end() - 1)
+            if title:
+                info["title"] = " ".join(title[0].replace("--", "–").replace("~", " ").split())
+        url = HREF.search(entry)
+        if url:
+            info["url"] = re.sub(r"\\([#%&_])", r"\1", url.group(1))
+        out[m.group(1).strip()] = info
+    return out
+
+
+def external_id(key: str, locator: str) -> str:
+    """Mapping id for a cited result: the bib key, plus the locator when there is one."""
+    slug = re.sub(r"[^A-Za-z0-9.]+", "-", locator).strip("-")
+    return f"{key}-{slug}" if slug else key
+
+
+def external_uses(results: list[Result], bib: dict[str, dict[str, str]]) -> tuple[list[dict], dict[str, list[str]]]:
+    """The mapping's `external` list and, per step id (node_id), the external ids its proof cites."""
+    entries: dict[str, dict] = {}
+    per_label: dict[str, list[str]] = {}
+    for r in results:
+        for key, loc in r.cites:
+            eid = external_id(key, loc)
+            if eid not in entries:
+                info = bib.get(key, {})
+                entry = {"id": eid, "title": info.get("title", key)}
+                if loc:
+                    entry["result"] = loc
+                if "url" in info:
+                    entry["url"] = info["url"]
+                entries[eid] = entry
+            ids = per_label.setdefault(node_id(r), [])
+            if eid not in ids:
+                ids.append(eid)
+    return list(entries.values()), per_label
 
 
 def node_id(r: Result) -> str:

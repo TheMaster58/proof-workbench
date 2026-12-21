@@ -63,6 +63,13 @@
     "main": {
       "type": "string"
     },
+    "external": {
+      "type": "array",
+      "description": "Results outside this proof that steps rest on, copied from the mapping",
+      "items": {
+        "$ref": "#/$defs/external"
+      }
+    },
     "ranking_rules": {
       "type": "string",
       "description": "Version of the ranking rules used, e.g. rank-v1"
@@ -113,6 +120,13 @@
           "items": {
             "type": "string"
           }
+        },
+        "external_uses": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "Ids of external results this step's proof cites"
         },
         "lean": {
           "type": "array",
@@ -212,7 +226,8 @@
             "axioms",
             "sorry",
             "main-statement",
-            "structure"
+            "structure",
+            "external"
           ]
         },
         "severity": {
@@ -230,6 +245,32 @@
         },
         "details": {
           "type": "object"
+        }
+      }
+    },
+    "external": {
+      "type": "object",
+      "required": [
+        "id",
+        "title"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^[^\\s#/?]+$",
+          "description": "Id that steps put in external_uses; must not clash with a step id"
+        },
+        "title": {
+          "type": "string",
+          "description": "Title of the paper or release, e.g. Vojta's conjecture and strong Bombieri–Lang"
+        },
+        "result": {
+          "type": "string",
+          "description": "Which result in it, as the citing proof names it, e.g. Theorem A"
+        },
+        "url": {
+          "type": "string"
         }
       }
     }

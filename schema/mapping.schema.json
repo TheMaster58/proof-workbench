@@ -45,6 +45,13 @@
       "type": "string",
       "description": "Pinned reference statement of the main theorem, compared with the Lean statement"
     },
+    "external": {
+      "type": "array",
+      "description": "Results outside this proof (another release, a cited paper) that steps rest on. Nothing about them is checked here: each is a claim a reviewer must follow to its source.",
+      "items": {
+        "$ref": "#/$defs/external"
+      }
+    },
     "nodes": {
       "type": "array",
       "items": {
@@ -107,6 +114,50 @@
           },
           "default": [],
           "description": "Existing Mathlib results this step cites instead"
+        },
+        "external_uses": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "default": [],
+          "description": "Ids from the top-level external list that this step's proof cites"
+        },
+        "flags": {
+          "type": "array",
+          "items": {
+            "enum": [
+              "no-proof-environment"
+            ]
+          },
+          "default": [],
+          "description": "Things a parser saw that a person has to follow up. no-proof-environment: the paper gives this result no proof environment of its own (its proof is in the running text, elsewhere, or omitted), so its uses may be incomplete."
+        }
+      }
+    },
+    "external": {
+      "type": "object",
+      "required": [
+        "id",
+        "title"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^[^\\s#/?]+$",
+          "description": "Id that steps put in external_uses; must not clash with a step id"
+        },
+        "title": {
+          "type": "string",
+          "description": "Title of the paper or release, e.g. Vojta's conjecture and strong Bombieri–Lang"
+        },
+        "result": {
+          "type": "string",
+          "description": "Which result in it, as the citing proof names it, e.g. Theorem A"
+        },
+        "url": {
+          "type": "string"
         }
       }
     }

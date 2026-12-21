@@ -43,6 +43,7 @@ class Context:
     owner: dict[str, str]                      # declaration name -> node id that links it
     main: str
     main_statement: str | None = None
+    external: dict[str, dict[str, Any]] = field(default_factory=dict)  # external id -> entry
 
 
 def structure_check(ctx: Context) -> list[Finding]:
@@ -55,6 +56,12 @@ def structure_check(ctx: Context) -> list[Finding]:
                 findings.append(Finding("structure", "error", f"Uses unknown step '{used}'", nid))
             elif used == nid:
                 findings.append(Finding("structure", "error", "Step uses itself", nid))
+        for ext in ctx.nodes[nid]["external_uses"]:
+            if ext not in ctx.external:
+                findings.append(Finding("structure", "error", f"Uses unknown external result '{ext}'", nid))
+    for eid in ctx.external:
+        if eid in ctx.nodes:
+            findings.append(Finding("structure", "error", f"External result '{eid}' has the same id as a step", eid))
     cycle = _find_cycle(ctx)
     if cycle:
         findings.append(Finding("structure", "error", "Circular dependency: " + " -> ".join(cycle), cycle[0]))
@@ -116,22 +123,27 @@ def link_check(ctx: Context) -> list[Finding]:
     return findings
 
 
-def lean_dependencies(ctx: Context, nid: str) -> tuple[set[str], set[str]]:
+def lean_dependencies(ctx: Context, nid: str, proof_only: bool = False) -> tuple[set[str], set[str]]:
     """Paper steps (and external names) that the Lean code of step `nid` actually uses.
 
     Walks the project's declarations from the step's own declarations. A
     declaration linked to another step counts as a use of that step and is not
     walked further; unlinked project declarations are helpers and are walked
     through; names outside the export (Mathlib, core) are collected as external.
+
+    With `proof_only`, the walk starts from the proofs (bodies) of the step's own
+    declarations and skips what their statements mention: a paper's "uses" list the
+    results a proof relies on, not every notion its statement is written in.
+    Helpers met on the way are still walked through in full.
     """
     start = [n for n in ctx.nodes[nid]["lean"] if n in ctx.decls]
     seen: set[str] = set(start)
-    queue = deque(start)
     used_steps: set[str] = set()
     external: set[str] = set()
-    while queue:
-        decl = ctx.decls[queue.popleft()]
-        for dep in list(decl["type_deps"]) + list(decl["value_deps"]):
+    queue: deque[str] = deque()
+
+    def visit(deps: list[str]) -> None:
+        for dep in deps:
             if dep in seen:
                 continue
             seen.add(dep)
@@ -142,29 +154,65 @@ def lean_dependencies(ctx: Context, nid: str) -> tuple[set[str], set[str]]:
                 queue.append(dep)
             else:
                 external.add(dep)
+
+    for name in start:
+        decl = ctx.decls[name]
+        visit(list(decl["value_deps"]) if proof_only else list(decl["type_deps"]) + list(decl["value_deps"]))
+    while queue:
+        decl = ctx.decls[queue.popleft()]
+        visit(list(decl["type_deps"]) + list(decl["value_deps"]))
     return used_steps, external
 
 
+# Declaration kinds that introduce a notion rather than prove a fact.
+DEFINITION_KINDS = frozenset({"definition", "opaque", "inductive"})
+
+
+def is_definition_step(ctx: Context, nid: str) -> bool:
+    """A step that defines something: marked as a definition in the mapping, or every
+    Lean declaration it links is a definition, structure or other non-theorem."""
+    node = ctx.nodes[nid]
+    if node["kind"] == "definition":
+        return True
+    linked = [ctx.decls[n] for n in node["lean"] if n in ctx.decls]
+    return bool(linked) and len(linked) == len(node["lean"]) and all(d["kind"] in DEFINITION_KINDS for d in linked)
+
+
 def graph_diff(ctx: Context) -> list[Finding]:
-    """Compare the paper's 'uses' links with the dependencies the Lean code really has."""
+    """Compare the paper's 'uses' links with the dependencies the Lean proof really has.
+
+    What the Lean proof uses beyond the paper's citations is read from the proofs only, not
+    from what the statements are written in. Only differences between results (theorems, lemmas, ...) are warnings. A paper lists
+    the results a proof uses; Lean also depends on every definition its statements are
+    written in. Differences that only involve definition steps are reported once per
+    step at info level, so they stay visible without drowning the real disagreements.
+    """
     findings: list[Finding] = []
     for nid in ctx.order:
         node = ctx.nodes[nid]
         if not node["lean"] or any(n not in ctx.decls for n in node["lean"]):
             continue  # nothing reliable to compare
-        lean_steps, external = lean_dependencies(ctx, nid)
+        # A step the paper cites agrees with Lean if Lean mentions it anywhere (statement or
+        # proof); a step Lean uses but the paper does not cite counts only if the proof uses it.
+        all_steps, external = lean_dependencies(ctx, nid)
+        proof_steps, _ = lean_dependencies(ctx, nid, proof_only=True)
         paper_uses = {u for u in node["uses"] if u in ctx.nodes}
 
-        paper_only = []
+        paper_missing = []
         for used in sorted(paper_uses):
             target = ctx.nodes[used]
             if target["lean"]:
-                if used not in lean_steps:
-                    paper_only.append(used)
+                if used not in all_steps:
+                    paper_missing.append(used)
             elif target["mathlib"]:
                 if not external.intersection(target["mathlib"]):
-                    paper_only.append(used)
-        lean_only = sorted(lean_steps - paper_uses)
+                    paper_missing.append(used)
+        lean_extra = sorted(proof_steps - paper_uses)
+
+        paper_only = [u for u in paper_missing if not is_definition_step(ctx, u)]
+        lean_only = [u for u in lean_extra if not is_definition_step(ctx, u)]
+        paper_only_defs = [u for u in paper_missing if is_definition_step(ctx, u)]
+        lean_only_defs = [u for u in lean_extra if is_definition_step(ctx, u)]
 
         if paper_only:
             findings.append(
@@ -184,6 +232,24 @@ def graph_diff(ctx: Context) -> list[Finding]:
                     "The Lean proof uses " + ", ".join(lean_only) + ", which the paper does not cite for this step",
                     nid,
                     {"lean_only": lean_only},
+                )
+            )
+        if paper_only_defs or lean_only_defs:
+            parts = []
+            details: dict[str, Any] = {}
+            if lean_only_defs:
+                parts.append("the Lean proof also uses " + ", ".join(lean_only_defs))
+                details["lean_only_definitions"] = lean_only_defs
+            if paper_only_defs:
+                parts.append("the paper also cites " + ", ".join(paper_only_defs))
+                details["paper_only_definitions"] = paper_only_defs
+            findings.append(
+                Finding(
+                    "graph-diff",
+                    "info",
+                    "Paper and Lean differ only in definitions here: " + "; ".join(parts),
+                    nid,
+                    details,
                 )
             )
     return findings
@@ -293,6 +359,56 @@ def statement_definitions_check(ctx: Context) -> list[Finding]:
     ]
 
 
+def external_check(ctx: Context) -> list[Finding]:
+    """Steps whose proofs rest on results outside this proof (another release, a cited paper).
+
+    Nothing about an external result can be checked here, so each such step is listed
+    for a reviewer, who has to confirm the cited result exists and says what is used.
+    """
+    findings: list[Finding] = []
+    for nid in ctx.order:
+        ids = [e for e in ctx.nodes[nid]["external_uses"] if e in ctx.external]
+        if not ids:
+            continue
+        names = []
+        for eid in ids:
+            entry = ctx.external[eid]
+            names.append(entry["title"] + (f" ({entry['result']})" if entry.get("result") else ""))
+        findings.append(
+            Finding(
+                "external",
+                "info",
+                "This step's proof rests on results outside this proof: " + "; ".join(names)
+                + ". Confirm each says what the proof uses.",
+                nid,
+                {"external": ids},
+            )
+        )
+    return findings
+
+
+def proof_environment_check(ctx: Context) -> list[Finding]:
+    """Results the paper gives no proof environment of their own (flag no-proof-environment).
+
+    Their proof is in the running text, in another paper, or omitted, so a parser that
+    reads proof environments cannot see what they use. Finding the argument and
+    completing the step's uses is a tree-building task for a person.
+    """
+    return [
+        Finding(
+            "structure",
+            "warning",
+            "The paper gives this result no proof environment of its own: its proof is in the running text, "
+            "elsewhere or omitted, so the steps it uses may be missing here. Find the argument and complete "
+            "its uses (tree-building).",
+            nid,
+            {"flag": "no-proof-environment"},
+        )
+        for nid in ctx.order
+        if "no-proof-environment" in ctx.nodes[nid]["flags"]
+    ]
+
+
 ALL_CHECKS = (
     structure_check,
     link_check,
@@ -301,6 +417,8 @@ ALL_CHECKS = (
     sorry_check,
     main_statement_check,
     statement_definitions_check,
+    external_check,
+    proof_environment_check,
 )
 
 

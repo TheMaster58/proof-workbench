@@ -9,7 +9,9 @@ are read from the export. Three groups of steps, as for Beal (../beal/build_mapp
    including the lettered headline results Theorems A to D, with "uses" taken from the
    references in each proof. Fixes the parser cannot make are listed below.
 2. Lean steps (lean-*): the project declarations that the comparator theorems' proofs
-   call directly. They have no counterpart in the paper's numbering.
+   call directly. They have no counterpart in the paper's numbering. Fields of a
+   structure are folded into one step for the structure (pwb.structures), linked to
+   the structure and all its fields.
 3. Comparator steps (cmp-*): the statements OpenAI submits to the comparator
    (ComparatorChallenges/ClassicalABC.lean and EffectiveABC.lean).
 
@@ -29,10 +31,12 @@ import yaml
 
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE.parent / "beal"))
-from tex_to_mapping import KEPT, LABEL_NAMES, extract_macros, node_id, parse  # noqa: E402
+from tex_to_mapping import (KEPT, LABEL_NAMES, external_uses, extract_macros,  # noqa: E402
+                            needs_proof_review, node_id, parse, parse_bibliography)
 
 from pwb.build import make_context  # noqa: E402
 from pwb.checks import lean_dependencies  # noqa: E402
+from pwb.structures import structure_of, structures  # noqa: E402
 
 PREFIX = "OAI.NumberTheory.ABC."
 
@@ -109,21 +113,28 @@ def docstring(source_root: Path, decl: dict) -> str | None:
     return " ".join(chunk.split("/--", 1)[1].split("-/", 1)[0].split())
 
 
-def lean_steps(decls: dict) -> list[tuple[str, str]]:
-    """Project theorems that the comparator theorems' proofs call directly."""
+def lean_steps(decls: dict) -> list[tuple[str, list[str]]]:
+    """Project theorems that the comparator theorems' proofs call directly.
+
+    A call to a field of a structure counts as a use of the structure: the step is the
+    structure, linked to the structure and every one of its fields.
+    """
     targets = set(CLASSICAL + EFFECTIVE)
+    fields = structures(decls)
     out: list[str] = []
     for t in CLASSICAL + EFFECTIVE:
         for dep in decls[t].get("value_deps", []):
             d = decls.get(dep)
-            if (d is None or dep in targets or dep in out or not dep.startswith(PREFIX)
+            if (d is None or dep in targets or not dep.startswith(PREFIX)
                     or d["kind"] != "theorem" or any(s in dep for s in GENERATED_SUFFIXES)):
                 continue
-            out.append(dep)
-    ids: list[tuple[str, str]] = []
+            dep = structure_of(decls, dep, fields) or dep
+            if dep not in out:
+                out.append(dep)
+    ids: list[tuple[str, list[str]]] = []
     for name in out:
         short = name.removeprefix(PREFIX)
-        ids.append(("lean-" + short.replace(".", "-").replace("_", "-").lower(), name))
+        ids.append(("lean-" + short.replace(".", "-").replace("_", "-").lower(), [name] + fields.get(name, [])))
     return ids
 
 
@@ -135,6 +146,7 @@ def main(tex_path: str, export_path: str, source_root: str) -> None:
             if dropped in r.uses:
                 r.uses.remove(dropped)
     ids = {r.label: node_id(r) for r in results if r.label}
+    external, cited = external_uses(results, parse_bibliography(tex))
     export = json.loads(Path(export_path).read_text(encoding="utf-8"))
     decls = {d["name"]: d for d in export["declarations"]}
     root = Path(source_root)
@@ -151,16 +163,27 @@ def main(tex_path: str, export_path: str, source_root: str) -> None:
         uses = [ids[u] for u in r.uses if u in ids and ids[u] != node["id"]]
         if uses:
             node["uses"] = uses
+        if cited.get(node["id"]):
+            node["external_uses"] = cited[node["id"]]
+        if needs_proof_review(r) and r.label not in set():
+            node["flags"] = ["no-proof-environment"]
         nodes.append(node)
     nodes.extend(EXTRA_PAPER)
 
     steps = lean_steps(decls)
-    for sid, name in steps:
+    for sid, names in steps:
+        name = names[0]
         decl = decls[name]
         doc = docstring(root, decl)
-        text = f"Lean step with no counterpart in the paper's numbering. {doc + ' ' if doc else ''}Lean statement: {decl['statement']}"
-        nodes.append({"id": sid, "label": f"Lean: {name.removeprefix(PREFIX)}",
-                      "kind": "lemma", "text": " ".join(text.split()), "lean": [name]})
+        if len(names) > 1:  # a structure and its fields
+            field_list = ", ".join(n.rsplit(".", 1)[1] for n in names[1:])
+            text = (f"Lean step with no counterpart in the paper's numbering: the structure {name.removeprefix(PREFIX)} "
+                    f"with fields {field_list}. {doc + ' ' if doc else ''}")
+            label = f"Lean: {name.removeprefix(PREFIX)} (structure, {len(names) - 1} fields)"
+        else:
+            text = f"Lean step with no counterpart in the paper's numbering. {doc + ' ' if doc else ''}Lean statement: {decl['statement']}"
+            label = f"Lean: {name.removeprefix(PREFIX)}"
+        nodes.append({"id": sid, "label": label, "kind": "lemma", "text": " ".join(text.split()), "lean": names})
     nodes.extend(COMPARATOR)
 
     mapping = {
@@ -172,6 +195,7 @@ def main(tex_path: str, export_path: str, source_root: str) -> None:
             "macros": extract_macros(tex),
         },
         "main": "cmp-classical",
+        "external": external,
         "nodes": nodes,
     }
 
@@ -188,7 +212,11 @@ def main(tex_path: str, export_path: str, source_root: str) -> None:
         "# DRAFT for review: abc mapping generated by build_mapping.py. Do not treat as verified.\n"
         "# - Paper steps: one per numbered result of the paper (LaTeX source), including Theorems A-D,\n"
         "#   'uses' from the references in each proof, plus the unnumbered classical deduction.\n"
-        "# - Lean steps (lean-*): project theorems the comparator theorems' proofs call directly.\n"
+        "# - external: results in other papers or releases that a proof cites (\\cite); a step's\n"
+        "#   external_uses name them. Each is a claim to follow to its source.\n"
+        "# - flags: no-proof-environment marks results with no proof environment of their own.\n"
+        "# - Lean steps (lean-*): project theorems the comparator theorems' proofs call directly;\n"
+        "#   a structure's fields are folded into one step for the structure.\n"
         "# - No paper step is linked to Lean: no numbered result has the same statement as a Lean\n"
         "#   theorem. Confirming or adding links is the paper-lean-linking review task.\n"
     )

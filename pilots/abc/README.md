@@ -33,11 +33,18 @@ The mapping is built in the run because its Lean steps are read from the export.
   result helps prove, not at something it uses; kept, two of them make circular dependencies.
   Each is explained in `build_mapping.py`.
 - **Lean steps (`lean-*`):** project theorems that the comparator theorems' proofs call directly.
+  Fields of a structure count as one step for the structure, so `Effective.EffectiveBound` is
+  one step linked to the structure and its nine fields, not seven separate steps.
+- **External results:** each `\cite` in a proof becomes an entry under `external`, named from the
+  bibliography, and the step lists it in `external_uses`. Theorem A's proof now points at
+  Theorem A and Appendix A of the Vojta release. pwb reports each such step at info level.
+- **Flags:** a result with no proof environment of its own is flagged `no-proof-environment`
+  (Proposition 4.1, proved in the running text, and Theorem 9.1, imported from another release).
+  pwb reports it as a tree-building warning.
 - **Comparator steps:** `cmp-classical` (ClassicalABC.lean, the main step) and `cmp-effective`
   (EffectiveABC.lean).
 
 No paper step is linked to Lean, because no numbered result has the same statement as a Lean
 theorem. Theorem A states its constant as a tower of height 6, while the Lean theorem
-`explicit_abc_bound` uses `cutoff`, defined in `Effective/Statement.lean`. Theorem A's proof
-also rests on a second release (Vojta's conjecture, cited by `\cite`), which the parser cannot
-see. Linking is the paper-Lean linking review task.
+`explicit_abc_bound` uses `cutoff`, defined in `Effective/Statement.lean`. Linking is the
+paper-Lean linking review task.

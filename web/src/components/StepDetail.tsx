@@ -76,6 +76,18 @@ export function StepDetail({ model, step, onSelect, compact = false }: Props) {
           <h3 id="paper-h">In the paper</h3>
           <div className="paper-text" onClick={onTextClick} dangerouslySetInnerHTML={{ __html: html }} />
           <Relations title="Uses" ids={step.uses} model={model} onSelect={onSelect} empty="Cites no other step." />
+          {(step.external_uses?.length ?? 0) > 0 && (
+            <div className="relations external-uses">
+              <h4>Rests on results outside this proof</h4>
+              <ul>
+                {step.external_uses!.map((id) => {
+                  const ext = model.graph.external?.find((e) => e.id === id);
+                  const name = ext ? `${ext.title}${ext.result ? ` (${ext.result})` : ""}` : id;
+                  return <li key={id}>{ext?.url ? <a href={ext.url} target="_blank" rel="noreferrer">{name}</a> : name}</li>;
+                })}
+              </ul>
+            </div>
+          )}
           <Relations title="Used by" ids={usedBy} model={model} onSelect={onSelect} empty="No other step uses it." />
         </section>
 

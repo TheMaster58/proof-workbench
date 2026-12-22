@@ -14,12 +14,20 @@ export interface LeanEntry {
   axioms?: string[];
 }
 
+export interface External {
+  id: string;
+  title: string;
+  result?: string;
+  url?: string;
+}
+
 export interface Step {
   id: string;
   label?: string;
   kind: string;
   text: string;
   uses: string[];
+  external_uses?: string[];
   lean: LeanEntry[];
   mathlib: string[];
   content_hash: string;
@@ -28,7 +36,7 @@ export interface Step {
 }
 
 export interface Finding {
-  check: "link" | "graph-diff" | "axioms" | "sorry" | "main-statement" | "structure";
+  check: "link" | "graph-diff" | "axioms" | "sorry" | "main-statement" | "structure" | "external";
   severity: Severity;
   node?: string;
   message: string;
@@ -47,6 +55,7 @@ export interface ProofGraph {
   };
   paper?: { title?: string; url?: string; macros?: Record<string, string> };
   main: string;
+  external?: External[];
   ranking_rules: string;
   nodes: Step[];
   findings: Finding[];

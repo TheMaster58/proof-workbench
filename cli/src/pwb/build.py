@@ -86,11 +86,16 @@ def make_context(export: dict[str, Any], mapping: dict[str, Any]) -> checks.Cont
     nodes: dict[str, dict[str, Any]] = {}
     order: list[str] = []
     for raw in mapping["nodes"]:
-        node = {"uses": [], "lean": [], "mathlib": [], **raw}
+        node = {"uses": [], "lean": [], "mathlib": [], "external_uses": [], "flags": [], **raw}
         if node["id"] in nodes:
             raise InputError(f"Mapping defines step '{node['id']}' twice")
         nodes[node["id"]] = node
         order.append(node["id"])
+    external: dict[str, dict[str, Any]] = {}
+    for entry in mapping.get("external", []):
+        if entry["id"] in external:
+            raise InputError(f"Mapping defines external result '{entry['id']}' twice")
+        external[entry["id"]] = entry
     owner: dict[str, str] = {}
     for nid in order:
         for name in nodes[nid]["lean"]:
@@ -102,6 +107,7 @@ def make_context(export: dict[str, Any], mapping: dict[str, Any]) -> checks.Cont
         owner=owner,
         main=mapping["main"],
         main_statement=mapping.get("main_statement"),
+        external=external,
     )
 
 
@@ -190,6 +196,8 @@ def build_proofgraph(
         }
         if "label" in node:
             out["label"] = node["label"]
+        if node["external_uses"]:
+            out["external_uses"] = list(node["external_uses"])
         nodes_out.append(out)
 
     src: dict[str, str] = {}
@@ -206,6 +214,8 @@ def build_proofgraph(
         "nodes": nodes_out,
         "findings": [f.to_json() for f in findings],
     }
+    if mapping.get("external"):
+        graph["external"] = copy.deepcopy(mapping["external"])
     if src:
         graph["source"] = src
     if mapping.get("paper"):

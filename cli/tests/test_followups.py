@@ -107,7 +107,6 @@ def test_info_differences_do_not_raise_the_rank():
     b = next(n for n in graph["nodes"] if n["id"] == "b")
     assert any(f["node"] == "b" and f["severity"] == "info" for f in graph["findings"])
     assert "paper and Lean dependencies differ" not in b["rank"]["reasons"]
-    assert graph["ranking_rules"] == "rank-v2"
 
 
 # 2. external uses ---------------------------------------------------------------

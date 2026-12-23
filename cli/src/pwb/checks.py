@@ -178,14 +178,47 @@ def is_definition_step(ctx: Context, nid: str) -> bool:
     return bool(linked) and len(linked) == len(node["lean"]) and all(d["kind"] in DEFINITION_KINDS for d in linked)
 
 
+def paper_routes(ctx: Context, nid: str) -> dict[str, list[str]]:
+    """Every step the paper's argument for `nid` reaches, with a shortest route to it.
+
+    A route starts at a step `nid` cites and follows "uses" links; it ends with the step
+    reached. Definition steps can end a route but are not walked through: the lemmas behind
+    a notion (say, that it is well defined) are not part of an argument that only mentions it.
+    """
+    routes: dict[str, list[str]] = {}
+    queue: deque[tuple[str, list[str]]] = deque([(nid, [])])
+    while queue:
+        step, route = queue.popleft()
+        for used in ctx.nodes[step]["uses"]:
+            if used not in ctx.nodes or used == nid or used in routes:
+                continue
+            routes[used] = [*route, used]
+            if not is_definition_step(ctx, used):
+                queue.append((used, routes[used]))
+    return routes
+
+
+def covered_links(ctx: Context, nid: str, lean_only: list[str]) -> dict[str, list[str]]:
+    """The `lean_only` steps the paper reaches from `nid` anyway, each with its route.
+
+    A step that itself rests on `nid` in the paper is never covered: the paper is circular there.
+    """
+    routes = paper_routes(ctx, nid)
+    return {u: routes[u] for u in lean_only if u in routes and nid not in paper_routes(ctx, u)}
+
+
 def graph_diff(ctx: Context) -> list[Finding]:
     """Compare the paper's 'uses' links with the dependencies the Lean proof really has.
 
     What the Lean proof uses beyond the paper's citations is read from the proofs only, not
-    from what the statements are written in. Only differences between results (theorems, lemmas, ...) are warnings. A paper lists
-    the results a proof uses; Lean also depends on every definition its statements are
-    written in. Differences that only involve definition steps are reported once per
-    step at info level, so they stay visible without drowning the real disagreements.
+    from what the statements are written in. Only differences between results (theorems, lemmas, ...)
+    are warnings. Two kinds are reported at info level, once per step each, so they stay visible
+    without drowning the real disagreements:
+
+    - differences that only involve definition steps: a paper lists the results a proof uses,
+      while Lean also depends on every definition its statements are written in;
+    - covered links: results the Lean proof uses directly and the paper reaches through the
+      steps it does cite (see `covered_links`). Each comes with its route.
     """
     findings: list[Finding] = []
     for nid in ctx.order:
@@ -211,6 +244,8 @@ def graph_diff(ctx: Context) -> list[Finding]:
 
         paper_only = [u for u in paper_missing if not is_definition_step(ctx, u)]
         lean_only = [u for u in lean_extra if not is_definition_step(ctx, u)]
+        covered = covered_links(ctx, nid, lean_only)
+        lean_only = [u for u in lean_only if u not in covered]
         paper_only_defs = [u for u in paper_missing if is_definition_step(ctx, u)]
         lean_only_defs = [u for u in lean_extra if is_definition_step(ctx, u)]
 
@@ -232,6 +267,19 @@ def graph_diff(ctx: Context) -> list[Finding]:
                     "The Lean proof uses " + ", ".join(lean_only) + ", which the paper does not cite for this step",
                     nid,
                     {"lean_only": lean_only},
+                )
+            )
+        if covered:
+            links = ", ".join(
+                f"'{u}' (through " + ", ".join(f"'{s}'" for s in route[:-1]) + ")" for u, route in covered.items()
+            )
+            findings.append(
+                Finding(
+                    "graph-diff",
+                    "info",
+                    "The Lean proof directly uses results the paper reaches through the steps it cites: " + links,
+                    nid,
+                    {"lean_only_covered": list(covered), "covered_by": covered},
                 )
             )
         if paper_only_defs or lean_only_defs:

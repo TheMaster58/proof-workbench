@@ -12,7 +12,7 @@ from typing import Any
 
 from .checks import Context, Finding
 
-RULES_VERSION = "rank-v2"
+RULES_VERSION = "rank-v3"
 
 WEIGHTS = {
     "not_formalized": 40,       # only the written argument exists
@@ -70,6 +70,7 @@ def rank(ctx: Context, statuses: dict[str, str], findings: list[Finding]) -> dic
     dependents = _dependents(ctx)
     distance = _distance_from_main(ctx)
     # rank-v2: only warnings count; definition-only differences (info) do not.
+    # rank-v3: nor do links the paper reaches through the steps it cites (info too).
     mismatched = {f.node for f in findings if f.check == "graph-diff" and f.severity == "warning" and f.node}
 
     result: dict[str, dict[str, Any]] = {}

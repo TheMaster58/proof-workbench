@@ -2,7 +2,7 @@
   "format": "pwb-proofgraph",
   "version": 1,
   "main": "thm-main",
-  "ranking_rules": "rank-v2",
+  "ranking_rules": "rank-v3",
   "nodes": [
     {
       "id": "def-prime",

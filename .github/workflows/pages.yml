@@ -1,5 +1,5 @@
 name: pages
-# Publishes the viewer (web/) to GitHub Pages.
+# Publishes the home page and the viewer (web/) to GitHub Pages.
 # One-time setup: repository Settings > Pages > Source: "GitHub Actions".
 on:
   push:

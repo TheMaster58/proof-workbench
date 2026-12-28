@@ -8,6 +8,9 @@ import type { Status } from "./types";
 /** Shown inside the hosted app: no example picker or file button. */
 const EMBEDDED = new URLSearchParams(window.location.search).has("embed");
 
+/** On the public site the viewer sits beside the home page; the hosted app serves it on its own. */
+const HAS_HOME = !EMBEDDED && /\/viewer(\.html)?$/.test(window.location.pathname);
+
 const MapView = lazy(() => import("./components/MapView"));
 
 const EXAMPLES = [
@@ -185,7 +188,7 @@ function Header({
   return (
     <header className="top">
       <div className="top-title">
-        <p className="product">Proof workbench</p>
+        <p className="product">{HAS_HOME ? <a href="./">Proof workbench</a> : "Proof workbench"}</p>
         <h1>{model?.graph.paper?.title ?? (loaded && "error" in loaded ? "No proof open" : "Loading")}</h1>
         {src && (
           <dl className="provenance">

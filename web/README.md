@@ -1,4 +1,12 @@
-# Viewer (Phase 2)
+# Home page and viewer (Phase 2)
+
+The site has two pages. `index.html` is the home page (`src/HomePage.tsx`): what the project does, with
+the toy proof from `examples/tiny` to try. Its scores, Lean statements and ledger entries are checked
+against the repository's own files by `src/home.test.ts`; the abc and PFR figures come from the
+`pilot-results` branch and are updated by hand. `viewer.html` is the viewer. Links to a proof or a step
+at the site's root, where the viewer used to be, go on to `viewer.html`.
+
+## Viewer
 
 A static web app for reviewing a proof graph (`proofgraph.json` from `pwb build`):
 

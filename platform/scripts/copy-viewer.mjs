@@ -1,6 +1,6 @@
 // Builds the Phase 2 viewer (../web) and copies it to public/viewer, where bundle pages frame it.
 import { execSync } from "node:child_process";
-import { cpSync, existsSync, rmSync } from "node:fs";
+import { cpSync, existsSync, renameSync, rmSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 
@@ -14,6 +14,10 @@ if (process.env.PWB_SKIP_VIEWER_BUILD !== "1") {
   run("npm run build");
 }
 rmSync(out, { recursive: true, force: true });
-// The 10 MB stress-test example is not needed here.
-cpSync(join(web, "dist"), out, { recursive: true, filter: (src) => !src.endsWith("beal-lean.json") });
+// The 10 MB stress-test example and the public site's home page are not needed here.
+const dist = join(web, "dist");
+const skip = [join(dist, "index.html"), join(dist, "data", "beal-lean.json")];
+cpSync(dist, out, { recursive: true, filter: (src) => !skip.includes(src) });
+// The app opens the viewer at /viewer/index.html.
+renameSync(join(out, "viewer.html"), join(out, "index.html"));
 console.log(`viewer copied to ${out}`);

@@ -1,0 +1,46 @@
+/* Colours, fonts and pencil marks shared by the home page and the viewer. */
+
+:root {
+  --paper: #ffffff;
+  --ink: #1c2026;
+  --muted: #5d6470;
+  --rule: #d9dce1;
+  --rule-strong: #b9bec7;
+  --tint: #f5f6f8;
+  --blue: #2546c8;
+  --blue-wash: #eef1fc;
+  --red: #b8322a;
+  --red-wash: #fbefee;
+  --green: #1f7a5c;
+  --amber: #a86b12;
+  --amber-wash: #fbf4e8;
+  --grey-mark: #6b7280;
+
+  --ui: "Atkinson Hyperlegible", system-ui, sans-serif;
+  --serif: "STIX Two Text", "STIX Two", Georgia, serif;
+  --code: "JuliaMono", ui-monospace, monospace;
+
+  color-scheme: light;
+}
+
+/* ---------- Pencil marks ---------- */
+
+.mark {
+  flex: none;
+  stroke: currentColor;
+}
+.mark-lean-checked {
+  color: var(--green);
+}
+.mark-not-formalized {
+  color: var(--blue);
+}
+.mark-uses-sorry {
+  color: var(--amber);
+}
+.mark-mathlib {
+  color: var(--grey-mark);
+}
+.mark-broken-link {
+  color: var(--red);
+}

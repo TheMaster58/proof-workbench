@@ -3,12 +3,18 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="description" content="Review AI-generated proofs step by step: paper text next to Lean code, with checks and an attention order." />
+    <script>
+      // The viewer used to live at this address: keep links to a proof or a step working.
+      if (/[?&](data|example|embed)\b/.test(location.search) || /^#(step|view)=/.test(location.hash)) {
+        location.replace("viewer.html" + location.search + location.hash);
+      }
+    </script>
+    <meta name="description" content="Check AI-generated proofs one step at a time: the paper beside its Lean code, where the two disagree, and a public record of who checked what." />
     <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
-    <title>Proof workbench</title>
+    <title>Proof Workbench</title>
   </head>
   <body>
     <div id="root"></div>
-    <script type="module" src="/src/main.tsx"></script>
+    <script type="module" src="/src/home.tsx"></script>
   </body>
 </html>

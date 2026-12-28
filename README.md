@@ -29,7 +29,7 @@ Phase 1 (extraction core) in progress.
 | Lean exporter | [`exporter/`](exporter/) | works on Lean v4.34.1; tested end to end in CI |
 | GitHub Action | [`action/`](action/) | builds the bundle; uploads it to the hosted app with a GitHub OIDC token |
 | Ledger repo template | [`ledger-template/`](ledger-template/) | drafted |
-| Viewer | [`web/`](web/) | Phase 2, live on [GitHub Pages](https://themaster58.github.io/proof-workbench/) |
+| Home page and viewer | [`web/`](web/) | Phase 2, live on GitHub Pages: [home](https://themaster58.github.io/proof-workbench/), [viewer](https://themaster58.github.io/proof-workbench/viewer.html) |
 | Hosted app: ORCID sign-in, projects, uploads | [`platform/`](platform/) | Phase 3, built; not deployed yet |
 
 ## Try it

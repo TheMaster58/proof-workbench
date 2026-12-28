@@ -1,5 +1,32 @@
 import { expect, test } from "@playwright/test";
 
+/** Text that runs out of the window (the pilots table may scroll in its box) or over other text. */
+function textProblems(): string[] {
+  const problems: string[] = [];
+  const lines: { node: Node; text: string; r: DOMRect }[] = [];
+  const walker = document.createTreeWalker(document.querySelector(".home")!, NodeFilter.SHOW_TEXT);
+  while (walker.nextNode()) {
+    const node = walker.currentNode;
+    const text = node.textContent!.trim().slice(0, 40);
+    if (!text) continue;
+    const range = document.createRange();
+    range.selectNodeContents(node);
+    const scrolls = node.parentElement!.closest(".scroll");
+    for (const r of range.getClientRects()) {
+      if (!scrolls && (r.left < 0 || r.right > window.innerWidth)) problems.push(`runs out: ${text}`);
+      lines.push({ node, text, r });
+    }
+  }
+  lines.forEach((a, i) => {
+    for (const b of lines.slice(i + 1)) {
+      const wide = Math.min(a.r.right, b.r.right) - Math.max(a.r.left, b.r.left);
+      const high = Math.min(a.r.bottom, b.r.bottom) - Math.max(a.r.top, b.r.top);
+      if (a.node !== b.node && wide > 2 && high > 4) problems.push(`overlap: ${a.text} / ${b.text}`);
+    }
+  });
+  return problems;
+}
+
 test.describe("home page", () => {
   test("opens the viewer from both buttons", async ({ page }) => {
     for (const i of [0, 1]) {
@@ -35,12 +62,13 @@ test.describe("home page", () => {
   });
 
   for (const width of [360, 390, 768, 1280]) {
-    test(`fits a ${width}px window without sideways scrolling`, async ({ page }) => {
+    test(`fits a ${width}px window with no text cut off or overlapping`, async ({ page }) => {
       await page.setViewportSize({ width, height: 844 });
       await page.goto("./");
       await expect(page.getByRole("heading", { level: 1 })).toBeVisible();
       await page.evaluate(() => document.fonts.ready);
       expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(width);
+      expect(await page.evaluate(textProblems)).toEqual([]);
       await page.screenshot({ path: `test-results/home-${width}.png`, fullPage: true });
     });
   }
